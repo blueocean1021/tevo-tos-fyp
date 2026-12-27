@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 时段详情</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<style>[data-od="b1-body"] ~ *{display:none !important}</style>
+<script src="assets/chart-tap.js" defer></script><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="01b-分时段营业-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">时段详情</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div class="flex gap-2 pt-1 pb-0.5"><button type="button" data-slot="lunch" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">午市</button><button type="button" data-slot="tea" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">下午茶</button><button type="button" data-slot="dinner" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-ink text-paper" style="box-shadow: 0 0 0 1px #dddcd5;">晚市</button></div><div data-od="b1-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><div id="s-lunch" class="flex flex-col gap-space-md" style="display:none">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">午市 · 11:00–14:00</span>
+<span class="font-label-sm text-label-sm text-muted">占全天 30%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">¥1,120</div>
+<div class="flex items-center gap-0.5 text-green font-label-sm text-label-sm font-medium mt-3">
+<span class="material-symbols-outlined text-[15px]">trending_up</span><span>+8% vs 近 7 日同段</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="glunch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,68.8 L31.4,78.4 L54.8,44.8 L78.2,61.6 L101.5,30.4 L124.9,76.0 L148.3,49.6 L171.7,64.0 L195.1,73.6 L218.5,71.2 L241.8,54.4 L265.2,76.0 L288.6,64.0 L312.0,44.8 L312.0,112 Z" fill="url(#glunch)"/>
+<polyline points="8.0,68.8 31.4,78.4 54.8,44.8 78.2,61.6 101.5,30.4 124.9,76.0 148.3,49.6 171.7,64.0 195.1,73.6 218.5,71.2 241.8,54.4 265.2,76.0 288.6,64.0 312.0,44.8" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="68.8" r="11" fill="transparent" data-tip="11/14  1.0k"/><circle class="c-hit" cx="31.4" cy="78.4" r="11" fill="transparent" data-tip="11/15  980"/><circle class="c-hit" cx="54.8" cy="44.8" r="11" fill="transparent" data-tip="11/16  1.1k"/><circle class="c-hit" cx="78.2" cy="61.6" r="11" fill="transparent" data-tip="11/17  1.1k"/><circle class="c-hit" cx="101.5" cy="30.4" r="11" fill="transparent" data-tip="11/18  1.2k"/><circle class="c-hit" cx="124.9" cy="76.0" r="11" fill="transparent" data-tip="11/19  990"/><circle class="c-hit" cx="148.3" cy="49.6" r="11" fill="transparent" data-tip="11/20  1.1k"/><circle class="c-hit" cx="171.7" cy="64.0" r="11" fill="transparent" data-tip="11/21  1.0k"/><circle class="c-hit" cx="195.1" cy="73.6" r="11" fill="transparent" data-tip="11/22  1.0k"/><circle class="c-hit" cx="218.5" cy="71.2" r="11" fill="transparent" data-tip="11/23  1.0k"/><circle class="c-hit" cx="241.8" cy="54.4" r="11" fill="transparent" data-tip="11/24  1.1k"/><circle class="c-hit" cx="265.2" cy="76.0" r="11" fill="transparent" data-tip="11/25  990"/><circle class="c-hit" cx="288.6" cy="64.0" r="11" fill="transparent" data-tip="11/26  1.0k"/><circle class="c-hit" cx="312.0" cy="44.8" r="11" fill="transparent" data-tip="11/27  1.1k"/>
+<circle cx="312.0" cy="44.8" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="32.8" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">1.1k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">时段效率</h2><span class="font-label-sm text-label-sm text-muted">今日</span></div>
+<div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌数</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">12 桌</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">翻台</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1.6 次</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌均</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥93</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">平均停留</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">62 分钟</div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">菜品 TOP5</h2><span class="font-label-sm text-label-sm text-muted">营收 / 占比</span></div>
+<div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">工作日套餐</div><div class="font-label-sm text-[11px] text-muted mt-0.5">5 份 · ¥58 · 毛利率 61%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:26%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥290</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">和牛汉堡</div><div class="font-label-sm text-[11px] text-muted mt-0.5">3 份 · ¥88 · 毛利率 58%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:24%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥264</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">IPA 精酿</div><div class="font-label-sm text-[11px] text-muted mt-0.5">2 份 · ¥45 · 毛利率 78%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:8%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥90</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">凯撒沙拉</div><div class="font-label-sm text-[11px] text-muted mt-0.5">2 份 · ¥38 · 毛利率 64%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:7%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥76</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">黑松露薯条</div><div class="font-label-sm text-[11px] text-muted mt-0.5">1 份 · ¥26 · 毛利率 66%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:6%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥26</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 flex items-center justify-center overflow-hidden"><img src="assets/veno-head.png" alt="Veno" style="width:28px;height:28px;display:block;transform:scale(2.65);mix-blend-mode:multiply"/></div>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 判断</span>
+</div>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium">经营诊断</span>
+</div>
+<p class="font-body-md text-[14px] text-ink leading-[1.8]">午市翻台只有 1.6 次、桌均 ¥93，是全天最低。工作日 12:00–13:00 上座率 58%，推 ¥68 双人套餐可把桌均拉到 ¥110 左右。</p>
+</section>
+</div><div id="s-tea" class="flex flex-col gap-space-md" style="display:none">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">下午茶 · 14:00–17:00</span>
+<span class="font-label-sm text-label-sm text-muted">占全天 13%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">¥460</div>
+<div class="flex items-center gap-0.5 text-risk font-label-sm text-label-sm font-medium mt-3">
+<span class="material-symbols-outlined text-[15px]">trending_down</span><span>-10% vs 近 7 日同段</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gtea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,34.3 L31.4,43.4 L54.8,29.7 L78.2,48.0 L101.5,57.1 L124.9,66.3 L148.3,52.6 L171.7,61.7 L195.1,70.9 L218.5,80.0 L241.8,84.6 L265.2,89.1 L288.6,93.7 L312.0,98.3 L312.0,112 Z" fill="url(#gtea)"/>
+<polyline points="8.0,34.3 31.4,43.4 54.8,29.7 78.2,48.0 101.5,57.1 124.9,66.3 148.3,52.6 171.7,61.7 195.1,70.9 218.5,80.0 241.8,84.6 265.2,89.1 288.6,93.7 312.0,98.3" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="34.3" r="11" fill="transparent" data-tip="11/14  600"/><circle class="c-hit" cx="31.4" cy="43.4" r="11" fill="transparent" data-tip="11/15  580"/><circle class="c-hit" cx="54.8" cy="29.7" r="11" fill="transparent" data-tip="11/16  610"/><circle class="c-hit" cx="78.2" cy="48.0" r="11" fill="transparent" data-tip="11/17  570"/><circle class="c-hit" cx="101.5" cy="57.1" r="11" fill="transparent" data-tip="11/18  550"/><circle class="c-hit" cx="124.9" cy="66.3" r="11" fill="transparent" data-tip="11/19  530"/><circle class="c-hit" cx="148.3" cy="52.6" r="11" fill="transparent" data-tip="11/20  560"/><circle class="c-hit" cx="171.7" cy="61.7" r="11" fill="transparent" data-tip="11/21  540"/><circle class="c-hit" cx="195.1" cy="70.9" r="11" fill="transparent" data-tip="11/22  520"/><circle class="c-hit" cx="218.5" cy="80.0" r="11" fill="transparent" data-tip="11/23  500"/><circle class="c-hit" cx="241.8" cy="84.6" r="11" fill="transparent" data-tip="11/24  490"/><circle class="c-hit" cx="265.2" cy="89.1" r="11" fill="transparent" data-tip="11/25  480"/><circle class="c-hit" cx="288.6" cy="93.7" r="11" fill="transparent" data-tip="11/26  470"/><circle class="c-hit" cx="312.0" cy="98.3" r="11" fill="transparent" data-tip="11/27  460"/>
+<circle cx="312.0" cy="98.3" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="86.3" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">460</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">时段效率</h2><span class="font-label-sm text-label-sm text-muted">今日</span></div>
+<div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌数</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">8 桌</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">翻台</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">0.7 次</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌均</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥58</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">平均停留</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">46 分钟</div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">菜品 TOP5</h2><span class="font-label-sm text-label-sm text-muted">营收 / 占比</span></div>
+<div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">提拉米苏</div><div class="font-label-sm text-[11px] text-muted mt-0.5">4 份 · ¥26 · 毛利率 66%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:23%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥104</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">手冲单品</div><div class="font-label-sm text-[11px] text-muted mt-0.5">3 份 · ¥28 · 毛利率 72%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:18%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥84</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">巴斯克芝士</div><div class="font-label-sm text-[11px] text-muted mt-0.5">2 份 · ¥33 · 毛利率 64%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:14%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥66</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">气泡水</div><div class="font-label-sm text-[11px] text-muted mt-0.5">2 份 · ¥30 · 毛利率 70%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:13%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥60</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">黄油曲奇</div><div class="font-label-sm text-[11px] text-muted mt-0.5">1 份 · ¥25 · 毛利率 62%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:6%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥25</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 flex items-center justify-center overflow-hidden"><img src="assets/veno-head.png" alt="Veno" style="width:28px;height:28px;display:block;transform:scale(2.65);mix-blend-mode:multiply"/></div>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 判断</span>
+</div>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium">经营诊断</span>
+</div>
+<p class="font-body-md text-[14px] text-ink leading-[1.8]">下午茶连续两周环比下滑，主要受 15:00–16:00 空档影响。甜品 + 咖啡组合的毛利 67%，可以做起 14:00–17:00 的限时第二份半价。</p>
+</section>
+</div><div id="s-dinner" class="flex flex-col gap-space-md" style="">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">晚市 · 17:00–21:30</span>
+<span class="font-label-sm text-label-sm text-muted">占全天 57%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">¥2,100</div>
+<div class="flex items-center gap-0.5 text-green font-label-sm text-label-sm font-medium mt-3">
+<span class="material-symbols-outlined text-[15px]">trending_up</span><span>+19% vs 近 7 日同段</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gdinner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,77.7 L31.4,68.1 L54.8,46.2 L78.2,57.1 L101.5,22.9 L124.9,73.6 L148.3,29.7 L171.7,92.8 L195.1,101.0 L218.5,81.8 L241.8,64.0 L265.2,85.9 L288.6,76.3 L312.0,29.7 L312.0,112 Z" fill="url(#gdinner)"/>
+<polyline points="8.0,77.7 31.4,68.1 54.8,46.2 78.2,57.1 101.5,22.9 124.9,73.6 148.3,29.7 171.7,92.8 195.1,101.0 218.5,81.8 241.8,64.0 265.2,85.9 288.6,76.3 312.0,29.7" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="77.7" r="11" fill="transparent" data-tip="11/14  1.8k"/><circle class="c-hit" cx="31.4" cy="68.1" r="11" fill="transparent" data-tip="11/15  1.8k"/><circle class="c-hit" cx="54.8" cy="46.2" r="11" fill="transparent" data-tip="11/16  2.0k"/><circle class="c-hit" cx="78.2" cy="57.1" r="11" fill="transparent" data-tip="11/17  1.9k"/><circle class="c-hit" cx="101.5" cy="22.9" r="11" fill="transparent" data-tip="11/18  2.1k"/><circle class="c-hit" cx="124.9" cy="73.6" r="11" fill="transparent" data-tip="11/19  1.8k"/><circle class="c-hit" cx="148.3" cy="29.7" r="11" fill="transparent" data-tip="11/20  2.1k"/><circle class="c-hit" cx="171.7" cy="92.8" r="11" fill="transparent" data-tip="11/21  1.6k"/><circle class="c-hit" cx="195.1" cy="101.0" r="11" fill="transparent" data-tip="11/22  1.6k"/><circle class="c-hit" cx="218.5" cy="81.8" r="11" fill="transparent" data-tip="11/23  1.7k"/><circle class="c-hit" cx="241.8" cy="64.0" r="11" fill="transparent" data-tip="11/24  1.9k"/><circle class="c-hit" cx="265.2" cy="85.9" r="11" fill="transparent" data-tip="11/25  1.7k"/><circle class="c-hit" cx="288.6" cy="76.3" r="11" fill="transparent" data-tip="11/26  1.8k"/><circle class="c-hit" cx="312.0" cy="29.7" r="11" fill="transparent" data-tip="11/27  2.1k"/>
+<circle cx="312.0" cy="29.7" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="17.7" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">2.1k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">时段效率</h2><span class="font-label-sm text-label-sm text-muted">今日</span></div>
+<div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌数</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">12 桌</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">翻台</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2.5 次</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">桌均</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥175</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">平均停留</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">78 分钟</div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">菜品 TOP5</h2><span class="font-label-sm text-label-sm text-muted">营收 / 占比</span></div>
+<div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">IPA 精酿</div><div class="font-label-sm text-[11px] text-muted mt-0.5">14 份 · ¥45 · 毛利率 78%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:30%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥630</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">慢煮牛肋</div><div class="font-label-sm text-[11px] text-muted mt-0.5">8 份 · ¥52 · 毛利率 55%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:20%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥416</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">和牛汉堡</div><div class="font-label-sm text-[11px] text-muted mt-0.5">4 份 · ¥88 · 毛利率 58%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:17%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥352</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">黑松露薯条</div><div class="font-label-sm text-[11px] text-muted mt-0.5">8 份 · ¥22 · 毛利率 66%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:8%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥176</span></div><div class="flex items-center gap-3 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0 flex-1"><div class="font-body-sm text-body-sm text-ink font-medium truncate">提拉米苏</div><div class="font-label-sm text-[11px] text-muted mt-0.5">5 份 · ¥26 · 毛利率 66%</div></div><div class="w-20 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:6%"></div></div><span class="w-14 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">¥130</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 flex items-center justify-center overflow-hidden"><img src="assets/veno-head.png" alt="Veno" style="width:28px;height:28px;display:block;transform:scale(2.65);mix-blend-mode:multiply"/></div>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 判断</span>
+</div>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium">经营诊断</span>
+</div>
+<p class="font-body-md text-[14px] text-ink leading-[1.8]">晚市 18:00–20:00 贡献本时段 62% 营收，翻台 2.5 次已接近上限（12 桌）。周末建议把 19:00 的桌位预留 2 桌给会员，避免高客单流失。</p>
+</section>
+</div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script>
+(function(){
+  var q=(location.search.match(/[?&]p=([a-z]+)/)||[])[1]||'dinner';
+  var btns=document.querySelectorAll('[data-slot]');
+  function show(k){
+    var url=new URL(location.href);
+    url.searchParams.set('p',k);
+    history.replaceState(null,'',url.pathname+url.search);
+    window.dispatchEvent(new CustomEvent('owner4:slot',{detail:k}));
+    for(var i=0;i<btns.length;i++){
+      var on=btns[i].getAttribute('data-slot')===k;
+      btns[i].className='px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap '+(on?'bg-ink text-paper':'bg-white/60 text-muted');
+    }
+  }
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){show(this.getAttribute('data-slot'));});}
+  show(q);
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

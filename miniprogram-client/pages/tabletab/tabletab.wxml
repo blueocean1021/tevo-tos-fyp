@@ -1,0 +1,40 @@
+<view class="page-motion {{pageMotion}} page">
+  <view class="head">
+    <view class="h-table">{{table.label}}</view>
+    <view class="h-sum">{{headText}}</view>
+  </view>
+
+  <view wx:if="{{hint}}" class="hint">
+    {{hint}}
+    <view class="hint-go press" hover-class="press-hover" hover-stay-time="80" bindtap="goMenu">{{t.tt_go_menu}}</view>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{items}}" wx:key="key" class="row {{item.paid ? 'done' : ''}}">
+      <view class="r-l">
+        <view class="r-name">
+          {{item.name}}
+          <text wx:if="{{item.mine}}" class="tag-mine">{{t.tt_mine}}</text>
+          <text wx:elif="{{item.who}}" class="tag-who">{{item.who}}</text>
+        </view>
+        <view class="r-meta">×{{item.qty}} · {{item.paid ? t.tt_paid : t.tt_unpaid}}</view>
+      </view>
+      <view class="r-amt">¥{{item.amount}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!singleOrderOnly && unpaidNum > 0}}" class="foot">
+    <view class="f-row">
+      <text class="f-l">{{t.tt_unpaid_total}}</text>
+      <text class="f-v">{{unpaid}}</text>
+    </view>
+    <view class="paybtn press {{paying ? 'off' : ''}}" hover-class="press-hover" hover-stay-time="80" bindtap="onPayAll">
+      {{paying ? t.rc_paying : payText}}
+    </view>
+    <view class="f-note">{{t.tt_note}}</view>
+  </view>
+
+  <view wx:elif="{{!singleOrderOnly && !loading && items.length}}" class="foot">
+    <view class="all-paid">{{t.tt_all_paid}}</view>
+  </view>
+</view>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 经营数据</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<script src="assets/owner-calendar.js"></script>
+<style>[data-od="cost-anomaly"] ~ *{display:none !important}[data-od="h-ops"] ~ *{display:none !important}</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream shadow-[0_1px_8px_rgba(26,34,56,0.03)]"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-baseline gap-space-xs"><img src="assets/logo-mark.png" alt="Tévo Intelligence" style="height:24px;width:auto;display:block"/><span class="font-title-lg text-title-lg tracking-tight text-ink font-semibold">TÉVO</span><span class="font-label-sm text-label-sm text-muted font-medium">TOS 老板端</span></div><div class="flex items-center gap-space-sm"><span class="hidden xs:inline-block font-body-sm text-body-sm text-muted">—</span><a aria-label="账户中心" class="w-10 h-10 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" data-path="account-profile" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md selection:bg-gold/20">
+<!-- 期间行：日期（可点选）+ 日/月切换 -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<button type="button" id="dateBtn" class="flex items-center gap-0.5 min-w-0 active:opacity-60 transition-opacity">
+<span id="periodLabel" class="font-label-md text-label-md text-ink font-medium whitespace-nowrap">—</span>
+<span class="material-symbols-outlined text-[16px] text-muted">expand_more</span>
+</button>
+<span id="syncHint" class="flex items-center gap-1 text-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-green animate-pulse"></span>
+<span class="font-label-sm text-label-sm tracking-tight whitespace-nowrap">同步中…</span>
+</span>
+</div>
+<div class="flex items-center p-[3px] rounded-full bg-white/60 shrink-0" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px #dddcd5;">
+<button type="button" data-view="day" data-i18n-en="Day" class="px-3 py-[3px] rounded-full font-label-sm text-label-sm font-medium transition-colors">日</button>
+<button type="button" data-view="month" data-i18n-en="Month" class="px-3 py-[3px] rounded-full font-label-sm text-label-sm font-medium transition-colors">月</button>
+</div>
+</div>
+<div id="view-day" class="flex flex-col w-full space-y-space-md">
+<!-- 2. 四张核心指标卡（可点击进入指标详情） -->
+<div class="grid grid-cols-2 gap-3">
+<a href="01a-指标详情-手机.html?m=revenue" class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between active:scale-[0.985] transition-transform duration-200" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-muted" data-od="kpi-gross-label">营业额 —</span>
+<span class="material-symbols-outlined text-muted text-[17px] opacity-70">payments</span>
+</div>
+<div class="mt-2 mb-1.5">
+<div class="font-label-sm text-[11px] text-muted leading-none">营业实收</div>
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight mt-1" data-od="kpi-revenue" style="font-variant-numeric: tabular-nums;">—</div>
+</div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span data-od="kpi-revenue-delta">较昨日 —</span>
+</div>
+</a>
+<a href="01a-指标详情-手机.html?m=margin" class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between active:scale-[0.985] transition-transform duration-200" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">理论毛利率</span>
+<span class="material-symbols-outlined text-muted text-[17px] opacity-70">pie_chart</span>
+</div>
+<div class="mt-2.5 mb-1.5 ">
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" data-od="kpi-margin" style="font-variant-numeric: tabular-nums;">—</div>
+
+</div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">trending_down</span>
+<span data-od="kpi-margin-delta">较昨日 —</span>
+</div>
+</a>
+<a href="01a-指标详情-手机.html?m=orders" class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between active:scale-[0.985] transition-transform duration-200" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">有效订单</span>
+<span class="material-symbols-outlined text-muted text-[17px] opacity-70">receipt_long</span>
+</div>
+<div class="mt-2.5 mb-1.5 flex items-baseline gap-1">
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" data-od="kpi-orders" style="font-variant-numeric: tabular-nums;">—</div>
+<span class="font-body-sm text-body-sm text-muted">单</span>
+</div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span data-od="kpi-orders-delta">较昨日 —</span>
+</div>
+</a>
+<a href="01a-指标详情-手机.html?m=aov" class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between active:scale-[0.985] transition-transform duration-200" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">客单价</span>
+<span class="material-symbols-outlined text-muted text-[17px] opacity-70">person_outline</span>
+</div>
+<div class="mt-2.5 mb-1.5 ">
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" data-od="kpi-aov" style="font-variant-numeric: tabular-nums;">—</div>
+
+</div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span data-od="kpi-aov-delta">较昨日 —</span>
+</div>
+</a>
+</div>
+<div id="qrMarginBanner" class="hidden"></div>
+<!-- 3. Veno 日报卡 -->
+<div class="rounded-[24px] p-5 relative overflow-hidden bg-white/65" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="absolute left-0 top-5 bottom-5 w-[3px] rounded-full" style="background:rgba(168,135,74,.55)"></span>
+<div class="flex items-center justify-between mb-3 pl-3">
+<div class="flex items-center gap-2">
+<span style="width:26px;height:26px;overflow:hidden;display:block;flex:none;mix-blend-mode:multiply"><img src="assets/veno-head.png" alt="Veno" style="width:26px;height:26px;object-fit:cover;transform:scale(2.65);display:block"/></span>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 日报</span>
+</div>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium tracking-wide" data-od="veno-stamp">今日经营</span>
+</div>
+<div class="pl-3 flex items-center gap-1.5 mb-2 overflow-x-auto" style="scrollbar-width:none">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-cream/80 border border-line/70 text-muted font-label-sm text-[10.5px] whitespace-nowrap" data-od="veno-chip-date">今日</span>
+</div>
+<div class="pl-3 mt-1 grid grid-cols-2 gap-2">
+<div class="rounded-[14px] bg-cream/70 px-2.5 py-2 min-w-0">
+<div class="font-label-sm text-[10px] text-muted truncate">营业实收</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-ink leading-none truncate" data-od="veno-m-revenue">—</div>
+<div class="mt-1 font-label-sm text-[9.5px] text-muted truncate" data-od="veno-m-revenue-delta"></div>
+</div>
+<div class="rounded-[14px] bg-cream/70 px-2.5 py-2 min-w-0">
+<div class="font-label-sm text-[10px] text-muted truncate">有效订单</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-ink leading-none truncate" data-od="veno-m-orders">—</div>
+<div class="mt-1 font-label-sm text-[9.5px] text-muted truncate" data-od="veno-m-orders-delta"></div>
+</div>
+<div class="rounded-[14px] bg-cream/70 px-2.5 py-2 min-w-0">
+<div class="font-label-sm text-[10px] text-muted truncate">理论毛利率</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-ink leading-none truncate" data-od="veno-m-margin">—</div>
+<div class="mt-1 font-label-sm text-[9.5px] text-muted truncate" data-od="veno-m-margin-delta"></div>
+</div>
+<div class="rounded-[14px] bg-cream/70 px-2.5 py-2 min-w-0">
+<div class="font-label-sm text-[10px] text-muted truncate">估算毛利</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-ink leading-none truncate" data-od="veno-m-profit">—</div>
+</div>
+</div>
+<div class="pl-3 mt-2.5" data-od="veno-forecast-wrap" style="display:none">
+<div class="rounded-[14px] px-3 py-2.5 flex items-start justify-between gap-3" style="background:linear-gradient(135deg,rgba(168,135,74,.11),rgba(168,135,74,.035));box-shadow:inset 0 0 0 1px rgba(168,135,74,.22)">
+<div class="min-w-0">
+<div class="font-label-sm text-[10px] text-muted" data-od="veno-forecast-label">预计今日营业实收</div>
+<div class="mt-1 font-headline text-[19px] font-semibold leading-none text-ink" style="font-variant-numeric:tabular-nums" data-od="veno-forecast-value">—</div>
+<div class="mt-1.5 font-label-sm text-[9.5px] text-muted leading-tight" data-od="veno-forecast-note">—</div>
+</div>
+<div class="flex-none text-right">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/75 font-label-sm text-[10px] font-medium" style="color:#8a6a2f" data-od="veno-rank">—</span>
+<div class="mt-1.5 font-label-sm text-[9.5px] text-muted" data-od="veno-rank-note">—</div>
+</div>
+</div>
+</div>
+<div class="pl-3 mt-3">
+<div class="flex items-center justify-between"><span class="font-label-sm text-[10.5px] text-muted">近 14 天营业实收</span><span class="font-label-sm text-[10px] text-muted" data-od="veno-chart-note">—</span></div>
+<div class="mt-1.5 flex gap-1.5">
+<div class="w-[40px] flex-none flex flex-col justify-between text-right font-label-sm text-[9px] text-muted" style="height:88px">
+<span data-od="veno-y-max">—</span>
+<span data-od="veno-y-avg">—</span>
+<span data-od="veno-y-min">—</span>
+</div>
+<div data-od="veno-chart" class="flex-1 min-w-0"></div>
+</div>
+<div class="flex justify-between mt-0.5 pl-[46px] font-label-sm text-[9px] text-muted"><span data-od="veno-chart-start">—</span><span data-od="veno-chart-end">—</span></div>
+</div>
+<div class="pl-3 mt-2 divide-y divide-line" data-od="veno-drivers"></div>
+<div class="pl-3 mt-3 space-y-2">
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[10.5px] text-muted tracking-wide">经营数据</span>
+<span class="font-body-sm text-[12.5px] text-ink leading-[1.65]" data-od="veno-1">—</span>
+</div>
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[10.5px] text-muted tracking-wide">对内管理</span>
+<span class="font-body-sm text-[12.5px] text-ink leading-[1.65]" data-od="veno-2">—</span>
+</div>
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[10.5px] text-muted tracking-wide">对外营销</span>
+<span class="font-body-sm text-[12.5px] text-ink leading-[1.65]" data-od="veno-3">—</span>
+</div>
+</div>
+<!-- Veno 派活：液态玻璃快捷入口，展开后直接把「对内管理」这件事私信给店长 -->
+<div class="pl-3 mt-3" id="venoAssign">
+<button type="button" id="venoAssignToggle" aria-expanded="false" class="w-full flex items-center justify-between gap-3 rounded-[16px] px-3 py-2.5 text-left active:scale-[0.99] transition" style="background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42));backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1px rgba(168,135,74,.22),0 10px 26px -12px rgba(26,34,56,.22)">
+<span class="flex items-center gap-2 min-w-0">
+<span class="w-7 h-7 flex-none rounded-full flex items-center justify-center" style="background:rgba(168,135,74,.14)">
+<span class="material-symbols-outlined text-[16px]" style="color:#8a6a2f">bolt</span>
+</span>
+<span class="min-w-0">
+<span class="block font-label-md text-[12.5px] font-semibold text-ink leading-tight">派活给店长</span>
+<span class="block font-label-sm text-[10px] text-muted leading-tight mt-0.5 truncate" data-od="veno-assignee">nono 会私信店长</span>
+</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-muted transition-transform" id="venoAssignChevron">expand_more</span>
+</button>
+<div id="venoAssignPanel" class="overflow-hidden" style="max-height:0;opacity:0;margin-top:0;transition:max-height .32s cubic-bezier(.2,.7,.3,1),opacity .24s ease">
+<div class="rounded-[18px] p-3 mt-2" style="background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(255,255,255,.58));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1px rgba(168,135,74,.18),0 16px 36px -18px rgba(26,34,56,.28)">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[10.5px] text-muted">派给</span>
+<span class="font-label-md text-[12px] text-ink font-medium" data-od="veno-assign-to">店长</span>
+</div>
+<textarea id="venoAssignNote" rows="3" placeholder="写清楚要店长做什么，例如：把晚班 32 项收班巡检补齐，并确认吴安玲打卡。" class="mt-2 w-full resize-none rounded-[12px] bg-white/70 px-3 py-2 font-body-sm text-[12.5px] leading-[1.6] text-ink outline-none" style="box-shadow:inset 0 0 0 1px rgba(221,220,213,.9)"></textarea>
+<div class="mt-2 flex items-center gap-2">
+<button type="button" data-veno-due="today" class="veno-due px-2.5 py-1 rounded-full font-label-sm text-[10.5px] font-medium transition-colors">今天截止</button>
+<button type="button" data-veno-due="tomorrow" class="veno-due px-2.5 py-1 rounded-full font-label-sm text-[10.5px] font-medium transition-colors">明天截止</button>
+</div>
+<button type="button" id="venoAssignSend" class="mt-2.5 w-full h-10 rounded-[12px] font-label-md text-[13px] font-semibold text-white active:scale-[.98] transition" style="background:linear-gradient(135deg,#b3924f,#8a6a2f);box-shadow:0 8px 18px -8px rgba(138,106,47,.7)">派到店长端并私信</button>
+<div id="venoAssignState" class="mt-1.5 font-label-sm text-[10.5px] text-muted leading-snug" style="min-height:14px"></div>
+</div>
+</div>
+</div>
+<a href="02-Veno工作台-手机.html" class="mt-4 pl-3 pt-3 flex items-center justify-between active:opacity-70 transition-opacity" style="border-top:1px solid rgba(221,220,213,.75)">
+<span class="font-label-sm text-[11.5px] text-muted" data-od="veno-todo">完整分析</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">了解详情<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span>
+</a>
+<div class="pl-3 mt-3">
+<div class="flex items-center gap-2 rounded-full bg-paper px-2 py-1.5" style="box-shadow:0 0 0 1px #dddcd5, 0 4px 12px -4px rgba(26,34,56,.08)">
+<button type="button" id="venoAskPlus" aria-label="打开 Veno 添加图片或文件" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-ink active:scale-90 transition tap">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<input id="venoAskInput" type="text" placeholder="问问 Veno…" autocomplete="off" class="flex-1 min-w-0 bg-transparent outline-none font-body-md text-[13px] text-ink placeholder:text-muted/60"/>
+<button type="button" id="venoAskSend" aria-label="发送给 Veno" class="w-8 h-8 rounded-full flex items-center justify-center text-on-primary active:scale-90 transition tap" style="background:#a8874a">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div><section class="rounded-[24px] p-5 bg-paper" style="box-shadow:0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md font-semibold text-ink">财务总览</h2>
+<a href="01g-财务总览-手机.html" class="font-label-sm text-[11px] font-medium" style="color:#8a6a2f">详情 ›</a>
+</div>
+<div class="grid grid-cols-3 gap-2 mt-4">
+<div><div class="font-label-sm text-[10.5px] text-muted">营业实收</div><div class="mt-1 font-headline text-[16px] font-semibold text-ink" style="font-variant-numeric:tabular-nums;" data-od="hf-revenue">—</div></div>
+<div><div class="font-label-sm text-[10.5px] text-muted">总成本</div><div class="mt-1 font-headline text-[16px] font-semibold text-ink" style="font-variant-numeric:tabular-nums;" data-od="hf-cost">—</div></div>
+<div><div class="font-label-sm text-[10.5px] text-muted">经营利润</div><div class="mt-1 font-headline text-[16px] font-semibold text-ink" style="font-variant-numeric:tabular-nums;" data-od="hf-profit">—</div></div>
+</div>
+<div class="mt-3 pt-3" style="border-top:1px solid rgba(221,220,213,.75)"><span class="font-label-sm text-[10.5px] text-muted" data-od="hf-note">最近月度 —</span></div>
+</section></div>
+<div id="view-month" class="flex flex-col w-full space-y-space-md" style="display:none">
+<!-- 四张指标卡 -->
+<div class="grid grid-cols-2 gap-3">
+<div class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between cursor-pointer active:scale-[0.99] transition-transform" data-month-link="revenue" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between"><span class="font-label-sm text-[11px] text-muted" data-od="month-revenue-label">最近月度 —</span><span class="material-symbols-outlined text-muted text-[17px] opacity-70">payments</span></div>
+<div class="mt-2 mb-1.5"><div class="font-label-sm text-[11px] text-muted leading-none">营业实收</div><div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight mt-1" style="font-variant-numeric: tabular-nums;" data-od="month-revenue">—</div></div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium" data-od="month-revenue-delta"><span class="material-symbols-outlined text-[15px]">remove</span><span>较上月 —</span></div>
+</div>
+<div class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between cursor-pointer active:scale-[0.99] transition-transform" data-month-link="profit" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between"><span class="font-label-md text-label-md text-muted">经营利润</span><span class="material-symbols-outlined text-muted text-[17px] opacity-70">account_balance_wallet</span></div>
+<div class="mt-2.5 mb-1.5"><div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;" data-od="month-profit">—</div></div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium" data-od="month-profit-delta"><span class="material-symbols-outlined text-[15px]">remove</span><span>较上月 —</span></div>
+</div>
+<div class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between cursor-pointer active:scale-[0.99] transition-transform" data-month-link="orders" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between"><span class="font-label-md text-label-md text-muted">有效订单</span><span class="material-symbols-outlined text-muted text-[17px] opacity-70">receipt_long</span></div>
+<div class="mt-2.5 mb-1.5"><div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;" data-od="month-orders">—</div></div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium" data-od="month-orders-delta"><span class="material-symbols-outlined text-[15px]">remove</span><span>较上月 —</span></div>
+</div>
+<div class="rounded-[24px] p-[18px] bg-white/65 flex flex-col justify-between cursor-pointer active:scale-[0.99] transition-transform" data-month-link="margin" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between"><span class="font-label-md text-label-md text-muted">利润率</span><span class="material-symbols-outlined text-muted text-[17px] opacity-70">percent</span></div>
+<div class="mt-2.5 mb-1.5"><div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;" data-od="month-margin">—</div></div>
+<div class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium" data-od="month-margin-delta"><span class="material-symbols-outlined text-[15px]">remove</span><span>较上月 —</span></div>
+</div>
+</div>
+
+<!-- Veno 月度复盘 -->
+<div class="rounded-[24px] p-5 relative overflow-hidden bg-white/65" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="absolute left-0 top-5 bottom-5 w-[3px] rounded-full" style="background:rgba(168,135,74,.55)"></span>
+<div class="flex items-center justify-between mb-3.5 pl-3">
+<div class="flex items-center gap-2">
+<span style="width:26px;height:26px;overflow:hidden;display:block;flex:none;mix-blend-mode:multiply"><img src="assets/veno-head.png" alt="Veno" style="width:26px;height:26px;object-fit:cover;transform:scale(2.65);display:block"/></span>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 月度复盘</span>
+</div>
+<span id="monthBadge" class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium tracking-wide">—</span>
+</div>
+<div class="pl-3 space-y-2.5">
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[11px] text-muted tracking-wide">经营数据</span>
+<span class="font-body-sm text-[13px] text-ink leading-[1.65]" data-od="month-veno-data">加载中…</span>
+</div>
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[11px] text-muted tracking-wide">对内管理</span>
+<span class="font-body-sm text-[13px] text-ink leading-[1.65]" data-od="month-veno-ops">加载中…</span>
+</div>
+<div class="flex gap-2.5 items-baseline">
+<span class="flex-none w-[52px] font-label-sm text-[11px] text-muted tracking-wide">对外营销</span>
+<span class="font-body-sm text-[13px] text-ink leading-[1.65]" data-od="month-veno-marketing">加载中…</span>
+</div>
+</div>
+<a href="02-Veno工作台-手机.html" class="mt-4 pl-3 pt-3 flex items-center justify-between active:opacity-70 transition-opacity" style="border-top:1px solid rgba(221,220,213,.75)">
+<span class="font-label-sm text-[11.5px] text-muted">完整分析 · 待办 4 项</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">了解详情<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span>
+</a>
+</div>
+
+<!-- 经营利润拆解 -->
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2"><h2 class="font-title-md text-title-md font-semibold text-ink">经营利润拆解</h2><span class="font-label-sm text-[11px] text-muted" data-od="profit-month">加载中…</span></div>
+<a href="01a-指标详情-手机.html?m=profit&amp;p=month" class="flex items-center gap-0.5 font-label-sm text-label-sm text-muted active:opacity-60">明细<span class="material-symbols-outlined text-[15px]">chevron_right</span></a>
+</div>
+<div class="space-y-3">
+<div class="space-y-3" data-od="profit-breakdown"><div class="py-3 font-body-sm text-[13px] text-muted">加载中…</div></div>
+</div>
+</section>
+
+<!-- 近 6 个月经营利润 -->
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月经营利润</h2>
+<a href="01a-指标详情-手机.html?m=profit&amp;p=month" class="flex items-center gap-0.5 font-label-sm text-label-sm text-muted active:opacity-60">明细<span class="material-symbols-outlined text-[15px]">chevron_right</span></a>
+</div>
+<div class="space-y-2" data-od="profit-months"><div class="py-3 font-body-sm text-[13px] text-muted">加载中…</div></div>
+</section>
+
+<!-- 收入结构 -->
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-title-md text-title-md font-semibold text-ink">收入结构</h2>
+<a href="01d-收入结构-手机.html" class="flex items-center gap-0.5"><span class="font-label-sm text-[11px] text-muted">明细</span><span class="material-symbols-outlined text-[16px] text-muted">chevron_right</span></a>
+</div>
+<div class="rounded-2xl bg-cream/70 px-3.5 py-3 font-body-sm text-[13px] text-muted leading-relaxed">月度堂食 / 外卖实收与团购券核销见「收入结构」明细。</div>
+</section>
+
+<!-- 成本异常 -->
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div data-od="cost-anomaly"><div class="py-3 font-body-sm text-[13px] text-muted">加载中…</div></div>
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-title-md text-title-md font-semibold text-ink">成本异常</h2>
+<span class="py-1 px-2 rounded-[6px] bg-risk/10 text-risk font-label-sm text-[11px]">2 项</span>
+</div>
+<div class="divide-y divide-line">
+<a href="01f1-成本明细-手机.html?c=raw" class="flex items-center justify-between py-2.5 active:opacity-60"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-risk"></span><span class="font-body-sm text-body-sm text-ink">酒水成本率</span></div><div class="flex items-center gap-2"><span class="font-headline text-[12px] text-risk font-semibold">+2.1pt</span><span class="material-symbols-outlined text-muted text-[16px]">chevron_right</span></div></a>
+<a href="01f1-成本明细-手机.html?c=wages" class="flex items-center justify-between py-2.5 active:opacity-60"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold"></span><span class="font-body-sm text-body-sm text-ink">人力支出</span></div><div class="flex items-center gap-2"><span class="font-headline text-[12px] text-ink font-semibold">超预算 3%</span><span class="material-symbols-outlined text-muted text-[16px]">chevron_right</span></div></a>
+</div>
+</section>
+</div>
+<div class="flex items-center gap-2.5 pt-2"><span class="font-label-sm text-[10px] text-muted opacity-60">04</span><h2 class="font-headline text-[19px] font-semibold text-ink tracking-tight">店铺管理</h2><div class="h-px flex-1 bg-line"></div><a href="02-店铺管理-手机.html" class="font-label-sm text-[11px] font-medium" style="color:#8a6a2f">完整页 ›</a></div><div class="flex flex-col gap-3"><div id="card-attendance" class="rounded-[20px] p-4 bg-paper" style="box-shadow:0 0 0 1px #dddcd5,0 6px 18px -8px rgba(26,34,56,0.06);cursor:pointer;">
+<div class="flex items-center justify-between"><span class="font-label-md text-[13px] font-medium text-ink">人力与巡检</span><span class="flex-none px-2 py-0.5 rounded-[6px] font-label-sm text-[10.5px] font-medium" style="background:rgba(168,135,74,.13);color:#8a6a2f" data-od="h-att-badge">—</span></div>
+<div class="grid grid-cols-2 gap-2 mt-3"><div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10.5px] text-muted leading-tight">在岗</div><div class="font-headline text-[15px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="h-onduty">—</div></div><div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10.5px] text-muted leading-tight">巡检</div><div class="font-headline text-[15px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="h-inspection">—</div></div></div>
+<p class="font-label-sm text-[11px] text-muted mt-2.5" data-od="h-att-names">—</p>
+</div><div id="card-inventory" class="rounded-[20px] p-4 bg-paper" style="box-shadow:0 0 0 1px #dddcd5,0 6px 18px -8px rgba(26,34,56,0.06);cursor:pointer;">
+<div class="flex items-center justify-between"><span class="font-label-md text-[13px] font-medium text-ink">库存与采购</span><span class="flex-none px-2 py-0.5 rounded-[6px] font-label-sm text-[10.5px] font-medium" style="background:rgba(155,75,56,.10);color:#9b4b38" data-od="h-inv-badge">—</span></div>
+<div class="grid grid-cols-3 gap-2 mt-3"><div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10.5px] text-muted leading-tight">库存货值</div><div class="font-headline text-[15px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="h-stock-value">—</div></div><div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10.5px] text-muted leading-tight">待确认报货</div><div class="font-headline text-[15px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="h-pending-purchase">—</div></div><div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10.5px] text-muted leading-tight">待处理缺货</div><div class="font-headline text-[15px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="h-shortage">—</div></div></div>
+<p class="font-label-sm text-[11px] text-muted mt-2.5" data-od="h-inv-note">—</p>
+</div><div class="rounded-[20px] p-4 bg-paper" style="box-shadow:0 0 0 1px #dddcd5,0 6px 18px -8px rgba(26,34,56,0.06);">
+<div class="flex items-center justify-between"><span class="font-label-md text-[13px] font-medium text-ink">Veno 公告栏</span><span class="flex-none px-2 py-0.5 rounded-[6px] font-label-sm text-[10.5px] font-medium" style="background:rgba(155,75,56,.10);color:#9b4b38" data-od="h-todo-badge">—</span></div>
+<div class="mt-2 divide-y divide-line" data-od="h-todo-list">
+<a href="01e1-报货单详情-手机.html" class="flex items-center justify-between py-2 active:opacity-60"><span class="font-body-sm text-[12.5px] text-ink">加载中…</span></a>
+</div>
+</div></div><div class="flex items-center gap-2.5 pt-2"><span class="font-label-sm text-[10px] text-muted opacity-60">05</span><h2 class="font-headline text-[19px] font-semibold text-ink tracking-tight">运营</h2><div class="h-px flex-1 bg-line"></div><a href="03-运营-手机.html" class="font-label-sm text-[11px] font-medium" style="color:#8a6a2f">完整页 ›</a></div><a href="03a-经营日历-手机.html" data-cal-bar class="flex items-center gap-3 rounded-[20px] p-4 bg-paper active:opacity-70" style="box-shadow:0 0 0 1px #dddcd5,0 6px 18px -8px rgba(26,34,56,0.06);"><span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-ink text-[19px]">calendar_month</span></span><span class="flex-1 min-w-0"><span class="flex items-center gap-2"><span class="font-label-md text-[13px] font-medium text-ink">接下来 7 天</span><span class="font-label-sm text-[11px] text-muted" data-cal-bar-count>—</span><span class="cal-badge" data-cal-badge="pill" hidden></span></span><span class="block font-label-sm text-[11px] text-muted mt-0.5 truncate" data-cal-bar-preview>营销活动与全店任务</span></span><span class="material-symbols-outlined text-muted text-[18px]">chevron_right</span></a><div data-od="h-ops" class="flex flex-col gap-3"><div class="rounded-[20px] p-4 bg-paper font-body-sm text-[13px] text-muted" style="box-shadow:0 0 0 1px #dddcd5;">加载中…</div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><!-- 日期 / 月份选择面板 -->
+<div id="pickerMask" class="fixed inset-0 z-[60] bg-ink/20 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+<div id="pickerSheet" class="fixed left-0 right-0 bottom-0 z-[61] bg-paper rounded-t-[24px] pb-safe translate-y-full transition-transform duration-300" style="box-shadow: 0 -8px 32px rgba(26,34,56,0.14);">
+<div class="pt-2.5 pb-1 flex justify-center"><span class="w-10 h-1 rounded-full bg-line"></span></div>
+<div class="flex items-center justify-between px-5 py-1.5">
+<button id="pickPrev" type="button" aria-label="上一页" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center active:scale-95 transition-transform"><span class="material-symbols-outlined text-[18px] text-ink">chevron_left</span></button>
+<span id="pickTitle" class="font-title-md text-title-md font-semibold text-ink">2026年11月</span>
+<button id="pickNext" type="button" aria-label="下一页" class="w-8 h-8 rounded-full bg-cream flex items-center justify-center active:scale-95 transition-transform"><span class="material-symbols-outlined text-[18px] text-ink">chevron_right</span></button>
+</div>
+<div class="px-4 pt-1 pb-3">
+<div id="pickWeek" class="grid grid-cols-7 text-center mb-1">
+<span class="py-1 font-label-sm text-[11px] text-muted">一</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">二</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">三</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">四</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">五</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">六</span>
+<span class="py-1 font-label-sm text-[11px] text-muted">日</span>
+</div>
+<div id="pickGridDays" class="grid grid-cols-7 gap-y-1"></div>
+<div id="pickGridMonths" class="grid grid-cols-4 gap-2" style="display:none"></div>
+</div>
+<div class="flex items-center justify-between px-5 py-3 border-t border-line/60">
+<button id="pickToday" type="button" class="font-label-md text-label-md text-muted">回到今天</button>
+<button id="pickClose" type="button" class="px-5 py-1.5 rounded-full bg-ink text-paper font-label-md text-label-md font-medium">完成</button>
+</div>
+</div>
+<!-- 动态单元格所需的类，确保样式被生成 -->
+<div class="hidden"><span class="mx-auto w-9 h-9 rounded-full font-body-sm flex items-center justify-center active:bg-cream bg-ink text-paper font-semibold ring-1 ring-gold/45 text-gold h-10 rounded-xl"></span></div>
+<script>
+(function(){
+  var now = new Date(Date.now() + 5 * 3600e3);
+  var TODAY = { y: now.getUTCFullYear(), m: now.getUTCMonth() + 1, d: now.getUTCDate() };
+  var WEEK = ['日','一','二','三','四','五','六'];
+  var params = new URLSearchParams(location.search);
+  var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(params.get('date') || '');
+  var startDay = dm ? new Date(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3])) : new Date(TODAY.y, TODAY.m - 1, TODAY.d);
+  var state = {
+    view: params.get('view') === 'month' ? 'month' : 'day',
+    day: startDay,
+    month: new Date(startDay.getFullYear(), startDay.getMonth(), 1),
+    cursor: new Date(startDay.getFullYear(), startDay.getMonth(), 1)
+  };
+  window.__owner4 = {
+    state: state,
+    fmt: function(d){ var p = function(n){ return n < 10 ? '0' + n : '' + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  };
+
+  var label = document.getElementById('periodLabel');
+  var sync = document.getElementById('syncHint');
+  var dayView = document.getElementById('view-day');
+  var monthView = document.getElementById('view-month');
+  var monthBadge = document.getElementById('monthBadge');
+  var btns = document.querySelectorAll('[data-view]');
+  var mask = document.getElementById('pickerMask');
+  var sheet = document.getElementById('pickerSheet');
+  var title = document.getElementById('pickTitle');
+  var gridDays = document.getElementById('pickGridDays');
+  var gridMonths = document.getElementById('pickGridMonths');
+  var weekRow = document.getElementById('pickWeek');
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function sameDay(a, b){
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function todayDate(){ return new Date(TODAY.y, TODAY.m - 1, TODAY.d); }
+
+  function render(){
+    var isDay = state.view === 'day';
+    dayView.style.display = isDay ? '' : 'none';
+    monthView.style.display = isDay ? 'none' : '';
+    label.textContent = isDay
+      ? (state.day.getMonth() + 1) + '月' + state.day.getDate() + '日 周' + WEEK[state.day.getDay()]
+      : state.month.getFullYear() + '年' + (state.month.getMonth() + 1) + '月';
+    monthBadge.textContent = state.month.getFullYear() + '-' + pad(state.month.getMonth() + 1);
+    sync.style.display = (isDay && sameDay(state.day, todayDate())) ? '' : 'none';
+    var stateDate = isDay ? window.__owner4.fmt(state.day) : state.month.getFullYear() + '-' + pad(state.month.getMonth() + 1) + '-01';
+    var url = new URL(location.href);
+    if (isDay && sameDay(state.day, todayDate())) url.searchParams.delete('date');
+    else url.searchParams.set('date', stateDate);
+    if (isDay) url.searchParams.delete('view');
+    else url.searchParams.set('view', 'month');
+    history.replaceState(null, '', url.pathname + url.search);
+    try {
+      window.dispatchEvent(new CustomEvent('owner4:date', { detail: { view: state.view, date: stateDate, month: state.month.getFullYear() + '-' + pad(state.month.getMonth() + 1) } }));
+    } catch (e) {}
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-view') === state.view;
+      btns[i].className = 'px-3 py-[3px] rounded-full font-label-sm text-label-sm font-medium transition-colors ' + (on ? 'bg-ink text-paper' : 'text-muted');
+    }
+  }
+
+  function cell(cls, text, onClick){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function renderPicker(){
+    var isDay = state.view === 'day';
+    weekRow.style.display = isDay ? '' : 'none';
+    gridDays.style.display = isDay ? '' : 'none';
+    gridMonths.style.display = isDay ? 'none' : '';
+    gridDays.innerHTML = '';
+    gridMonths.innerHTML = '';
+
+    if (isDay){
+      var y = state.cursor.getFullYear();
+      var m = state.cursor.getMonth();
+      title.textContent = y + '年' + (m + 1) + '月';
+      var start = (new Date(y, m, 1).getDay() + 6) % 7;
+      var count = new Date(y, m + 1, 0).getDate();
+      for (var i = 0; i < start; i++){
+        gridDays.appendChild(document.createElement('span'));
+      }
+      for (var d = 1; d <= count; d++){
+        (function(d){
+          var date = new Date(y, m, d);
+          var sel = sameDay(date, state.day);
+          var isToday = sameDay(date, todayDate());
+          var cls = 'mx-auto w-9 h-9 rounded-full font-body-sm flex items-center justify-center transition-colors ';
+          if (sel) cls += 'bg-ink text-paper font-semibold';
+          else if (isToday) cls += 'text-gold font-semibold ring-1 ring-gold/45';
+          else cls += 'text-ink active:bg-cream';
+          gridDays.appendChild(cell(cls, d, function(){
+            state.day = date;
+            state.month = new Date(date.getFullYear(), date.getMonth(), 1);
+            render();
+            closePicker();
+          }));
+        })(d);
+      }
+    } else {
+      var yr = state.cursor.getFullYear();
+      title.textContent = yr + '年';
+      for (var mm = 1; mm <= 12; mm++){
+        (function(mm){
+          var sel = state.month.getFullYear() === yr && state.month.getMonth() === mm - 1;
+          var cls = 'h-10 rounded-xl font-body-sm flex items-center justify-center transition-colors ' + (sel ? 'bg-ink text-paper font-semibold' : 'text-ink active:bg-cream');
+          gridMonths.appendChild(cell(cls, mm + '月', function(){
+            state.month = new Date(yr, mm - 1, 1);
+            render();
+            closePicker();
+          }));
+        })(mm);
+      }
+    }
+  }
+
+  function openPicker(){
+    state.cursor = state.view === 'day'
+      ? new Date(state.day.getFullYear(), state.day.getMonth(), 1)
+      : new Date(state.month.getFullYear(), 0, 1);
+    renderPicker();
+    document.body.style.overflow = 'hidden';
+    mask.classList.remove('opacity-0', 'pointer-events-none');
+    sheet.classList.remove('translate-y-full');
+  }
+  function closePicker(){
+    document.body.style.overflow = '';
+    mask.classList.add('opacity-0', 'pointer-events-none');
+    sheet.classList.add('translate-y-full');
+  }
+
+  document.getElementById('dateBtn').addEventListener('click', openPicker);
+  mask.addEventListener('click', closePicker);
+  document.getElementById('pickClose').addEventListener('click', closePicker);
+  document.getElementById('pickPrev').addEventListener('click', function(){
+    state.cursor = state.view === 'day'
+      ? new Date(state.cursor.getFullYear(), state.cursor.getMonth() - 1, 1)
+      : new Date(state.cursor.getFullYear() - 1, 0, 1);
+    renderPicker();
+  });
+  document.getElementById('pickNext').addEventListener('click', function(){
+    state.cursor = state.view === 'day'
+      ? new Date(state.cursor.getFullYear(), state.cursor.getMonth() + 1, 1)
+      : new Date(state.cursor.getFullYear() + 1, 0, 1);
+    renderPicker();
+  });
+  document.getElementById('pickToday').addEventListener('click', function(){
+    state.day = todayDate();
+    state.month = new Date(TODAY.y, TODAY.m - 1, 1);
+    state.cursor = state.view === 'day' ? new Date(TODAY.y, TODAY.m - 1, 1) : new Date(TODAY.y, 0, 1);
+    render();
+    closePicker();
+  });
+
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', function(){
+      state.view = this.getAttribute('data-view');
+      render();
+    });
+  }
+
+  render();
+})();
+
+document.querySelectorAll('[data-month-link]').forEach(function(el){
+  el.addEventListener('click', function(){
+    location.href = '01a-指标详情-手机.html?m=' + this.getAttribute('data-month-link') + '&p=month';
+  });
+});
+</script>
+<script>
+(function(){var d=document.getElementById('donut');if(!d)return;
+var segs=[].slice.call(d.querySelectorAll('.seg')),legs=[].slice.call(document.querySelectorAll('#donutLegs [data-leg]')),
+v=document.getElementById('donutVal'),l=document.getElementById('donutLab'),cur=-1;
+function apply(i){segs.forEach(function(s,k){s.style.strokeWidth=(k===i)?'18':'14';s.style.opacity=(i<0||k===i)?'1':'0.4';});
+legs.forEach(function(x,k){x.style.background=(k===i)?'#f2efe8':'';});
+if(i<0){v.textContent=v.dataset.baseVal||'—';l.textContent=l.dataset.baseLab||'营业额';}else{if(!v.dataset.baseVal&&v.textContent&&v.textContent!=='—')v.dataset.baseVal=v.textContent;if(!l.dataset.baseLab&&l.textContent)l.dataset.baseLab=l.textContent;v.textContent=segs[i].dataset.amount;l.textContent=segs[i].dataset.name+' '+segs[i].dataset.pct;}}
+segs.forEach(function(s,i){s.addEventListener('click',function(){cur=(cur===i)?-1:i;apply(cur);});});
+legs.forEach(function(x,i){x.addEventListener('click',function(){cur=(cur===i)?-1:i;apply(cur);});});})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

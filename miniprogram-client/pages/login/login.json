@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "登录",
+  "navigationBarBackgroundColor": "#F1EBDE",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "member-join": "/components/member-join/index",
+    "agreement-consent": "/components/agreement-consent/index"
+  }
+}

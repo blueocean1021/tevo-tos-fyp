@@ -1,0 +1,35 @@
+<view class="page-motion {{pageMotion}} page">
+  <view class="hero">
+    <image wx:if="{{item.img && !imageError}}" class="hero-img" src="{{item.img}}" mode="aspectFill" binderror="onImageError"></image>
+    <view wx:else class="hero-placeholder">Tévo<text>{{t.menu_image_pending}}</text></view>
+    <view class="close" bindtap="close">✕</view>
+  </view>
+
+  <scroll-view class="sheet" scroll-y>
+    <view class="name">{{item.name}}</view>
+    <view class="en">{{item.en}} · {{item.tone}}</view>
+    <view wx:if="{{item.story}}" class="story">「{{item.story}}」</view>
+    <view class="price big">¥{{unitPrice}}</view>
+
+    <view wx:for="{{item.modifiers}}" wx:key="id" wx:for-item="g" class="group">
+      <view class="glabel">{{g.name}}<text wx:if="{{g.type==='multi'}}" class="gm">{{t.sheet_multi}}</text></view>
+      <view class="chips">
+        <view wx:for="{{g.options}}" wx:key="id" wx:for-item="o"
+              class="dchip {{selectedMap[o.id] ? 'on' : ''}}"
+              data-group="{{g.id}}" data-option="{{o.id}}" data-type="{{g.type}}" bindtap="onOptionTap">
+          {{o.name}}<text wx:if="{{o.price>0}}"> +{{o.price}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="pad"></view>
+  </scroll-view>
+
+  <view class="foot">
+    <view wx:if="{{!readOnly}}" class="stepper">
+      <view class="sbtn" bindtap="minus">－</view>
+      <view class="snum">{{qty}}</view>
+      <view class="sbtn" bindtap="plus">＋</view>
+    </view>
+    <button class="addbtn" disabled="{{readOnly}}" bindtap="addCart">{{readOnly ? t.menu_preview_readonly : t.sheet_add}} · ¥{{price}}</button>
+  </view>
+</view>

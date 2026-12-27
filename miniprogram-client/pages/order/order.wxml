@@ -1,0 +1,66 @@
+<view class="page-motion {{pageMotion}} page">
+  <view class="topbar">
+    <view class="close" bindtap="goHome">✕</view>
+    <view class="brandword">Tévo</view>
+    <view class="ph"></view>
+  </view>
+
+  <order-receipt wx:if="{{receipt}}" receipt="{{receipt}}" detail="{{true}}"/>
+  <block wx:else>
+  <view class="status">
+    <view class="check check-pop ring-pulse">{{order.business.isPos || order.business.refundActive ? '·' : '✓'}}</view>
+    <view class="big">{{order.status || t.loading}}</view>
+    <view class="oid muted">{{t.order_no}} #{{orderId}}</view>
+  </view>
+
+  <view wx:if="{{!dead && !order.business.isPos && !order.business.refundActive}}" class="steps">
+    <view wx:for="{{steps}}" wx:key="*this" class="step {{index<=activeIndex?'on':''}}">
+      <view class="dot">{{index<activeIndex ? '✓' : ''}}</view>
+      <view class="slabel">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{order.business.rows.length}}" class="business-status">
+    <view wx:for="{{order.business.rows}}" wx:key="id" class="business-row">
+      <text>{{item.label}}</text><text class="business-value">{{item.text}}</text>
+    </view>
+    <view wx:if="{{paid && order.business.isPos && !order.business.refundActive}}" class="business-hint">{{t.biz_no_repay}}</view>
+  </view>
+
+  <view class="summary">
+    <view class="s-head between">
+      <text class="muted-b">{{t.order_way}}</text>
+      <text class="s-table">{{order.table.label}}</text>
+    </view>
+    <view class="divider-beige"></view>
+    <view wx:for="{{items}}" wx:key="menu_item_id" class="s-line">
+      <view class="s-info">
+        <view class="s-name">{{item.name}}</view>
+        <view wx:if="{{item.modText}}" class="s-mod">{{item.modText}}</view>
+      </view>
+      <view class="s-qty">x{{item.qty}}</view>
+      <view class="s-price">{{item.lineTotal}}</view>
+    </view>
+    <view class="divider-beige"></view>
+    <view wx:if="{{discountText}}" class="s-total between s-cutline">
+      <text class="muted-b">{{t.checkout_points}}</text>
+      <text class="s-cut">-{{discountText}}</text>
+    </view>
+    <view class="s-total between">
+      <text class="muted-b">{{t.order_count_pre}}{{items.length}}{{t.order_count_suf}}</text>
+      <text>{{paid && !dead ? t.order_paid : t.cart_total}}<text class="s-pay">{{total}}</text></text>
+    </view>
+  </view>
+
+  </block>
+
+  <view class="refund-contact-note">{{t.order_refund_contact}}</view>
+
+  <view wx:if="{{!dead && pointsEarned > 0}}" class="pointscard">★ {{t.order_earned_pre}}{{pointsEarned}}{{t.order_earned_suf}}</view>
+
+  <!-- 开票：抬头让顾客自己打字填，比店员听写准（2026-08-03） -->
+  <view wx:if="{{canInvoice}}" class="inv-btn press" hover-class="press-hover" hover-stay-time="80" bindtap="onInvoice">{{t.inv_apply}}</view>
+  <view wx:elif="{{invStatus}}" class="inv-state">{{invStatus}}</view>
+
+  <view class="home-btn press" hover-class="press-hover" hover-stay-time="80" bindtap="goHome">{{t.order_home}}</view>
+</view>

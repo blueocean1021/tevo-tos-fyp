@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "pixel-name": "/components/pixel-name/index",
+    "card-skeleton": "/components/card-skeleton/index"
+  }
+}

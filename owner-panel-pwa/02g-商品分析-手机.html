@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 商品分析</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}@media (prefers-reduced-motion:reduce){main{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<style>
+summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+.chev{transition:transform .2s ease}
+details[open] .chev{transform:rotate(180deg)}
+/* —— 商品分析：视觉层 —— */
+.pm-card{background:#fcfbf8;border-radius:24px;padding:20px;box-shadow:0 0 0 1px #dddcd5,0 12px 30px -18px rgba(26,34,56,.28)}
+.pm-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;background:linear-gradient(152deg,#141d36 0%,#0b1226 58%,#060c1c 100%);box-shadow:0 18px 36px -22px rgba(6,12,28,.75)}
+.pm-hero-glow{position:absolute;right:-46px;top:-64px;width:190px;height:190px;border-radius:9999px;background:radial-gradient(circle,rgba(201,171,109,.40) 0%,rgba(168,135,74,.12) 45%,transparent 70%);pointer-events:none}
+.pm-hero-arc{position:absolute;right:-30px;bottom:-58px;width:150px;height:150px;border-radius:9999px;border:1px solid rgba(242,239,232,.13);pointer-events:none}
+.pm-seg{display:inline-flex;position:relative;padding:3px;border-radius:9999px;background:rgba(255,255,255,.62);box-shadow:0 0 0 1px #dddcd5;flex:none}
+.pm-seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9999px;background:#1a2238;transition:transform .28s cubic-bezier(.3,.8,.3,1);will-change:transform}
+.pm-seg-btn{position:relative;z-index:1;width:46px;padding:6px 0;border:0;background:transparent;border-radius:9999px;font-size:12px;font-weight:500;line-height:1;color:#626777;transition:color .22s ease;-webkit-tap-highlight-color:transparent}
+.pm-seg-btn[data-on="true"]{color:#fcfbf8}
+.pm-row{display:block;animation:pmRowIn .4s both cubic-bezier(.2,.7,.3,1)}
+@keyframes pmRowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.pm-donut circle{transition:stroke-dasharray .7s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.pm-row{animation:none}.pm-seg-thumb{transition:none}.pm-donut circle{transition:none}}
+</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">商品分析</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>11月4日 周三</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen" data-od="pm-body"><div class="flex flex-col w-full px-space-md space-y-3.5 pb-2">
+
+<div class="flex items-center gap-2 pt-0.5">
+<div class="pm-seg" data-od="pm-range">
+<span class="pm-seg-thumb" aria-hidden="true"></span>
+<button type="button" data-range="day" class="pm-seg-btn" data-on="true">日</button>
+<button type="button" data-range="week" class="pm-seg-btn">周</button>
+<button type="button" data-range="month" class="pm-seg-btn">月</button>
+</div>
+<button type="button" data-date-picker class="ml-auto inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white/60 font-label-sm text-label-sm text-muted whitespace-nowrap active:scale-95 transition" style="box-shadow: 0 0 0 1px #dddcd5;">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span><span data-date-short>11-04</span>
+</button>
+</div>
+
+<section class="pm-hero">
+<div class="pm-hero-glow"></div>
+<div class="pm-hero-arc"></div>
+<div class="relative">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-[10.5px] text-paper/50 tracking-[0.16em]">商品实收</span>
+<span class="font-label-sm text-[10px] text-paper/40 truncate" data-od="pm-range-text">—</span>
+</div>
+<div class="mt-2.5 flex items-baseline" style="font-variant-numeric: tabular-nums;">
+<span class="font-headline text-[33px] leading-none font-semibold text-paper tracking-[-0.02em]" data-od="pm-revenue">—</span>
+</div>
+<div class="mt-4 pt-3.5 grid grid-cols-4 gap-2" style="border-top:1px solid rgba(242,239,232,.14)">
+<div class="min-w-0">
+<div class="font-label-sm text-[10px] text-paper/45">售出</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-paper leading-none truncate" style="font-variant-numeric: tabular-nums;" data-od="pm-qty">—</div>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-[10px] text-paper/45">退货</div>
+<div class="mt-1 font-headline text-[15px] font-semibold leading-none truncate" style="font-variant-numeric: tabular-nums;color:#d9a08c" data-od="pm-returned">—</div>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-[10px] text-paper/45">优惠</div>
+<div class="mt-1 font-headline text-[15px] font-semibold leading-none truncate" style="font-variant-numeric: tabular-nums;color:#e0c48a" data-od="pm-discount">—</div>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-[10px] text-paper/45">已核成本</div>
+<div class="mt-1 font-headline text-[15px] font-semibold text-paper leading-none truncate" style="font-variant-numeric: tabular-nums;" data-od="pm-matched">—</div>
+</div>
+</div>
+<div class="mt-4 pt-3.5" style="border-top:1px solid rgba(242,239,232,.14)">
+<div class="flex items-center gap-1.5">
+<span class="w-5 h-5 rounded-full bg-cream flex items-center justify-center overflow-hidden shrink-0"><img src="assets/veno-head.png" alt="Veno" style="width:19px;height:19px;display:block;transform:scale(2.35);mix-blend-mode:multiply"/></span>
+<span class="font-label-sm text-[10px] text-paper/50 tracking-[0.12em]">VENO 判断</span>
+<span class="ml-auto px-1.5 py-px rounded-[4px] font-label-sm text-[9.5px] text-paper/45" style="background:rgba(242,239,232,.08)">经营诊断</span>
+</div>
+<p class="mt-2 font-body-md text-[13px] text-paper/80 leading-[1.8] pl-3" style="border-left:2px solid rgba(201,171,109,.5)" data-od="pm-insight">—</p>
+</div>
+</div>
+</section>
+
+<section class="pm-card">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-md text-title-md font-semibold text-ink">品类结构</h2>
+<span class="font-label-sm text-[10.5px] text-muted">按实收占比</span>
+</div>
+<div data-od="pm-categories">
+<div class="py-2 font-label-sm text-[12px] text-muted">加载中…</div>
+</div>
+<details class="mt-4 pt-3" style="border-top:1px solid rgba(221,220,213,.75)">
+<summary class="flex items-center justify-between py-0.5">
+<span class="font-label-sm text-[11.5px] text-muted">查看原始系列</span>
+<span class="material-symbols-outlined text-[18px] text-muted chev">expand_more</span>
+</summary>
+<div class="grid grid-cols-2 gap-2 mt-2.5" data-od="pm-series">
+<div class="rounded-xl bg-cream/60 px-2.5 py-2 min-w-0 font-label-sm text-[10.5px] text-muted">加载中…</div>
+</div>
+</details>
+</section>
+
+<section class="pm-card">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink shrink-0">商品排行</h2>
+<div class="flex items-center gap-1" data-od="pm-sort">
+<button type="button" data-rank="revenue" class="px-2.5 py-1 rounded-full bg-ink text-paper font-label-sm text-[10.5px] font-medium whitespace-nowrap transition-colors">收入</button>
+<button type="button" data-rank="qty" class="px-2.5 py-1 rounded-full bg-cream text-muted font-label-sm text-[10.5px] font-medium whitespace-nowrap transition-colors">销量</button>
+<button type="button" data-rank="discount" class="px-2.5 py-1 rounded-full bg-cream text-muted font-label-sm text-[10.5px] font-medium whitespace-nowrap transition-colors">优惠</button>
+</div>
+</div>
+<div class="mt-3 flex items-center gap-1.5 h-10 rounded-xl bg-cream/70 px-3" style="box-shadow: 0 0 0 1px #dddcd5;">
+<span class="material-symbols-outlined text-[18px] text-muted">search</span>
+<input type="search" placeholder="搜索商品" data-od="pm-search" class="flex-1 min-w-0 bg-transparent outline-none font-body-sm text-[13px] text-ink placeholder:text-muted"/>
+</div>
+<div class="mt-1" data-od="pm-list"><div class="py-4 font-label-sm text-[11.5px] text-muted">加载中…</div></div>
+</section>
+
+<p class="font-label-sm text-[11px] text-muted leading-[1.7] px-1 pb-1">口径：美团 POS 商品实收，已排除打包费、餐具等非经营项；毛利率只统计已匹配标准成本的商品。</p>
+<p class="font-label-sm text-[11px] text-muted leading-[1.7] px-1 pb-1" data-od="pm-coverage">—</p>
+
+</div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script src="assets/owner-data.js" defer></script></body></html>

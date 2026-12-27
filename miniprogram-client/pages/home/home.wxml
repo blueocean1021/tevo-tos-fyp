@@ -1,0 +1,76 @@
+<view class="tab-page-motion {{pageMotion}} page">
+  <view class="home-intro">
+  <view class="home-first-screen">
+  <!-- 全屏大片海报 -->
+  <view class="tab-motion-content hero">
+    <image class="home-signature" src="/images/home-signature.svg" mode="aspectFit" aria-label="Tévo Lounge · Tea Time Together"></image>
+    <image wx:if="{{!posterErr}}" class="hero-img" src="/images/poster-extended-generated.jpg" mode="aspectFill" binderror="onPosterError"></image>
+    <view wx:else class="hero-fallback">
+      <view class="hf-brand">Tévo</view>
+      <view class="hf-sub">LOUNGE</view>
+      <view class="hf-tip">{{t.home_welcome}}</view>
+    </view>
+    <view class="hero-fade"></view>
+    <view class="hero-chip">{{table.label || t.home_welcome}}</view>
+  </view>
+
+  <!-- 入口区 -->
+  <view class="tab-motion-content entries">
+    <view class="two-col">
+      <view class="col press" hover-class="press-hover" hover-stay-time="80" bindtap="goMenu">
+        <view class="col-cn">{{t.home_order}}</view>
+        <view class="col-en">{{t.home_order_sub}}</view>
+      </view>
+      <view class="col-div"></view>
+      <view wx:if="{{!loginPilot}}" class="col press" hover-class="press-hover" hover-stay-time="80" bindtap="openTakeaway">
+        <view class="col-cn">{{t.home_orders}}</view>
+        <view class="col-en">{{t.home_orders_sub}}</view>
+      </view>
+    </view>
+
+    <view class="thin-div"></view>
+
+    <view class="quick-row">
+      <view class="q q-language">
+        <language-switch active="{{active !== false && foreground !== false && !showLogin && !showTeamNotice && !showWallet && !recommendItem && !showWifiSheet}}" />
+      </view>
+      <view class="q press" hover-class="press-hover" hover-stay-time="80" bindtap="openWallet">
+        <view class="q-icon"><view class="ic ic-card rowic"></view></view><text>{{t.home_member}}</text>
+      </view>
+      <view class="q q-wifi">
+        <wifi-entry active="{{active !== false && foreground !== false && !showLogin && !showTeamNotice && !showWallet && !recommendItem}}" lang="{{lang}}" bind:sheetchange="onWifiSheetChange" />
+      </view>
+      <view wx:if="{{!loginPilot}}" class="q press" hover-class="press-hover" hover-stay-time="80" bindtap="goScan">
+        <view class="q-icon"><view class="ic ic-search rowic"></view></view><text>{{t.home_rescan}}</text>
+      </view>
+    </view>
+  </view>
+
+  </view>
+  <companions-scene class="home-companions" active="{{active !== false && foreground !== false && !showLogin && !showTeamNotice && !showWallet && !recommendItem && !showWifiSheet}}" />
+  </view>
+  <!-- Recommendations follow the companion scene with normal section spacing. -->
+  <view class="tab-motion-content sec"><text class="sec-cn">{{t.home_recommend}}</text><text class="sec-en">RECOMMENDED</text></view>
+  <view class="tab-motion-content grid">
+    <view wx:for="{{recommends}}" wx:key="id" class="gcard press" hover-class="press-hover" hover-stay-time="80" data-pid="{{item.id}}" bindtap="openRecommend">
+      <image wx:if="{{item.img}}" class="gimg" src="{{item.img}}" mode="aspectFit" lazy-load></image>
+      <view wx:else class="gimg gimg-empty">Tévo</view>
+      <view class="gname">{{item.name}}</view>
+      <view class="gen">{{item.en}}</view>
+      <view class="gbot">
+        <view class="gprice"><text>¥{{item.price}}</text><text wx:if="{{item.unitLabel}}" class="gunit"> / {{item.unitLabel}}</text></view>
+        <view class="gadd">↗</view>
+      </view>
+    </view>
+  </view>
+  <view style="height:40rpx"></view>
+
+  <team-notice wx:if="{{showTeamNotice}}" lang="{{lang}}" items="{{noticePosters}}" bindclose="closeTeamNotice" bindopenshop="openShopFromNotice" bindopenmenu="openMenuFromNotice" />
+
+  <product-card wx:if="{{recommendItem}}" item="{{recommendItem}}" bind:close="closeRecommend" />
+
+  <login-popup show="{{showLogin}}" title="{{t.home_join || ''}}" subtitle="{{t.home_join_sub || ''}}"
+    bind:success="onLoginOk" bind:close="onLoginClose"></login-popup>
+</view>
+
+<reward-panel wx:if="{{showWallet}}" sheet="{{true}}" lang="{{lang}}" bindclosing="onWalletClosing" bindclose="closeWallet" bindshop="openShop"/>

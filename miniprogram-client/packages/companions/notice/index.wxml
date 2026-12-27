@@ -1,0 +1,127 @@
+<view class="notice-mask" role="dialog" aria-modal="true" catchtap="stop">
+  <view class="notice-scrim" catchtouchmove="stop" catchtap="stop"></view>
+  <view class="notice-content">
+    <view class="notice-stage">
+      <swiper
+        class="notice-swiper"
+        current="{{swiperCurrent}}"
+        circular="{{true}}"
+        duration="{{320}}"
+        bindchange="onSwiperChange"
+        bindanimationfinish="onAnimationFinish"
+        bindtouchstart="onTouchStart"
+        bindtouchend="onTouchEnd"
+        bindtouchcancel="onTouchEnd"
+      >
+        <swiper-item wx:for="{{posters}}" wx:key="id" class="notice-slide">
+          <view
+            class="notice-card {{item.action === 'shop' || item.action === 'menu' ? 'notice-card-tappable' : ''}}"
+            data-index="{{index}}"
+            bindtap="onPosterTap"
+          >
+            <view class="notice-poster-frame {{item.tall ? 'notice-poster-frame-tall' : ''}}">
+              <view wx:if="{{item.kind === 'text'}}" class="notice-text-card">
+                <view class="notice-text-head">
+                  <text class="brand notice-text-brand">TÉVO LOUNGE</text>
+                  <text wx:if="{{item.badge}}" class="notice-text-badge">{{item.badge}}</text>
+                </view>
+                <text class="notice-text-title">{{lang === 'en' && item.title_en ? item.title_en : item.title}}</text>
+                <scroll-view class="notice-text-scroll" scroll-y>
+                  <text class="notice-text-body">{{lang === 'en' && item.body_en ? item.body_en : item.body}}</text>
+                  <text wx:if="{{lang !== 'en' && item.body_en}}" class="notice-text-body-en">{{item.body_en}}</text>
+                </scroll-view>
+                <button
+                  wx:if="{{item.action === 'shop' || item.action === 'menu'}}"
+                  size="mini"
+                  class="notice-text-cta"
+                  hover-class="notice-shop-circle-hover"
+                  hover-stay-time="60"
+                  catchtap="onOpenShopTap"
+                >{{item.action_label || (item.action === 'shop' ? (lang === 'en' ? 'Go to Points Shop' : '前往积分商城') : (lang === 'en' ? 'View Menu' : '前往点单菜单'))}}</button>
+              </view>
+              <block wx:else>
+                <image
+                  wx:if="{{!failedMap[item.id]}}"
+                  class="notice-poster"
+                  src="{{item.src}}"
+                  mode="aspectFit"
+                  data-id="{{item.id}}"
+                  binderror="onError"
+                  aria-label="{{item.ariaLabel}}"
+                />
+                <view wx:else class="notice-fallback">
+                  <text class="brand">TÉVO LOUNGE</text>
+                  <text class="notice-copy notice-copy-title">{{item.fallbackTitle}}</text>
+                  <text class="notice-copy">{{item.fallbackZh}}</text>
+                  <text class="notice-copy notice-copy-en">{{item.fallbackEn}}</text>
+                </view>
+                <button
+                  wx:if="{{item.action === 'shop' || item.action === 'menu'}}"
+                  size="mini"
+                  class="notice-shop-circle"
+                  hover-class="notice-shop-circle-hover"
+                  hover-stay-time="60"
+                  catchtap="onOpenShopTap"
+                  aria-label="{{item.action === 'menu' ? (lang === 'en' ? 'View Menu' : '前往点单菜单') : (lang === 'en' ? 'Go to Points Shop' : '前往积分商城换券')}}"
+                >
+                  <view class="arrow-glyph" />
+                </button>
+              </block>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <button
+        wx:if="{{posters.length > 1}}"
+        size="mini"
+        class="notice-nav notice-nav-prev"
+        hover-class="notice-nav-hover"
+        hover-stay-time="60"
+        catchtap="prev"
+        aria-label="{{lang === 'en' ? 'Previous poster' : '上一张海报'}}"
+      >
+        <view class="chevron chevron-left" />
+      </button>
+
+      <button
+        wx:if="{{posters.length > 1}}"
+        size="mini"
+        class="notice-nav notice-nav-next"
+        hover-class="notice-nav-hover"
+        hover-stay-time="60"
+        catchtap="next"
+        aria-label="{{lang === 'en' ? 'Next poster' : '下一张海报'}}"
+      >
+        <view class="chevron chevron-right" />
+      </button>
+    </view>
+
+    <view wx:if="{{posters.length > 1}}" class="notice-dots" role="tablist" catchtouchmove="stop">
+      <view
+        wx:for="{{posters}}"
+        wx:key="id"
+        class="notice-dot-hit"
+        data-index="{{index}}"
+        catchtap="onDotTap"
+        role="tab"
+        aria-selected="{{index === activeIndex}}"
+        aria-label="{{lang === 'en' ? ('Poster ' + (index + 1)) : ('第 ' + (index + 1) + ' 张海报')}}"
+      >
+        <view class="notice-dot {{index === activeIndex ? 'is-active' : ''}}" />
+      </view>
+    </view>
+
+    <button
+      size="mini"
+      class="notice-close"
+      hover-class="notice-close-hover"
+      hover-stay-time="60"
+      catchtap="close"
+      aria-label="关闭 / Close"
+    >
+      <view class="cross a" />
+      <view class="cross b" />
+    </button>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+:host{display:block;width:100%}
+.language-entry{display:flex;flex-direction:column;align-items:center;min-height:108rpx;box-sizing:border-box;color:#5C5149;transition:opacity .2s}
+.language-pressed{opacity:.65}
+.language-title{font-size:24rpx;line-height:34rpx;font-weight:400;white-space:nowrap;text-align:center}
+.animal-stage{width:100rpx;height:56rpx;margin-bottom:14rpx;position:relative;overflow:hidden;flex:none;pointer-events:none}
+.animal-stage.reverse{transform:scaleX(-1)}
+.animal-actor{position:absolute;left:18rpx;top:-10rpx;width:64rpx;height:64rpx;transform-origin:50% 82%;will-change:transform}
+.animal-frame{width:100%;height:100%;overflow:hidden;position:relative}
+.animal-sheet{position:absolute;width:400%;height:200%;max-width:none;opacity:0}.animal-sheet.visible{opacity:1}
+.animal-shadow{position:absolute;bottom:5rpx;left:27rpx;width:46rpx;height:3rpx;border-radius:50%;background:rgba(89,80,65,.06)}
+.animal-shadow.moving{animation:shadow-flight 1200ms ease-in-out both}
+.animal-actor.anticipate{transform:translateY(1rpx)}
+.animal-actor.rise{transform:translateY(0);transition:transform 120ms ease-out}
+.animal-actor.leave{animation:animal-leave 300ms cubic-bezier(.45,0,.8,.45) both}
+.animal-actor.enter{animation:animal-enter 300ms cubic-bezier(.2,.55,.4,1) both}
+.animal-actor.land{animation:animal-land 180ms ease-out both}
+.animal-actor.settle{transform:none}
+@keyframes animal-leave{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(-15rpx,-11rpx) rotate(-5deg)}100%{transform:translate(-92rpx,-21rpx) rotate(-8deg)}}
+@keyframes animal-enter{0%{transform:translate(92rpx,-20rpx) rotate(7deg)}64%{transform:translate(11rpx,-10rpx) rotate(3deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes animal-land{0%{transform:translateY(1.5rpx)}55%{transform:translateY(-1rpx)}100%{transform:none}}
+@keyframes shadow-flight{0%,100%{opacity:1;transform:scaleX(1)}30%,65%{opacity:0;transform:scaleX(.6)}80%{opacity:.8;transform:scaleX(1.1)}}
+@media(prefers-reduced-motion:reduce){.animal-actor.leave,.animal-actor.enter{animation:none}.animal-actor.leave{visibility:hidden}.animal-shadow.moving{animation:none}.animal-actor.land{animation:none}}

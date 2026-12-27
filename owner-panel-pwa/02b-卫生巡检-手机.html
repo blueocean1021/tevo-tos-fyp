@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 卫生巡检</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<style>
+.sheet-mask{opacity:0;transition:opacity .22s ease}
+.sheet-panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#sheet.open .sheet-mask{opacity:1}
+#sheet.open .sheet-panel{transform:translateY(0)}
+</style><style>[data-od="b2-body"] ~ *{display:none !important}</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">卫生巡检</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="b2-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日卫生拍摄</span>
+<span class="font-label-sm text-[11px] text-muted">晚班截止 18:00</span>
+</div>
+<div class="mt-2 flex items-end gap-1.5">
+<span class="font-title-lg text-[34px] leading-none font-semibold text-ink" style="font-variant-numeric:tabular-nums;">15</span>
+<span class="font-headline text-[18px] text-muted leading-none mb-0.5">/ 18 点位</span>
+</div>
+<div class="mt-3 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:83%"></div></div>
+<div class="mt-4"><div class="grid grid-cols-3 gap-2"><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">待复核</div><div class="font-headline text-[16px] text-gold font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">需重拍</div><div class="font-headline text-[16px] text-risk font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">未拍</div><div class="font-headline text-[16px] text-risk font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">3</div></div></div></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">区域 × 班次</h2><span class="font-label-sm text-label-sm text-muted">已拍 / 应拍</span></div>
+<div class="flex items-center gap-1.5 mb-1.5"><span></span><span class="text-center font-label-sm text-[10px] text-muted">早班</span><span class="text-center font-label-sm text-[10px] text-muted">晚班</span><span class="text-center font-label-sm text-[10px] text-muted">合计</span></div>
+<div class="space-y-1.5"><div class="flex items-center gap-1.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">吧台</span><div class="grid grid-cols-3 gap-1.5 flex-1"><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">2/2</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.31);color:#1a2238;">1/2</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-risk font-semibold" style="background:rgba(155,75,56,0.10);">3/4</div></div></div><div class="flex items-center gap-1.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">前厅</span><div class="grid grid-cols-3 gap-1.5 flex-1"><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">2/2</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.31);color:#1a2238;">1/2</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-risk font-semibold" style="background:rgba(155,75,56,0.10);">3/4</div></div></div><div class="flex items-center gap-1.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">后厨</span><div class="grid grid-cols-3 gap-1.5 flex-1"><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">3/3</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.39);color:#fcfbf8;">2/3</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-risk font-semibold" style="background:rgba(155,75,56,0.10);">5/6</div></div></div><div class="flex items-center gap-1.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">卫生间</span><div class="grid grid-cols-3 gap-1.5 flex-1"><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">1/1</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">1/1</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-ink" style="background:rgba(26,34,56,0.04);">2/2</div></div></div><div class="flex items-center gap-1.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">门头</span><div class="grid grid-cols-3 gap-1.5 flex-1"><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px]" style="background:rgba(26,34,56,0.56);color:#fcfbf8;">2/2</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-muted" style="background:rgba(26,34,56,0.03);">—</div><div class="h-9 rounded-[8px] flex items-center justify-center font-label-sm text-[11px] text-ink" style="background:rgba(26,34,56,0.04);">2/2</div></div></div></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">未拍点位</h2><span class="font-label-sm text-label-sm text-muted">3 个</span></div>
+<div><a href="02b-卫生巡检-手机.html" class="flex items-center justify-between py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">吧台 · 前台冰柜</div><div class="font-label-sm text-[11px] text-muted mt-0.5">晚班 · 应拍 18:00 前</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">未拍</span></a><a href="02b-卫生巡检-手机.html" class="flex items-center justify-between py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">前厅 · 门口迎宾区</div><div class="font-label-sm text-[11px] text-muted mt-0.5">晚班 · 应拍 18:00 前</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">未拍</span></a><a href="02b-卫生巡检-手机.html" class="flex items-center justify-between py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">后厨 · 货架</div><div class="font-label-sm text-[11px] text-muted mt-0.5">晚班 · 应拍 18:00 前</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">未拍</span></a></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">AI 初审待复核</h2><span class="font-label-sm text-label-sm text-muted">2 条</span></div>
+<div><a href="02b1-点位详情-手机.html?p=ice" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="w-11 h-11 rounded-xl shrink-0" style="background:linear-gradient(135deg,#e9e6dd,#d6d2c6)"></div><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><span class="font-body-sm text-body-sm text-ink font-medium truncate">吧台 · 制冰机</span><span class="px-2 py-0.5 rounded-[5px] bg-gold/12 text-gold font-label-sm text-[11px] font-medium whitespace-nowrap">建议看一眼</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5 truncate">接水盘有残留，未拍到清空后的状态</div><div class="font-label-sm text-[10px] text-muted mt-0.5">琪琪 · 16:42</div></div><span class="material-symbols-outlined text-[18px] text-muted shrink-0">chevron_right</span></a><a href="02b1-点位详情-手机.html?p=bench" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="w-11 h-11 rounded-xl shrink-0" style="background:linear-gradient(135deg,#e9e6dd,#d6d2c6)"></div><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><span class="font-body-sm text-body-sm text-ink font-medium truncate">后厨 · 操作台</span><span class="px-2 py-0.5 rounded-[5px] bg-gold/12 text-gold font-label-sm text-[11px] font-medium whitespace-nowrap">建议看一眼</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5 truncate">抹布未收纳，台面有零星水渍</div><div class="font-label-sm text-[10px] text-muted mt-0.5">凯子 · 17:06</div></div><span class="material-symbols-outlined text-[18px] text-muted shrink-0">chevron_right</span></a></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">需重拍</h2><span class="font-label-sm text-label-sm text-muted">1 条</span></div>
+<div><a href="02b1-点位详情-手机.html?p=fridge" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="w-11 h-11 rounded-xl shrink-0" style="background:linear-gradient(135deg,#ded9cd,#c9c3b4)"></div><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><span class="font-body-sm text-body-sm text-ink font-medium">后厨 · 冷柜内侧</span><span class="px-2 py-0.5 rounded-[5px] bg-risk/10 text-risk font-label-sm text-[11px] font-medium whitespace-nowrap">需重拍</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">照片过暗，看不清层架与封条</div><div class="font-label-sm text-[10px] text-muted mt-0.5">凯子 · 17:08</div></div><span class="material-symbols-outlined text-[18px] text-muted shrink-0">chevron_right</span></a></div>
+</section></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><div id="sheet" class="fixed inset-0 z-[100] hidden">
+<div class="sheet-mask absolute inset-0 bg-ink/35 backdrop-blur-[2px]" data-sheet-close></div>
+<div class="sheet-panel absolute left-0 right-0 bottom-0 rounded-t-[24px] bg-paper px-space-md pt-3 pb-9" style="box-shadow:0 -8px 32px rgba(26,34,56,.14)">
+<div class="w-9 h-1 rounded-full bg-line mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0"><h3 id="sheet-title" class="font-title-md text-title-md font-semibold text-ink">指标说明</h3>
+<p id="sheet-sub" class="font-label-sm text-[11px] text-muted mt-0.5"></p></div>
+<button type="button" data-sheet-close aria-label="关闭" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center text-muted active:bg-cream shrink-0"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<p id="sheet-body" class="font-body-sm text-[13px] text-ink leading-[1.85] mt-3"></p>
+<div id="sheet-meta" class="mt-3 rounded-2xl bg-cream/70 px-3.5 py-3 space-y-1.5"></div>
+<a href="00-指标说明-手机.html" class="mt-4 flex items-center justify-between pt-3.5" style="box-shadow: inset 0 1px 0 #dddcd5">
+<span class="font-label-sm text-[11.5px] text-muted">全部指标定义与口径</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">指标说明<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span></a>
+</div></div><script>
+(function(){
+  var el = document.getElementById('sheet');
+  if (!el) return;
+  var S = window.__SHEETS__ || {};
+  function open(k){
+    var d = S[k]; if (!d) return;
+    document.getElementById('sheet-title').textContent = d.title || '指标说明';
+    document.getElementById('sheet-sub').textContent = d.sub || '';
+    document.getElementById('sheet-body').textContent = d.body || '';
+    var meta = document.getElementById('sheet-meta');
+    meta.innerHTML = '';
+    (d.meta || []).forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'flex items-baseline gap-2';
+      var a = document.createElement('span'); a.className = 'w-10 shrink-0 font-label-sm text-[10.5px] text-muted'; a.textContent = m[0];
+      var b = document.createElement('span'); b.className = 'font-label-sm text-[11.5px] text-ink leading-snug'; b.textContent = m[1];
+      row.appendChild(a); row.appendChild(b); meta.appendChild(row);
+    });
+    meta.style.display = (d.meta && d.meta.length) ? '' : 'none';
+    el.classList.remove('hidden');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+  }
+  function close(){ el.classList.remove('open'); setTimeout(function(){ el.classList.add('hidden'); }, 260); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-sheet]') : null;
+    if (t){ open(t.getAttribute('data-sheet')); return; }
+    if (e.target.closest && e.target.closest('[data-sheet-close]')) close();
+  });
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

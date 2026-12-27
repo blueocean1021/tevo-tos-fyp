@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 成本明细</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<style>[data-od="f1-body"] ~ *{display:none !important}</style>
+<script src="assets/chart-tap.js" defer></script><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="01a-指标详情-手机.html?m=profit&p=month" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">成本明细</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-month>2026年11月</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="f1-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><div id="cg-raw" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="font-label-md text-label-md text-muted">原料耗用</span>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;">¥20,180</div>
+<div class="flex items-center gap-2.5 mt-3">
+<span class="flex items-center gap-0.5 text-risk font-label-sm text-label-sm font-medium"><span class="material-symbols-outlined text-[15px]">trending_up</span><span>+2.1% 环比</span></span>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px]">占本月 22.3%</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gcostraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,88.5 L68.8,77.9 L129.6,60.8 L190.4,50.1 L251.2,41.6 L312.0,33.5 L312.0,112 Z" fill="url(#gcostraw)"/>
+<polyline points="8.0,88.5 68.8,77.9 129.6,60.8 190.4,50.1 251.2,41.6 312.0,33.5" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="88.5" r="11" fill="transparent" data-tip="6月 ¥17,600"/><circle class="c-hit" cx="68.8" cy="77.9" r="11" fill="transparent" data-tip="7月 ¥18,100"/><circle class="c-hit" cx="129.6" cy="60.8" r="11" fill="transparent" data-tip="8月 ¥18,900"/><circle class="c-hit" cx="190.4" cy="50.1" r="11" fill="transparent" data-tip="9月 ¥19,400"/><circle class="c-hit" cx="251.2" cy="41.6" r="11" fill="transparent" data-tip="10月 ¥19,800"/><circle class="c-hit" cx="312.0" cy="33.5" r="11" fill="transparent" data-tip="11月 ¥20,180"/>
+<circle cx="312.0" cy="33.5" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="21.5" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">2.02万</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>6月</span><span>8月</span><span>11月</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">关键指标</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="mt-1"><div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">采购入库</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥21,940</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">报损</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥1,240</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">库存周转</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">11 天</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">成本率</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">22.3%</div></div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">结构分布</h2><span class="font-label-sm text-label-sm text-muted"></span></div>
+<div class="mt-1"><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">酒水</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:42%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">42%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">食材</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:38%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">38%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">包材</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:12%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">12%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">清洁耗材</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:8%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">8%</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);"><div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">明细来源</h2><span class="font-label-sm text-label-sm text-muted"></span></div><div class="divide-y divide-line"><a href="02e-仓库采购-手机.html" class="flex items-center justify-between py-3 active:opacity-60"><span class="font-body-sm text-body-sm text-ink">采购入库</span><span class="flex items-center gap-1"><span class="font-headline text-[12px] text-ink" style="font-variant-numeric: tabular-nums;">¥21,940</span><span class="material-symbols-outlined text-[16px] text-muted">chevron_right</span></span></a><a href="02c-备料损耗-手机.html" class="flex items-center justify-between py-3 active:opacity-60"><span class="font-body-sm text-body-sm text-ink">报损单</span><span class="flex items-center gap-1"><span class="font-headline text-[12px] text-ink" style="font-variant-numeric: tabular-nums;">¥1,240</span><span class="material-symbols-outlined text-[16px] text-muted">chevron_right</span></span></a></div></section></div><div id="cg-wages" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="font-label-md text-label-md text-muted">工资</span>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;">¥20,100</div>
+<div class="flex items-center gap-2.5 mt-3">
+<span class="flex items-center gap-0.5 text-risk font-label-sm text-label-sm font-medium"><span class="material-symbols-outlined text-[15px]">trending_up</span><span>+0.4% 环比</span></span>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px]">占本月 22.3%</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gcostwages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,85.8 L68.8,77.1 L129.6,68.4 L190.4,64.0 L251.2,77.1 L312.0,59.6 L312.0,112 Z" fill="url(#gcostwages)"/>
+<polyline points="8.0,85.8 68.8,77.1 129.6,68.4 190.4,64.0 251.2,77.1 312.0,59.6" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="85.8" r="11" fill="transparent" data-tip="6月 ¥19,800"/><circle class="c-hit" cx="68.8" cy="77.1" r="11" fill="transparent" data-tip="7月 ¥19,900"/><circle class="c-hit" cx="129.6" cy="68.4" r="11" fill="transparent" data-tip="8月 ¥20,000"/><circle class="c-hit" cx="190.4" cy="64.0" r="11" fill="transparent" data-tip="9月 ¥20,050"/><circle class="c-hit" cx="251.2" cy="77.1" r="11" fill="transparent" data-tip="10月 ¥19,900"/><circle class="c-hit" cx="312.0" cy="59.6" r="11" fill="transparent" data-tip="11月 ¥20,100"/>
+<circle cx="312.0" cy="59.6" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="47.6" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">2.01万</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>6月</span><span>8月</span><span>11月</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">关键指标</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="mt-1"><div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">在职人数</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">9 人</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">总工时</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1,860 h</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">人时产出</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥46</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">加班工时</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">96 h</div></div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">结构分布</h2><span class="font-label-sm text-label-sm text-muted"></span></div>
+<div class="mt-1"><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">全职</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:62%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">62%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">兼职</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:28%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">28%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">临时</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:10%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">10%</span></div></div>
+</section>
+</div><div id="cg-rent" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="font-label-md text-label-md text-muted">房租</span>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;">¥17,600</div>
+<div class="flex items-center gap-2.5 mt-3">
+<span class="flex items-center gap-0.5 text-muted font-label-sm text-label-sm font-medium"><span class="material-symbols-outlined text-[15px]">trending_flat</span><span>持平 环比</span></span>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px]">占本月 19.5%</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gcostrent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,64.0 L68.8,64.0 L129.6,64.0 L190.4,64.0 L251.2,64.0 L312.0,64.0 L312.0,112 Z" fill="url(#gcostrent)"/>
+<polyline points="8.0,64.0 68.8,64.0 129.6,64.0 190.4,64.0 251.2,64.0 312.0,64.0" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="64.0" r="11" fill="transparent" data-tip="6月 ¥17,600"/><circle class="c-hit" cx="68.8" cy="64.0" r="11" fill="transparent" data-tip="7月 ¥17,600"/><circle class="c-hit" cx="129.6" cy="64.0" r="11" fill="transparent" data-tip="8月 ¥17,600"/><circle class="c-hit" cx="190.4" cy="64.0" r="11" fill="transparent" data-tip="9月 ¥17,600"/><circle class="c-hit" cx="251.2" cy="64.0" r="11" fill="transparent" data-tip="10月 ¥17,600"/><circle class="c-hit" cx="312.0" cy="64.0" r="11" fill="transparent" data-tip="11月 ¥17,600"/>
+<circle cx="312.0" cy="64.0" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="52.0" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">1.76万</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>6月</span><span>8月</span><span>11月</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">关键指标</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="mt-1"><div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">面积</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">120 ㎡</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">单价</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥147/㎡</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">合同到期</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2027-08</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">押金</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2 个月</div></div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">结构分布</h2><span class="font-label-sm text-label-sm text-muted"></span></div>
+<div class="mt-1"><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">租金</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:86%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">86%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">物业费</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:9%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">9%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">公摊水电</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:5%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">5%</span></div></div>
+</section>
+</div><div id="cg-utilities" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="font-label-md text-label-md text-muted">水电物业</span>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;">¥3,520</div>
+<div class="flex items-center gap-2.5 mt-3">
+<span class="flex items-center gap-0.5 text-green font-label-sm text-label-sm font-medium"><span class="material-symbols-outlined text-[15px]">trending_down</span><span>-3.1% 环比</span></span>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px]">占本月 3.9%</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gcostutilities" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,31.7 L68.8,43.9 L129.6,59.6 L190.4,68.4 L251.2,71.9 L312.0,91.1 L312.0,112 Z" fill="url(#gcostutilities)"/>
+<polyline points="8.0,31.7 68.8,43.9 129.6,59.6 190.4,68.4 251.2,71.9 312.0,91.1" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="31.7" r="11" fill="transparent" data-tip="6月 ¥3,860"/><circle class="c-hit" cx="68.8" cy="43.9" r="11" fill="transparent" data-tip="7月 ¥3,790"/><circle class="c-hit" cx="129.6" cy="59.6" r="11" fill="transparent" data-tip="8月 ¥3,700"/><circle class="c-hit" cx="190.4" cy="68.4" r="11" fill="transparent" data-tip="9月 ¥3,650"/><circle class="c-hit" cx="251.2" cy="71.9" r="11" fill="transparent" data-tip="10月 ¥3,630"/><circle class="c-hit" cx="312.0" cy="91.1" r="11" fill="transparent" data-tip="11月 ¥3,520"/>
+<circle cx="312.0" cy="91.1" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="79.1" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">0.35万</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>6月</span><span>8月</span><span>11月</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">关键指标</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="mt-1"><div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">用电</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2,860 度</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">用水</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">42 吨</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">电价</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥1.02/度</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">空调占比</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">46%</div></div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">结构分布</h2><span class="font-label-sm text-label-sm text-muted"></span></div>
+<div class="mt-1"><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">电费</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:68%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">68%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">水费</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:12%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">12%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">物业</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:20%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">20%</span></div></div>
+</section>
+</div><div id="cg-marketing" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<span class="font-label-md text-label-md text-muted">营销推广</span>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric: tabular-nums;">¥3,351</div>
+<div class="flex items-center gap-2.5 mt-3">
+<span class="flex items-center gap-0.5 text-risk font-label-sm text-label-sm font-medium"><span class="material-symbols-outlined text-[15px]">trending_up</span><span>+12.4% 环比</span></span>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px]">占本月 3.7%</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 6 个月</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gcostmarketing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">元</text>
+<path d="M8.0,112 L8.0,97.2 L68.8,78.8 L129.6,67.7 L190.4,60.3 L251.2,54.4 L312.0,27.0 L312.0,112 Z" fill="url(#gcostmarketing)"/>
+<polyline points="8.0,97.2 68.8,78.8 129.6,67.7 190.4,60.3 251.2,54.4 312.0,27.0" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="97.2" r="11" fill="transparent" data-tip="6月 ¥2,400"/><circle class="c-hit" cx="68.8" cy="78.8" r="11" fill="transparent" data-tip="7月 ¥2,650"/><circle class="c-hit" cx="129.6" cy="67.7" r="11" fill="transparent" data-tip="8月 ¥2,800"/><circle class="c-hit" cx="190.4" cy="60.3" r="11" fill="transparent" data-tip="9月 ¥2,900"/><circle class="c-hit" cx="251.2" cy="54.4" r="11" fill="transparent" data-tip="10月 ¥2,980"/><circle class="c-hit" cx="312.0" cy="27.0" r="11" fill="transparent" data-tip="11月 ¥3,351"/>
+<circle cx="312.0" cy="27.0" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="15.0" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">0.34万</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>6月</span><span>8月</span><span>11月</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">关键指标</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="mt-1"><div class="grid grid-cols-2 gap-2.5"><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">投放渠道</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">4 个</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">到店券核销</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">126 张</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">获客成本</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥26.6</div></div><div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">ROI</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">4.2</div></div></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">结构分布</h2><span class="font-label-sm text-label-sm text-muted"></span></div>
+<div class="mt-1"><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">点评推广</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:42%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">42%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">小红书</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:28%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">28%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">抖音</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:20%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">20%</span></div><div class="flex items-center gap-3 py-2"><span class="w-20 font-label-sm text-[12px] text-muted">其他</span><div class="flex-1 h-2 rounded-full bg-line/70 overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:10%"></div></div><span class="w-9 text-right font-label-sm text-[12px] text-ink font-medium">10%</span></div></div>
+</section>
+</div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script>
+(function(){
+  var N = {raw:'原料耗用', wages:'工资', rent:'房租', utilities:'水电物业', marketing:'营销推广'};
+  var q = (location.search.match(/[?&]c=([a-z]+)/) || [])[1];
+  var k = N[q] ? q : 'raw';
+  ['raw','wages','rent','utilities','marketing'].forEach(function(x){
+    var e = document.getElementById('cg-' + x);
+    if (e) e.style.display = x === k ? '' : 'none';
+  });
+  var h = document.querySelector('header .min-w-0 span');
+  if (h) h.textContent = N[k];
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

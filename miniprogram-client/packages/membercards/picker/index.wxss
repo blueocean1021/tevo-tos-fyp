@@ -1,0 +1,40 @@
+:host,.overlay { position:fixed;inset:0;z-index:90; }
+.overlay { display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;padding:calc(var(--system-content-top,44px) + 24rpx) 24rpx calc(44rpx + env(safe-area-inset-bottom));background:#151412;color:#f6ecdf;transition:background .77s; }
+.heading { text-align:center;font:48rpx "Songti SC",serif; }
+.arena { position:relative;width:100%;flex:1;min-height:0; }
+.petal { position:absolute;top:50%;left:50%;transition:transform .48s,opacity .48s,filter .3s; }
+.art-board { position:absolute;top:0;left:0;transform-origin:0 0; }
+.turn,.face { position:absolute;inset:0;transform-style:preserve-3d; }
+.turn { transition:transform .38s; }
+.turn.back,.reverse { transform:rotateY(180deg); }
+.face { backface-visibility:hidden; }
+.footer { height:154rpx;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14rpx;color:#dbcdbd;font-size:24rpx; }
+.footer { width:100%;font-family:"Copperplate","Copperplate Gothic","Cinzel","Noto Serif SC","Songti SC",serif; }
+.hint { color:#c8c1b4;font-size:24rpx;line-height:1.4; }
+.actions { display:flex;align-items:center;justify-content:center;gap:28rpx;width:100%; }
+.footer .action { position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16rpx;box-sizing:border-box;width:auto;max-width:100%;min-height:44px;margin:0;padding:8px 15px;border:0;border-radius:0;background:transparent;color:#f2efe8;font:inherit;font-size:28rpx;font-weight:500;letter-spacing:.04em;line-height:1.25; }
+.footer .action::after { border:none; }
+.footer .secondary { color:#d3ccbf;font-weight:400; }
+.footer .action.pressed { color:#c2a166;opacity:.8; }
+.footer .action[disabled] { opacity:.55; }
+.landing { background:transparent;pointer-events:none; }
+.landing .heading,.landing .footer { opacity:0; }
+.motion-preference { opacity:1;position:absolute; }
+@media (prefers-reduced-motion:reduce) { .motion-preference { opacity:0; } .petal,.turn,.overlay { transition:none; } }
+
+.phase-selecting .petal,.phase-returning .petal {
+  transition:none;
+  animation:choose-card var(--duration) both;
+}
+.phase-returning .petal { animation-direction:reverse; }
+@keyframes choose-card {
+  0% { transform:var(--pose0); opacity:var(--alpha0); filter:var(--light0); animation-timing-function:cubic-bezier(.2,.7,.22,1); }
+  26% { transform:var(--pose1); opacity:var(--alpha1); filter:var(--light1); animation-timing-function:cubic-bezier(.21,.76,.22,1); }
+  100% { transform:var(--pose2); opacity:var(--alpha2); filter:var(--light2); }
+}
+.phase-landing .chosen { animation:land-card 850ms cubic-bezier(.36,.05,.2,1) both; }
+@keyframes land-card {
+  0% { transform:var(--flight0); }
+  38% { transform:var(--flight1); }
+  100% { transform:translate(0,0) scale(1); }
+}

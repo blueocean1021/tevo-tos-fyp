@@ -1,0 +1,25 @@
+<view class="lounge" style="--system-content-top: {{contentTop}}px;">
+  <!-- Mount each pane once. Visibility retains its images, inputs and scroll position. -->
+  <view class="pane {{activeTab === 'home' ? 'pane-active' : ''}}">
+    <scroll-view scroll-y class="pane-scroll">
+      <tab-home id="home-panel" wx:if="{{mounted.home}}" active="{{activeTab === 'home'}}" foreground="{{foreground}}" data-tab="home" bind:panelready="onPanelReady" bind:tabbar="onTabBar" bind:accountready="onAccountReady" bind:pointshistory="onHomePoints"/>
+    </scroll-view>
+  </view>
+  <view class="pane {{activeTab === 'menu' ? 'pane-active' : ''}}">
+    <tab-menu id="menu-panel" wx:if="{{mounted.menu}}" active="{{activeTab === 'menu'}}" foreground="{{foreground}}" data-tab="menu" bind:panelready="onPanelReady" bind:tabbar="onTabBar" bind:accountready="onAccountReady"/>
+  </view>
+  <view class="pane {{activeTab === 'shop' ? 'pane-active' : ''}}">
+    <tab-shop id="shop-panel" wx:if="{{mounted.shop}}" active="{{activeTab === 'shop'}}" foreground="{{foreground}}" data-tab="shop" bind:panelready="onPanelReady" bind:tabbar="onTabBar"/>
+  </view>
+  <view class="pane {{activeTab === 'member' ? 'pane-active' : ''}}">
+      <tab-member id="member-panel" wx:if="{{mounted.member}}" active="{{activeTab === 'member'}}" foreground="{{foreground}}" data-tab="member" bind:panelready="onPanelReady" bind:tabbar="onTabBar"/>
+  </view>
+  <main-tabs id="main-tabs" selected="{{activeTab === 'home' ? 0 : activeTab === 'shop' ? 1 : activeTab === 'member' ? 2 : -1}}" hidden-bar="{{tabHidden || showMemberLogin}}"/>
+  <login-popup show="{{showMemberLogin}}" bindclose="onMemberLoginClose" bindsuccess="onMemberLoginSuccess"/>
+  <language-parade id="language-parade" active="{{foreground && activeTab === 'home' && !showMemberLogin}}" />
+  <view class="sheet-cutout-warmup" aria-hidden="true">
+    <sheet-cutout-img />
+    <sheet-cutout-food />
+    <sheet-cutout-coffee />
+  </view>
+</view>

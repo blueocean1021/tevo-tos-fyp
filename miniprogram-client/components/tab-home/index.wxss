@@ -1,0 +1,14 @@
+@import "../../pages/home/home.wxss";
+:host { display: block; min-height: 100%; }
+
+/* Reserve the floating bar and a 12px gap; use a single extended poster to avoid a separate header seam. */
+.home-first-screen { height: calc(100vh - 128rpx - 12px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.entries { flex: none; }
+.hero { flex: 1; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; background: #902826; }
+.hero-img { flex: 1; min-height: 0; width: 100%; height: 0; }
+.hero-fallback { flex: 1; min-height: 0; height: auto; }
+.hero::before { display: none; }
+.hero-fade { height: 64rpx; }
+.hero-chip { top: calc(var(--system-content-top, 0px) + 56px); }
+.home-signature { display: block; position: absolute; top: calc(var(--system-content-top, 0px) - 49px); left: 22%; width: 56%; height: 58px; pointer-events: none; }
+.home-companions { display: block; margin-top: 16rpx; }

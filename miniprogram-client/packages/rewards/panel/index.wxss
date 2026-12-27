@@ -1,0 +1,166 @@
+@import "/components/member-points-sheet/index.wxss";
+@import "/components/order-receipt/index.wxss";
+@import "./motion.wxss";
+
+/* Full-page Points Shop shell with custom capsule-aligned navigation bar */
+.shop-shell {display:flex;flex-direction:column;height:100vh;background:#f4f1ea;color:#29261f;overflow:hidden}
+.rw-nav {flex:none;display:flex;align-items:center;justify-content:space-between;background:#f4f1ea;padding-left:16rpx;padding-right:16rpx;box-sizing:content-box;position:relative;z-index:20}
+.rw-nav-back {width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:background 160ms ease,transform 160ms cubic-bezier(.22,.7,.2,1)}
+.rw-nav-back-hover {background:rgba(41,38,31,.07);transform:scale(.94)}
+.rw-nav-chevron {width:10px;height:10px;border-left:2px solid #29261f;border-bottom:2px solid #29261f;transform:rotate(45deg);margin-left:4px}
+.rw-nav-title {flex:1;text-align:center;font-size:33rpx;font-weight:600;color:#221f19;letter-spacing:.6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-nav-spacer {width:44px;height:44px}
+
+.rw-stage {flex:1;position:relative;min-height:0;overflow:hidden;background:#f4f1ea}
+.rw-scroll {display:block;width:100%;height:100%}
+.shop-content {padding:16rpx 32rpx calc(64rpx + env(safe-area-inset-bottom));box-sizing:border-box}
+/* 嵌在任务栏面板里时，底部留出悬浮任务栏的高度。 */
+.shop-shell.is-pane {height:100vh}
+.shop-shell.is-pane .shop-content {padding-bottom:calc(200rpx + env(safe-area-inset-bottom))}
+
+/* Home drawer stage — fixed height when populated/detail so tab switches never trigger reflow */
+.rw-sheet-stage {position:relative;overflow:hidden}
+.rw-sheet-stage--tall {height:54vh;max-height:58vh}
+.rw-sheet-stage--empty {height:240rpx}
+.sheet-detail-pad {padding:0 0 18rpx}
+
+/* Embedded Menu empty-basket dock mode (pure GPU translate3d dock extension — symmetric centering, zero white edge) */
+.rw-embedded {position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;padding:0;box-sizing:border-box;background:#f7f3eb;color:#29261f;contain:layout style}
+.rw-embedded-head {flex:none;height:72rpx;padding:0 28rpx;box-sizing:border-box;display:grid;grid-template-columns:136rpx minmax(0,1fr) 136rpx;align-items:center}
+.rw-embedded-side {display:flex;align-items:center;min-width:0}
+.rw-embedded-side--end {justify-content:flex-end}
+.rw-embedded-title {font:600 33rpx/1.25 "Songti SC","Noto Serif CJK SC",serif;color:#1c2235;letter-spacing:1.4rpx;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-embedded-back {padding:10rpx 8rpx;font-size:25rpx;color:#66232b;white-space:nowrap}
+.rw-embedded-stage {flex:1;min-height:0;width:100%;position:relative;overflow:hidden;background:#f7f3eb}
+.rw-embedded-stage .rw-layer {background:#f7f3eb}
+.rw-embedded-pad {width:100%;padding:0 28rpx 16rpx;box-sizing:border-box}
+.rw-embedded-pad .tabs {margin:4rpx 0 22rpx}
+.rw-embedded .grain {mix-blend-mode:normal;filter:none;opacity:.08}
+.rw-embedded .product-image {filter:none}
+
+/* Center-stage torn-stub focus overlay & anti-conflict touch shield */
+.rw-focus-overlay {position:fixed;inset:0;z-index:820;overflow:hidden}
+.rw-focus-scrim {
+  position:absolute;inset:0;
+  background:rgba(36,28,20,.16);
+  backdrop-filter:blur(2.2px);-webkit-backdrop-filter:blur(2.2px);
+  opacity:0;
+  transition:opacity 500ms cubic-bezier(.16,1,.3,1);
+}
+.rw-focus-scrim.is-in {opacity:1}
+.rw-floating-stub {
+  position:absolute;
+  transform-origin:center center;
+  will-change:transform,opacity;
+  filter:drop-shadow(0 18px 34px rgba(28,19,11,.28));
+}
+.rw-floating-stub.is-animating {
+  transition:transform 540ms cubic-bezier(.16,1,.3,1),opacity 260ms ease;
+}
+.rw-floating-stub.is-collecting {
+  opacity:0;
+  transition:transform 580ms cubic-bezier(.22,1,.36,1),opacity 220ms ease 350ms;
+}
+.rw-collect-whisper {
+  position:fixed;
+  left:0;right:0;
+  bottom:calc(env(safe-area-inset-bottom) + 56rpx);
+  z-index:860;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+  animation:rw-whisper-in 460ms cubic-bezier(.16,1,.3,1) both;
+}
+.rw-collect-whisper.is-leaving {
+  animation:rw-whisper-out 540ms cubic-bezier(.22,1,.36,1) both;
+}
+.rw-collect-whisper-text {
+  padding:12rpx 32rpx;
+  border-radius:999rpx;
+  background:rgba(244,239,230,.76);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1rpx solid rgba(154,137,114,.22);
+  box-shadow:0 6rpx 22rpx rgba(54,39,26,.06);
+  color:rgba(92,75,61,.74);
+  font:400 24rpx/1.35 "Songti SC","Noto Serif CJK SC",serif;
+  letter-spacing:2.5rpx;
+}
+@keyframes rw-whisper-in {
+  from {opacity:0;transform:translate3d(0,14rpx,0) scale(.97)}
+  to   {opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes rw-whisper-out {
+  from {opacity:1;transform:translate3d(0,0,0) scale(1)}
+  to   {opacity:0;transform:translate3d(0,-6rpx,0) scale(.985)}
+}
+.rw-touch-shield {position:fixed;inset:0;z-index:960;background:transparent}
+
+.ledger,.caption,.tabs,.issue,.total,.pair,.meta-line {display:flex;align-items:center;justify-content:space-between;gap:16rpx}
+.ledger {background:#ece2d0;border:1rpx solid #d8cab2;border-radius:16rpx;padding:28rpx 32rpx;font-size:25rpx}
+.ledger-balance {min-width:0;display:flex;flex-direction:column}
+.ledger-held {margin-top:6rpx;font-size:22rpx;line-height:1.4;color:#766859;font-variant-numeric:tabular-nums}
+.ledger-debt {margin-top:6rpx;font-size:22rpx;line-height:1.4;color:#8d2424;font-variant-numeric:tabular-nums}
+.ledger-actions {flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6rpx}
+.ledger-rules-btn {padding:6rpx 18rpx;border-radius:999rpx;font-size:22rpx;color:#766859;background:rgba(41,38,31,.05)}
+.number,.total-value {font:500 74rpx/1.1 Baskerville,Georgia,serif;color:#600000;font-variant-numeric:tabular-nums}
+.ledger-wallet-btn {min-height:44px;padding:8rpx 20rpx;border-radius:999rpx;display:flex;align-items:center;color:#66232b;font-size:26rpx;font-weight:500;transition:transform 340ms cubic-bezier(.16,1,.3,1),background 340ms ease}
+.ledger-wallet-btn.is-catching {transform:scale(1.09);background:rgba(96,0,0,.09)}
+button::after {border:0}
+.tabs {justify-content:flex-start;gap:0;border-bottom:1rpx solid #cfc4b2;margin:16rpx 0 24rpx}
+.rw-tab {flex:1;min-width:0;min-height:44px;line-height:44px;text-align:center;color:#766859;font-size:27rpx;user-select:none}
+.rw-tab-hover {opacity:.78}
+.tabs .selected {color:#600000;font-weight:500}
+.tile {display:block;margin-bottom:34rpx}
+.tile-voucher {display:block;width:100%}
+.caption {font-size:22rpx;color:#766859;margin-top:12rpx}
+.caption-cta {color:#66232b;font-weight:500;flex:none}
+.status-row {margin-bottom:10rpx}
+.status-pill {display:inline-block;padding:6rpx 18rpx;border-radius:999rpx;font-size:22rpx;font-weight:500;letter-spacing:.5rpx;background:#e3e8d9;color:#33503d}
+.status-pill--used {background:#e7dfd8;color:#6f5f56}
+.ticket {position:relative;margin:24rpx 0 28rpx}
+.pull {position:absolute;right:0;top:0;bottom:0;width:29%;display:flex;align-items:center;justify-content:center}
+.pull-cue {padding:8rpx 16rpx;border-radius:999rpx;background:rgba(41,30,22,.74);color:#fff6e6;font-size:20rpx;letter-spacing:1rpx;white-space:nowrap;box-shadow:0 4rpx 12rpx rgba(0,0,0,.18);animation:pull-nudge 1.8s ease-in-out infinite}
+@keyframes pull-nudge {0%,100%{transform:translate3d(-4rpx,0,0)}50%{transform:translate3d(8rpx,0,0)}}
+.receipt {padding:0 36rpx 24rpx}
+.headline {margin-top:16rpx;font-size:62rpx}
+.total {border-top:2rpx solid #34352e;border-bottom:1rpx solid #b7b7ab;padding:18rpx 0}
+.total .unit {font-size:24rpx}
+.pair {padding:8rpx 0}
+.meta-card {margin:6rpx 0 10rpx;padding:6rpx 0;border-top:1rpx solid #d4cab8;border-bottom:1rpx solid #d4cab8}
+.meta-line {padding:14rpx 0;font-size:25rpx;border-bottom:1rpx solid rgba(201,189,170,.42)}
+.meta-line:last-child {border-bottom:0}
+.meta-k {color:#766859}
+.meta-v {color:#29261f;font-weight:500}
+.note {margin:22rpx 0 24rpx;color:#73675c;font-size:24rpx;line-height:1.55;text-align:center}
+
+/* Unified Tévo pill action language (mirrors cart-checkout & member-points-sheet) */
+.action-bar {display:flex;align-items:center;gap:18rpx;margin:8rpx 0 12rpx}
+.action-bar--single {justify-content:center}
+.btn-soft-pill,.btn-primary-pill {margin:0;height:86rpx;line-height:86rpx;border-radius:999rpx;font-size:27rpx;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10rpx;padding:0 28rpx}
+.btn-soft-pill {flex:0 0 196rpx;background:rgba(96,0,0,.065);color:#5e3932;font-weight:500}
+.btn-soft-pill--wide {flex:0 1 360rpx}
+.btn-primary-pill {flex:1;background:#600000;color:#fff9ed;font-size:28rpx;font-weight:500}
+.btn-primary-pill.is-disabled {background:#ddd6ca;color:#786f63}
+.pill-arrow {color:#c6a66a;font-size:26rpx;line-height:1}
+
+.empty-wrap {display:flex;flex-direction:column;align-items:center;padding:24rpx 0 16rpx}
+.empty-wrap .ms-state {padding:28rpx 12rpx}
+.sheet-quiet-link {display:block;width:auto;min-width:0;margin:8rpx auto 4rpx;padding:0 24rpx;min-height:44px;line-height:44px;background:transparent;color:#6c3730;font-size:24rpx;font-weight:400;text-align:center}
+
+.rw-rules-overlay {position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;justify-content:center}
+.rw-rules-scrim {position:absolute;inset:0;background:rgba(41,32,24,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.rw-rules-card {position:relative;width:calc(100% - 48rpx);max-height:78vh;margin-bottom:calc(env(safe-area-inset-bottom) + 24rpx);padding:26rpx 34rpx 24rpx;box-sizing:border-box;border-radius:40rpx;border:1rpx solid rgba(255,250,240,.9);background:#f7f3eb;box-shadow:0 18rpx 52rpx rgba(48,32,20,.2);display:flex;flex-direction:column;overflow:hidden}
+.rw-rules-head {display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:16rpx}
+.rw-rules-scroll {flex:1;min-height:0;max-height:52vh;margin-bottom:18rpx}
+.rw-rules-buckets {background:#ece2d0;border:1rpx solid #d8cab2;border-radius:16rpx;padding:18rpx 22rpx;margin-bottom:20rpx}
+.rw-rules-section {font-size:23rpx;font-weight:600;color:#600000;margin-bottom:10rpx}
+.rw-rules-bucket-row {display:flex;justify-content:space-between;align-items:center;gap:12rpx;padding:6rpx 0;font-size:22rpx;color:#4a3d33;font-variant-numeric:tabular-nums}
+.rw-bucket-pts {color:#600000;font-weight:500}
+.rw-rules-list {display:flex;flex-direction:column;gap:18rpx}
+.rw-rules-item {display:flex;flex-direction:column;gap:6rpx}
+.rw-rules-k {font-size:25rpx;font-weight:600;color:#29261f}
+.rw-rules-v {font-size:23rpx;line-height:1.65;color:#5e5246}
+
+.tile,button {transition:transform 160ms cubic-bezier(.22,.7,.2,1)}
+.reward-pressed,button:active {transform:scale(.982)}
+@media(prefers-reduced-motion:reduce){.tile,button,.rw-preload-veil,.rw-nav-back{transition:none}.reward-pressed,button:active{transform:none}.pull-cue{animation:none}}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T.OS 汀梵茶集数字化管理系统｜澳门城市大学本科毕业设计展示</title>
+  <style>
+    :root {
+      --bg: #F6F1E9;
+      --card: #FFFFFF;
+      --ink: #1A2238;
+      --muted: #626777;
+      --burgundy: #600000;
+      --gold: #A8874A;
+      --line: #E4DDD0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      background: var(--burgundy);
+      color: #F6F1E9;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 40px -16px rgba(96, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(246, 241, 233, 0.14);
+      border: 1px solid rgba(231, 207, 162, 0.4);
+      color: #F3DFB9;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+    h1 { margin: 14px 0 8px; font-size: 26px; line-height: 1.35; font-weight: 700; }
+    .sub { margin: 0; color: rgba(246, 241, 233, 0.88); font-size: 14px; }
+    .meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: #F3DFB9;
+      border-top: 1px solid rgba(246, 241, 233, 0.18);
+      padding-top: 16px;
+    }
+    .notice {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FFFDF8;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .notice strong { color: var(--burgundy); }
+    h2 { margin: 34px 0 14px; font-size: 18px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -12px rgba(26, 34, 56, 0.14); }
+    .tag { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.5px; text-transform: uppercase; }
+    .card h3 { margin: 8px 0 6px; font-size: 16px; color: var(--ink); }
+    .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .cta { font-size: 13px; font-weight: 600; color: var(--burgundy); }
+    .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .box h3 { margin: 0 0 8px; font-size: 15px; }
+    .box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .box li { margin: 4px 0; }
+    code { background: #F1E9DC; padding: 1px 6px; border-radius: 5px; font-size: 12px; color: var(--burgundy); }
+    footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="badge">City University of Macau · B.Sc. Computer Science · FYP Showcase</span>
+      <h1>基于前后端分离的茶饮门店数字化管理系统的设计与实现<br/>——以汀梵茶集（Tévo Lounge）为例</h1>
+      <p class="sub">Design and Implementation of a Front-End and Back-End Separated Digital Management System for Tea-Shop Stores</p>
+      <div class="meta">
+        <span>学生：梁智生（Zeason）</span>
+        <span>学号：D23090125048</span>
+        <span>专业：计算机科学</span>
+        <span>指导导师：李兴风</span>
+        <span>试点门店：广州华穗路门店</span>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>演示模式说明：</strong>本在线站点运行于 GitHub Pages 静态托管环境，内置 <code>assets/sandbox-demo.js</code> 沙箱拦截器返回脱敏示例数据（严禁暴露生产密钥、真实门店营收或触发真实微信支付）。推荐在浏览器开发者工具切换 <code>390×844</code> 手机视口或直接用手机扫码访问，体验最佳移动端优先 PWA 交互效果。
+    </div>
+
+    <h2>一、TOS 老板端 4.0 PWA 在线交互预览（34 页静态演示）</h2>
+    <div class="grid">
+      <a class="card" href="./owner-panel-pwa/01-经营数据-手机.html">
+        <div>
+          <span class="tag">Owner Cockpit · 日/月驾驶舱</span>
+          <h3>每日经营数据与渠道拆解</h3>
+          <p>核心四卡 KPI、近 14 日单调样条趋势图、Veno 日报判断与日/月维度穿透分析。</p>
+        </div>
+        <span class="cta">立即打开体验 →</span>
+      </a>
+      <a class="card" href="./owner-panel-pwa/01g-财务总览-手机.html">
+        <div>
+          <span class="tag">CFO Profit Bridge · 利润桥</span>
+          <h3>CFO 月度财务利润桥与成本异常</h3>
+          <p>整数分核算营业实收、原料、人工、房租、水电与营销，落实三级确定性成本回退。</p>
+        </div>
+        <span class="cta">查看利润桥界面 →</span>
+      </a>
+      <a class="card" href="./owner-panel-pwa/02-店铺管理-手机.html">
+        <div>
+          <span class="tag">Store Operations · 现场执行</span>
+          <h3>多租户门店执行与风险管控</h3>
+          <p>整合采购涨价 &gt;5% 红警、双图卫生初审、300m 围栏考勤排班与菜品毫秒售罄开关。</p>
+        </div>
+        <span class="cta">查看店务执行台 →</span>
+      </a>
+      <a class="card" href="./owner-panel-pwa/02-Veno工作台-手机.html">
+        <div>
+          <span class="tag">Veno 4.0 · 可信经营智能体</span>
+          <h3>Veno 智能经营工作台 UI</h3>
+          <p>受控对接 50 只读数据集、33 核心指标与四层确定性算术护栏，防止财务错账幻觉。</p>
+        </div>
+        <span class="cta">体验工作台界面 →</span>
+      </a>
+    </div>
+
+    <h2>二、微信小程序前端与后端 / 数据库核心深度展示</h2>
+    <div class="arch-grid">
+      <div class="box">
+        <h3>📱 C 端微信小程序前端（<code>miniprogram-client/</code>）</h3>
+        <ul>
+          <li><strong>15 主包页 + 7 独立分包</strong>（单包全部 &lt; 2 MB），支持中英双语切换与品牌酒红视觉体系；</li>
+          <li>核心源码含 <code>utils/product-sheet.wxs</code> 视图层纯 GPU 60/120 Hz 详情吸顶动效；</li>
+          <li>已预置 <code>appid: touristappid</code> 游客模式与全离线 <code>mock/</code> 数据，导入微信开发者工具零配置直接运行。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>⚙️ 后端算法与四库解耦架构（<code>backend-core/</code>）</h3>
+        <ul>
+          <li><code>schema/core-schema-ddl.sql</code>：MySQL 8.0 交易主库（89 表）+ SQLite WAL 多租户（19 表）/ 经营投影（6 表）/ AI 计量（2 表）核心 DDL；</li>
+          <li><code>finance-model.mjs</code>：CFO 三级确定性成本回退与整数分利润桥引擎；</li>
+          <li><code>metering-store.mjs</code>：SQLite WAL 按店动态版本 AI Token 成本计量；</li>
+          <li><code>veno-arithmetic-guard.mjs</code>：无 <code>eval()</code> 递归下降算术护栏；支持本地一行 <code>npm test</code> 实跑回归。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>📚 配套软件工程文档（<code>docs/</code>）</h3>
+        <ul>
+          <li>《需求规格说明书》（含双层商业模式与三角色用例）</li>
+          <li>《系统设计说明书》（五层架构、三库解耦与 RESTful 契约）</li>
+          <li>《系统测试报告与试点修复记录》（19 项核心用例与 6 项缺陷闭环）</li>
+          <li>《用户操作手册》与《阶段开发演进日志》</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <p>GitHub 仓库源码与完整操作指南请见 <a href="https://github.com/blueocean1021/tevo-tos-fyp" style="color:var(--burgundy)">blueocean1021/tevo-tos-fyp</a> · 仅供毕业设计学术评审与演示</p>
+    </footer>
+  </div>
+</body>
+</html>

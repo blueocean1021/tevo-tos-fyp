@@ -1,0 +1,94 @@
+<view class="page-motion {{pageMotion}} page">
+  <view wx:if="{{draftPending}}" class="mode-note">
+    <view>{{displayCopy.fulfillmentNotice}}</view>
+    <button size="mini" disabled="{{cartSyncing}}" data-action="retry" bindtap="onDraftAction">{{lang === 'en' ? 'Retry sync' : '重试同步'}}</button>
+    <button size="mini" disabled="{{cartSyncing}}" data-action="discard" bindtap="onDraftAction">{{lang === 'en' ? 'Remove unsynced selections' : '移除未同步预选'}}</button>
+  </view>
+  <view wx:if="{{count === 0}}" class="empty">
+    <view class="ic ic-bag-lg emptybag"></view>
+    <view class="empty-t">{{t.cart_empty}}</view>
+    <view class="backbtn press" hover-class="press-hover" hover-stay-time="80" bindtap="goBack">{{t.cart_go_menu}}</view>
+  </view>
+
+  <block wx:else>
+    <!-- 一起点 / 各点各的（全桌共用一个设置，改了同桌都跟着变） -->
+    <view wx:if="{{table && !singleOrderOnly}}" class="mode-row">
+      <view class="mode-seg {{mode === 'separate' ? 'on' : ''}}" data-m="separate" bindtap="onMode">{{t.cart_mode_sep}}</view>
+      <view class="mode-seg {{mode === 'together' ? 'on' : ''}}" data-m="together" bindtap="onMode">{{t.cart_mode_tgt}}</view>
+    </view>
+    <view wx:if="{{table && !singleOrderOnly && mode === 'together'}}" class="mode-note">{{t.cart_mode_tgt_note}}</view>
+
+    <view class="cart-head">
+      <view>
+        <view class="cart-eyebrow">TÉVO · YOUR SELECTION</view>
+        <view class="cart-title">{{lang === 'en' ? 'A little something good.' : '这一餐，慢慢选。'}}</view>
+        <view class="cart-subtitle">{{lang === 'en' ? count + ' items in your basket' : '已选 ' + count + ' 件 · 好味道，就在这一单'}}</view>
+      </view>
+      <button class="ch-clear" bindtap="onClear" disabled="{{cartSyncing}}">{{t.cart_clear}}</button>
+    </view>
+    <scroll-view class="list" scroll-y>
+      <view wx:for="{{items}}" wx:key="key" class="icard">
+        <image class="ithumb" src="{{item.img}}" mode="aspectFit" lazy-load></image>
+        <view class="imid">
+          <view class="iname">{{item.name}}<text wx:if="{{item.by}}" class="iby">{{item.by}}</text></view>
+          <view wx:if="{{item.modText}}" class="imod">{{item.modText}}</view>
+          <view class="iprice">{{item.lineTotal}}</view>
+        </view>
+        <view class="iright">
+          <button class="idel" disabled="{{cartSyncing}}" data-key="{{item.key}}" bindtap="onRemove" aria-label="{{lang === 'en' ? 'Remove ' + item.name : '移除' + item.name}}">×</button>
+          <view class="stepper">
+            <button class="sbtn" disabled="{{cartSyncing}}" data-key="{{item.key}}" bindtap="onMinus" aria-label="{{lang === 'en' ? 'Decrease ' + item.name : '减少' + item.name}}">−</button>
+            <view class="snum">{{item.qty}}</view>
+            <button class="sbtn sbtn-plus" disabled="{{cartSyncing}}" data-key="{{item.key}}" bindtap="onPlus" aria-label="{{lang === 'en' ? 'Increase ' + item.name : '增加' + item.name}}">+</button>
+          </view>
+        </view>
+      </view>
+      <view class="pad"></view>
+    </scroll-view>
+
+    <view class="footer">
+      <view class="footer-main">
+        <view class="sum"><text class="sum-l">{{lang === 'en' ? 'Estimated total' : '预估合计'}}</text><text class="total">{{total}}</text></view>
+        <button class="gobtn" hover-class="card-press" hover-stay-time="80" bindtap="goCheckout" disabled="{{checkoutNavigating || cartSyncing}}" loading="{{checkoutNavigating}}">{{checkoutNavigating ? (lang === 'en' ? 'Checking previous order' : '正在核对原单') : t.cart_checkout}} <text class="checkout-arrow">↗</text></button>
+      </view>
+      <view class="footer-note">{{lang === 'en' ? 'Final price confirmed at checkout.' : '实际金额与优惠，以结算页核对结果为准'}}</view>
+    </view>
+  </block>
+
+  <view wx:if="{{showFulfillmentChoice}}" class="fulfillment-backdrop" catchtouchmove="onFulfillmentBackdrop" bindtap="onFulfillmentClose">
+    <view class="fulfillment-sheet" catchtap="onFulfillmentBackdrop" aria-role="dialog" aria-modal="{{true}}" aria-label="{{lang === 'en' ? 'Choose dining or takeaway' : '选择堂食或打包'}}">
+      <view class="fulfillment-handle"></view>
+      <view class="fulfillment-top">
+        <text class="fulfillment-eyebrow">{{lang === 'en' ? 'YOUR ORDER' : '确认用餐方式'}}</text>
+        <button class="fulfillment-close" bindtap="onFulfillmentClose" aria-label="{{lang === 'en' ? 'Close' : '关闭'}}">×</button>
+      </view>
+      <view class="fulfillment-title">{{lang === 'en' ? 'Here or to go?' : '堂食，还是打包？'}}</view>
+      <view class="fulfillment-intro">{{lang === 'en' ? 'Your selected dishes will stay in your basket.' : '先选用餐方式，已选菜品都会保留。'}}</view>
+      <view class="fulfillment-options">
+        <button class="fulfillment-option {{fulfillmentChoice === 'dine' ? 'is-selected' : ''}}" hover-class="card-press" aria-pressed="{{fulfillmentChoice === 'dine'}}" data-mode="dine" bindtap="onFulfillmentChoice">
+          <view class="fulfillment-icon"><view class="dine-plate"></view></view>
+          <view class="fulfillment-option-copy">
+            <view class="fulfillment-option-title">{{lang === 'en' ? 'Dine in' : '堂食'}}</view>
+            <view class="fulfillment-option-description">{{hasVerifiedTable || hasScannedTable ? (lang === 'en' ? 'Table ' + choiceTableNumber + ' · Dine in and enjoy' : choiceTableNumber + ' 桌 · 入座慢享') : (lang === 'en' ? 'Scan your table to continue.' : '入座慢享，扫码确认桌号')}}</view>
+          </view>
+          <view class="fulfillment-selection">{{fulfillmentChoice === 'dine' ? '✓' : ''}}</view>
+          <text wx:if="{{fulfillmentChoice === 'dine'}}" class="fulfillment-selected-label">{{lang === 'en' ? 'Selected' : '已选'}}</text>
+        </button>
+        <button class="fulfillment-option {{fulfillmentChoice === 'takeaway' ? 'is-selected' : ''}}" hover-class="card-press" aria-pressed="{{fulfillmentChoice === 'takeaway'}}" data-mode="takeaway" bindtap="onFulfillmentChoice">
+          <view class="fulfillment-icon"><view class="ic ic-bag-lg takeaway-bag"></view></view>
+          <view class="fulfillment-option-copy">
+            <view class="fulfillment-option-title">{{lang === 'en' ? 'Takeaway' : '打包'}}</view>
+            <view class="fulfillment-option-description">{{lang === 'en' ? 'Good food to go. No table code.' : '美味随行，无需扫描桌码'}}</view>
+          </view>
+          <view class="fulfillment-selection">{{fulfillmentChoice === 'takeaway' ? '✓' : ''}}</view>
+          <text wx:if="{{fulfillmentChoice === 'takeaway'}}" class="fulfillment-selected-label">{{lang === 'en' ? 'Selected' : '已选'}}</text>
+        </button>
+      </view>
+      <button class="fulfillment-continue" disabled="{{!fulfillmentChoice}}" bindtap="onFulfillmentContinue">{{!fulfillmentChoice ? (lang === 'en' ? 'Choose a dining option' : '请选择用餐方式') : (fulfillmentChoice === 'dine' && !hasVerifiedTable && !hasScannedTable ? (lang === 'en' ? 'Scan table code & continue' : '扫描桌码并继续') : (lang === 'en' ? 'Continue to order' : '继续核对订单'))}}</button>
+      <button class="fulfillment-return" bindtap="onFulfillmentClose">{{lang === 'en' ? 'Keep choosing dishes' : '继续选菜'}}</button>
+    </view>
+  </view>
+
+  <login-popup show="{{showLogin}}" title="{{t.login_popup_title}}" subtitle="{{t.login_popup_sub}}"
+    bind:success="onLoginOk" bind:close="onLoginClose"></login-popup>
+</view>

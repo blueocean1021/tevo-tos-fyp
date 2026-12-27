@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 点位详情</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<style>
+.sheet-mask{opacity:0;transition:opacity .22s ease}
+.sheet-panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#sheet.open .sheet-mask{opacity:1}
+#sheet.open .sheet-panel{transform:translateY(0)}
+</style><style>[data-od="b21-body"] ~ *{display:none !important}</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">点位详情</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="b21-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-[20px] font-semibold text-ink" data-f="title">后厨 · 冷柜内侧</span>
+</div>
+<div class="font-label-sm text-[11px] text-muted mt-1"><span data-f="no">H-04</span> · <span data-f="area">后厨</span> · <span data-f="shift">晚班</span> · <span data-f="freq">每日必拍</span></div>
+</div>
+<span id="verdictChip" class="px-2 py-0.5 rounded-[5px] bg-risk/10 text-risk font-label-sm text-[11px] font-medium shrink-0" data-f="verdict">需重拍</span>
+</div>
+<div class="mt-4"><div class="w-full aspect-[4/3] rounded-2xl relative overflow-hidden flex items-center justify-center" style="box-shadow: inset 0 0 0 1px #dddcd5;"><div class="absolute inset-0" style="background:linear-gradient(135deg,#eae7de 0%,#dedad0 55%,#d3cec2 100%)"></div><span class="material-symbols-outlined text-muted/60 text-[30px] relative">photo_camera</span><span class="absolute bottom-2 left-2.5 font-label-sm text-[10px] text-muted">今日拍摄 · 17:08</span></div></div>
+<div class="flex items-center gap-2 mt-3">
+<span class="font-label-sm text-label-sm text-muted">拍摄人</span>
+<span class="font-body-sm text-body-sm text-ink font-medium ml-auto" data-f="who">凯子（郑凯）</span>
+</div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">AI 初审</h2><span class="font-label-sm text-label-sm text-muted">Veno 视觉检查</span></div>
+<div class="flex items-start gap-2.5">
+<span class="w-2 h-2 rounded-full bg-risk mt-1.5 shrink-0" id="aiDot"></span>
+<div class="min-w-0">
+<div class="font-body-sm text-body-sm text-ink font-medium" data-f="reason">照片过暗，看不清层架与封条</div>
+<div class="font-label-sm text-[11px] text-muted mt-1">备注：<span data-f="note">晚市前补拍，冷柜已清空一层</span></div>
+</div>
+</div>
+<div class="flex gap-2 mt-4">
+<button type="button" class="flex-1 h-10 rounded-full bg-ink text-paper font-label-md text-label-md font-medium active:scale-[0.97] transition-transform">通知重拍</button>
+<button type="button" class="flex-1 h-10 rounded-full bg-cream text-ink font-label-md text-label-md font-medium active:scale-[0.97] transition-transform">标记已看</button>
+</div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">近 7 天记录</h2><span class="font-label-sm text-label-sm text-muted">11/21 – 11/27</span></div>
+<div id="hist"></div>
+<div class="flex items-center gap-3 mt-3 font-label-sm text-[11px] text-muted"><span>扣分按卫生事项配置执行</span><span class="ml-auto">查看标准照</span></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">标准照</h2><span class="font-label-sm text-label-sm text-muted">点位配置</span></div>
+<div class="w-full aspect-[16/9] rounded-2xl relative overflow-hidden flex items-center justify-center" style="box-shadow: inset 0 0 0 1px #dddcd5;"><div class="absolute inset-0" style="background:linear-gradient(135deg,#eae7de 0%,#dedad0 55%,#d3cec2 100%)"></div><span class="material-symbols-outlined text-muted/60 text-[30px] relative">photo_camera</span><span class="absolute bottom-2 left-2.5 font-label-sm text-[10px] text-muted">标准照 · 白天拍摄</span></div>
+</section></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><div id="sheet" class="fixed inset-0 z-[100] hidden">
+<div class="sheet-mask absolute inset-0 bg-ink/35 backdrop-blur-[2px]" data-sheet-close></div>
+<div class="sheet-panel absolute left-0 right-0 bottom-0 rounded-t-[24px] bg-paper px-space-md pt-3 pb-9" style="box-shadow:0 -8px 32px rgba(26,34,56,.14)">
+<div class="w-9 h-1 rounded-full bg-line mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0"><h3 id="sheet-title" class="font-title-md text-title-md font-semibold text-ink">指标说明</h3>
+<p id="sheet-sub" class="font-label-sm text-[11px] text-muted mt-0.5"></p></div>
+<button type="button" data-sheet-close aria-label="关闭" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center text-muted active:bg-cream shrink-0"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<p id="sheet-body" class="font-body-sm text-[13px] text-ink leading-[1.85] mt-3"></p>
+<div id="sheet-meta" class="mt-3 rounded-2xl bg-cream/70 px-3.5 py-3 space-y-1.5"></div>
+<a href="00-指标说明-手机.html" class="mt-4 flex items-center justify-between pt-3.5" style="box-shadow: inset 0 1px 0 #dddcd5">
+<span class="font-label-sm text-[11.5px] text-muted">全部指标定义与口径</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">指标说明<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span></a>
+</div></div><script>
+(function(){
+  var el = document.getElementById('sheet');
+  if (!el) return;
+  var S = window.__SHEETS__ || {};
+  function open(k){
+    var d = S[k]; if (!d) return;
+    document.getElementById('sheet-title').textContent = d.title || '指标说明';
+    document.getElementById('sheet-sub').textContent = d.sub || '';
+    document.getElementById('sheet-body').textContent = d.body || '';
+    var meta = document.getElementById('sheet-meta');
+    meta.innerHTML = '';
+    (d.meta || []).forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'flex items-baseline gap-2';
+      var a = document.createElement('span'); a.className = 'w-10 shrink-0 font-label-sm text-[10.5px] text-muted'; a.textContent = m[0];
+      var b = document.createElement('span'); b.className = 'font-label-sm text-[11.5px] text-ink leading-snug'; b.textContent = m[1];
+      row.appendChild(a); row.appendChild(b); meta.appendChild(row);
+    });
+    meta.style.display = (d.meta && d.meta.length) ? '' : 'none';
+    el.classList.remove('hidden');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+  }
+  function close(){ el.classList.remove('open'); setTimeout(function(){ el.classList.add('hidden'); }, 260); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-sheet]') : null;
+    if (t){ open(t.getAttribute('data-sheet')); return; }
+    if (e.target.closest && e.target.closest('[data-sheet-close]')) close();
+  });
+})();
+</script><script>
+var POINTS = {"fridge": {"title": "后厨 · 冷柜内侧", "area": "后厨", "shift": "晚班", "freq": "每日必拍", "no": "H-04", "verdict": "需重拍", "tone": "risk", "reason": "照片过暗，看不清层架与封条", "who": "凯子（郑凯）", "note": "晚市前补拍，冷柜已清空一层", "veno": "该点位近 7 天被要求重拍 2 次，均为亮度问题。标准照是白天拍的，晚班灯光不足，建议把补光灯常驻冷柜旁，而不是每次临时找角度。", "history": [["11/27", "需重拍", "risk", "照片过暗", "凯子"], ["11/26", "看似合格", "green", "—", "大浩"], ["11/25", "看似合格", "green", "—", "一鸣"], ["11/24", "建议看一眼", "gold", "层架有水珠", "大浩"], ["11/23", "看似合格", "green", "—", "凯子"], ["11/22", "看似合格", "green", "—", "川子"], ["11/21", "看似合格", "green", "—", "大浩"]]}, "ice": {"title": "吧台 · 制冰机", "area": "吧台", "shift": "早班", "freq": "每日必拍", "no": "H-11", "verdict": "建议看一眼", "tone": "gold", "reason": "接水盘有残留，未拍到清空后的状态", "who": "琪琪（周琪）", "note": "晚市前会再清一次接水盘", "veno": "制冰机连续 3 天出现接水盘残留，都发生在下午茶后。把清盘动作写进 16:30 的班次交接，比事后重拍更省事。", "history": [["11/27", "建议看一眼", "gold", "接水盘有残留", "琪琪"], ["11/26", "建议看一眼", "gold", "接水盘有残留", "琪琪"], ["11/25", "建议看一眼", "gold", "接水盘有残留", "悦悦"], ["11/24", "看似合格", "green", "—", "琪琪"], ["11/23", "看似合格", "green", "—", "琪琪"], ["11/22", "看似合格", "green", "—", "悦悦"], ["11/21", "看似合格", "green", "—", "琪琪"]]}, "bench": {"title": "后厨 · 操作台", "area": "后厨", "shift": "晚班", "freq": "每日必拍", "no": "H-02", "verdict": "建议看一眼", "tone": "gold", "reason": "抹布未收纳，台面有零星水渍", "who": "凯子（郑凯）", "note": "已让何川收走抹布", "veno": "操作台的问题都发生在晚班开档前 10 分钟，属于赶时间而不是习惯问题。把拍摄顺序提前到备料之前，能少一半复核。", "history": [["11/27", "建议看一眼", "gold", "抹布未收纳", "凯子"], ["11/26", "看似合格", "green", "—", "川子"], ["11/25", "看似合格", "green", "—", "磊子"], ["11/24", "看似合格", "green", "—", "凯子"], ["11/23", "建议看一眼", "gold", "台面积水", "川子"], ["11/22", "看似合格", "green", "—", "磊子"], ["11/21", "看似合格", "green", "—", "凯子"]]}};
+(function(){
+  var q = (location.search.match(/[?&]p=([a-z]+)/) || [])[1];
+  var p = POINTS[q] || POINTS['fridge'];
+  var els = document.querySelectorAll('[data-f]');
+  for (var i = 0; i < els.length; i++){
+    var k = els[i].getAttribute('data-f');
+    if (k === 'verdict') continue;
+    if (p[k] !== undefined) els[i].textContent = p[k];
+  }
+  var v = document.getElementById('verdictChip');
+  if (v){
+    var tones = {risk: 'bg-risk/10 text-risk', gold: 'bg-gold/12 text-gold', green: 'bg-green/10 text-green', muted: 'bg-cream text-muted'};
+    v.className = 'px-2 py-0.5 rounded-[5px] ' + tones[p.tone] + ' font-label-sm text-[11px] font-medium shrink-0';
+    v.textContent = p.verdict;
+  }
+  var dot = document.getElementById('aiDot');
+  if (dot) dot.className = 'w-2 h-2 rounded-full mt-1.5 shrink-0 ' + (p.tone === 'risk' ? 'bg-risk' : (p.tone === 'gold' ? 'bg-gold' : 'bg-green'));
+  var hist = document.getElementById('hist');
+  if (hist){
+    var tones = {risk: 'bg-risk/10 text-risk', gold: 'bg-gold/12 text-gold', green: 'bg-green/10 text-green', muted: 'bg-cream text-muted'};
+    var html = '';
+    for (var j = 0; j < p.history.length; j++){
+      var r = p.history[j];
+      html += '<div class="flex items-center gap-2 py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;">'
+            + '<span class="w-10 font-label-sm text-[11px] text-muted shrink-0">' + r[0] + '</span>'
+            + '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-[5px] ' + tones[r[2]] + ' font-label-sm text-[11px] font-medium whitespace-nowrap">' + r[1] + '</span>'
+            + '<span class="font-label-sm text-[11px] text-muted truncate">' + r[3] + '</span></div></div>'
+            + '<span class="font-label-sm text-[11px] text-muted shrink-0">' + r[4] + '</span></div>';
+    }
+    hist.innerHTML = html;
+  }
+  var h = document.querySelector('header .min-w-0 span');
+  if (h) h.textContent = p.title;
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

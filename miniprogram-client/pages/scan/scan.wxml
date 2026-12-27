@@ -1,0 +1,21 @@
+<view class="page-motion {{pageMotion}} page">
+  <!-- Keep the brand visible during verification; no extra loading screen. -->
+  <view class="wrap">
+    <image class="logo" src="/images/logo-black.png" mode="widthFix"></image>
+    <view wx:if="{{showLanding}}" class="sub">SCAN · ORDER · ENJOY</view>
+  </view>
+  <view class="btns {{showLanding ? '' : 'scan-direct'}}">
+    <block wx:if="{{showLanding}}">
+      <view wx:if="{{!entryBusy}}" class="primary press" hover-class="press-hover" bindtap="onScan">{{t.scan_title}}</view>
+      <view class="ghost press" hover-class="press-hover" bindtap="onBrowse">
+        <text class="g-cn">{{t.scan_browse}}</text>
+        <text class="g-en">{{t.scan_browse_sub}}</text>
+      </view>
+      <view class="lang">
+        <view class="lang-seg {{lang === 'zh' ? 'on' : ''}}" data-l="zh" bindtap="onLang">中文</view>
+        <view class="lang-seg {{lang === 'en' ? 'on' : ''}}" data-l="en" bindtap="onLang">English</view>
+      </view>
+    </block>
+    <!-- Verification and failure handling remain in scan.js, not a status card. -->
+  </view>
+</view>

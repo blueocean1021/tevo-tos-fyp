@@ -1,0 +1,31 @@
+{
+  "name": "TOS 老板端",
+  "short_name": "TOS 老板端",
+  "description": "TÉVO Lounge 经营数据与门店管理",
+  "lang": "zh-CN",
+  "start_url": "/owner/01-%E7%BB%8F%E8%90%A5%E6%95%B0%E6%8D%AE-%E6%89%8B%E6%9C%BA.html",
+  "scope": "/owner/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2efe8",
+  "theme_color": "#f2efe8",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192-20261202.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512-20261202.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/maskable-512-20261202.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/owner/"
+}

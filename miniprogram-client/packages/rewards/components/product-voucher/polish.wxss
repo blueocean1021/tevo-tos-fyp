@@ -1,0 +1,314 @@
+/* Shared polish layer for both WeChat native and browser standalone preview.
+   Avoid per-frame CSS filter() on animated voucher cards to keep 60-120fps on iOS WKWebView. */
+
+/* 1. Improve micro-copy and signature legibility at 390px mobile width. */
+.voucher .brand-name {
+  opacity: .96;
+}
+.voucher .brand-name-zh {
+  font-size: max(9px, calc(var(--u) * 1.56));
+  letter-spacing: .20em;
+  opacity: .9;
+}
+.voucher.design-atlas .brand-name-zh {
+  font-size: max(8.5px, calc(var(--u) * 1.34));
+}
+.voucher .product-name-en {
+  font-size: max(9px, calc(var(--u) * 1.54));
+  opacity: .9;
+}
+.voucher.design-theatre .product-name-en {
+  font-size: max(8.5px, calc(var(--u) * 1.34));
+}
+.voucher:not(.dark-paper):not(.design-manuscript) .signature-art {
+  filter: brightness(.15) contrast(1.15) sepia(.22);
+  mix-blend-mode: multiply;
+  opacity: .94;
+}
+.voucher.dark-paper .signature-art {
+  mix-blend-mode: normal;
+  opacity: .92;
+}
+
+/* 2. Re-balance stub illustration when redundant "1 杯 / 1 drink" quantity is omitted. */
+.voucher--no-qty .product-image {
+  top: 9%;
+  height: 73%;
+}
+.voucher--no-qty.design-passage .product-image {
+  top: 13%;
+  height: 69%;
+}
+
+/* 3. Warm paper shimmer while product cutout decodes (delayed 150ms so local cached PNGs never flash). */
+.voucher-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border-radius: calc(var(--u) * 3.2);
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(235, 229, 217, .52);
+  opacity: 0;
+  animation: voucher-shimmer-appear 0s linear 150ms forwards;
+}
+@keyframes voucher-shimmer-appear {
+  to { opacity: 1; }
+}
+.voucher-shimmer-sweep {
+  position: absolute;
+  inset: -25% -55%;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 253, 245, .36) 46%, rgba(255, 253, 245, .62) 50%, rgba(255, 253, 245, .36) 54%, transparent 66%);
+  transform: translate3d(-80%, 0, 0);
+  animation: voucher-shimmer-sweep 1.35s ease-in-out 150ms infinite;
+}
+@keyframes voucher-shimmer-sweep {
+  to { transform: translate3d(80%, 0, 0); }
+}
+
+/* 3b. Torn-stub detach & center-stage focused ticket stub (bespoke per-edition action controls). */
+.voucher--stub-detached .paper--stub {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+.voucher.voucher--stub-only {
+  padding-top: 155.2795%;
+  --stub-btn-ink: var(--ink, #29251f);
+  --stub-btn-paper: var(--paper, #f4efe5);
+  --stub-btn-border: rgba(41, 37, 31, .34);
+}
+.voucher.voucher--stub-only.dark-paper {
+  --stub-btn-ink: #f5ebd6;
+  --stub-btn-paper: var(--paper, #600000);
+  --stub-btn-border: rgba(245, 235, 214, .42);
+}
+.voucher.voucher--stub-only[data-product="xuanshuang"].design-atlas,
+.voucher.voucher--stub-only[data-product="xuanshuang"].design-bookplate,
+.voucher.voucher--stub-only[data-product="xuanshuang"].design-theatre {
+  --stub-btn-ink: #243E43;
+  --stub-btn-paper: #D7E3DA;
+  --stub-btn-border: rgba(36, 62, 67, .36);
+}
+.voucher.voucher--stub-only.design-showprint {
+  --stub-btn-ink: #242324;
+  --stub-btn-paper: var(--show-stock, #eef0ec);
+  --stub-btn-border: rgba(36, 35, 36, .32);
+}
+.voucher.voucher--stub-only.design-passage {
+  --stub-btn-ink: #204e6b;
+  --stub-btn-paper: var(--pass-stub, #e0e8e3);
+  --stub-btn-border: rgba(166, 144, 89, .62);
+}
+.voucher.voucher--stub-only.design-manuscript {
+  --stub-btn-ink: #f3e8cc;
+  --stub-btn-paper: var(--cloth-shade, #173573);
+  --stub-btn-border: rgba(243, 232, 204, .42);
+}
+.voucher.voucher--stub-only .paper--stub {
+  left: 0;
+  right: 0;
+  width: 100%;
+  transform: none !important;
+  transition: none;
+}
+.voucher.voucher--stub-only.design-manuscript .paper--stub::before {
+  transition: inset 320ms cubic-bezier(.16, 1, .3, 1);
+}
+.voucher.voucher--stub-only.voucher--stub-focused.design-manuscript .paper--stub::before {
+  inset: 4.2% 3.6%;
+}
+.voucher.voucher--stub-only .product-image {
+  transition: transform 380ms cubic-bezier(.16, 1, .3, 1);
+}
+.voucher.voucher--stub-only.voucher--stub-focused .product-image {
+  transform: translate3d(0, -4.5%, 0) scale(.96);
+}
+.voucher.voucher--stub-only.voucher--stub-focused.design-passage .product-image {
+  transform: translate3d(0, -1%, 0) scale(.91);
+}
+.voucher.voucher--stub-only .quantity {
+  transition: opacity 200ms ease;
+}
+.voucher.voucher--stub-only.voucher--stub-focused .quantity {
+  opacity: 0;
+}
+.stub-focus-head {
+  position: absolute;
+  top: 5.8%;
+  left: 8%;
+  right: 6%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition: opacity 260ms cubic-bezier(.16, 1, .3, 1), transform 300ms cubic-bezier(.16, 1, .3, 1);
+}
+.voucher--stub-focused .stub-focus-head {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.stub-focus-title {
+  font-size: max(13px, calc(var(--u) * 1.48));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  color: var(--stub-btn-ink);
+}
+.stub-focus-spec {
+  font-size: max(11px, calc(var(--u) * 1.1));
+  line-height: 1.15;
+  opacity: .76;
+  color: var(--stub-btn-ink);
+}
+.stub-bottom-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  z-index: 5;
+}
+.stub-points-rest {
+  bottom: 28% !important;
+  transition: opacity 180ms ease;
+}
+.voucher--stub-focused .stub-points-rest {
+  opacity: 0;
+  pointer-events: none;
+}
+.stub-action-bar {
+  position: absolute;
+  left: 5.4%;
+  right: 4.4%;
+  bottom: 24%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.08fr);
+  align-items: center;
+  column-gap: calc(var(--u) * .55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 260ms cubic-bezier(.16, 1, .3, 1), transform 320ms cubic-bezier(.16, 1, .3, 1);
+}
+.voucher--stub-focused .stub-action-bar {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+.stub-points-center {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  white-space: nowrap;
+  color: var(--stub-btn-ink);
+}
+.stub-points-num {
+  font: 600 max(18px, calc(var(--u) * 2.15))/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.stub-points-unit {
+  font-size: max(11px, calc(var(--u) * 1.12));
+  letter-spacing: .04em;
+  opacity: .88;
+}
+.stub-btn {
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Songti SC", serif;
+  font-size: max(13px, calc(var(--u) * 1.28));
+  line-height: 1;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  box-sizing: border-box;
+  user-select: none;
+  transition: transform 140ms cubic-bezier(.22, .7, .2, 1), opacity 140ms ease;
+}
+.stub-btn--cancel {
+  border: 1px solid var(--stub-btn-border);
+  background: rgba(255, 255, 255, .08);
+  color: var(--stub-btn-ink);
+  font-weight: 500;
+}
+.stub-btn--confirm {
+  background: var(--stub-btn-ink);
+  color: var(--stub-btn-paper);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.8px var(--stub-btn-paper), inset 0 0 0 2.6px var(--stub-btn-ink);
+}
+.stub-btn--confirm.is-disabled {
+  opacity: .42;
+  box-shadow: none;
+}
+.stub-btn--pressed {
+  transform: scale(.95);
+}
+
+/* 4. Distinct redeemed / used visual state (GPU-light opacity dimming + embossed cancel stamp). */
+.redeemed-stamp {
+  display: none;
+  pointer-events: none;
+}
+.voucher--torn .paper--main .edition-art,
+.voucher--torn .paper--main .titles,
+.voucher--torn .paper--main .caption,
+.voucher--torn .paper--main .imprint {
+  opacity: .56;
+}
+.voucher--torn .paper--stub {
+  transform: translate3d(4.5%, 1.8%, 0) rotate(4deg);
+  opacity: .68;
+}
+.voucher--torn .perforation {
+  opacity: .22;
+}
+.voucher--torn .redeemed-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 5.5%;
+  top: 50%;
+  z-index: 8;
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 2.5);
+  border: 1.5px solid #7a1826;
+  border-radius: calc(var(--u) * 1.1);
+  box-shadow: inset 0 0 0 1px rgba(122, 24, 38, .32);
+  background: rgba(252, 248, 240, .88);
+  color: #7a1826;
+  font: 600 max(10px, calc(var(--u) * 2.4))/1 -apple-system, BlinkMacSystemFont, "PingFang SC", Georgia, serif;
+  letter-spacing: .16em;
+  white-space: nowrap;
+  transform: translateY(-50%) rotate(-11deg);
+}
+.voucher--torn.dark-paper .redeemed-stamp {
+  border-color: rgba(247, 234, 214, .88);
+  box-shadow: inset 0 0 0 1px rgba(247, 234, 214, .34);
+  background: rgba(42, 12, 16, .78);
+  color: #f7ead6;
+}
+.voucher--torn.design-manuscript .redeemed-stamp {
+  border-color: #1c3a78;
+  box-shadow: inset 0 0 0 1px rgba(28, 58, 120, .30);
+  background: rgba(246, 242, 228, .90);
+  color: #1c3a78;
+}
+@media (prefers-reduced-motion: reduce) {
+  .voucher--torn .paper--stub {
+    transform: translate3d(4%, 0, 0);
+  }
+  .voucher-shimmer-sweep {
+    animation: none;
+  }
+}

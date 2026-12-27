@@ -1,0 +1,84 @@
+<view class="inline-checkout {{collapsed ? 'collapsed' : ''}} {{paid ? 'paid-mode' : ''}}">
+  <view class="checkout-top">
+    <view class="checkout-heading"><button class="checkout-dismiss" disabled="{{busy}}" bindtap="closeCard" aria-label="{{lang === 'en' ? 'Collapse cart' : '收起购物车'}}"><view class="checkout-grip"></view></button><text wx:if="{{paid}}" class="receipt-kicker">TÉVO · THANK YOU</text><text>{{paid ? (lang === 'en' ? 'Payment receipt' : '支付回执') : (lang === 'en' ? 'Order confirmation' : '订单确认')}}</text></view>
+    <scroll-view scroll-y class="checkout-scroll">
+      <view wx:if="{{paid && receipt}}" class="paid-receipt">
+        <order-receipt receipt="{{receipt}}" detail="{{true}}" joined-footer="{{true}}"/>
+      </view>
+      <block wx:else>
+        <payment-loading wx:if="{{loading || (busy && !items.length)}}" compact="{{true}}" lang="{{lang}}" title="{{lang === 'en' ? 'Checking prices' : '正在核对价格'}}"/>
+        <block wx:else>
+          <view wx:if="{{error}}" class="checkout-error" aria-role="alert">{{error}}</view>
+          <button wx:if="{{error}}" class="text-link" disabled="{{busy}}" bindtap="retryQuote">{{t.retry}}</button>
+          <view wx:for="{{items}}" wx:key="key" class="checkout-line">
+            <image wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFit" class="checkout-image"/>
+            <view wx:else class="checkout-image placeholder">TÉVO</view>
+            <view class="checkout-copy"><view class="checkout-name">{{item.name}}</view><view class="checkout-hint">{{item.options}} × {{item.quantity}} {{item.unit}}</view></view>
+            <text class="checkout-price">{{item.lineTotal}}</text>
+          </view>
+          <view wx:if="{{grouponCoupons.length}}" class="groupon-checkout-box">
+            <view wx:for="{{grouponCoupons}}" wx:key="coupon_code" class="gc-ticket {{item.editable ? 'is-editable' : ''}}" data-code="{{item.coupon_code}}" bindtap="{{item.editable ? 'onTapReselectGroupon' : ''}}">
+              <view class="gc-spine"><text class="gc-spine-txt">TÉVO</text></view>
+              <view class="gc-body">
+                <view class="gc-kicker-row">
+                  <text class="gc-kicker">GROUPON VOUCHER</text>
+                  <text class="gc-pts">{{lang === 'en' ? ('+' + item.estimated_points + ' pts') : ('预计 +' + item.estimated_points + ' 积分')}}</text>
+                </view>
+                <view class="gc-rule"></view>
+                <text class="gc-title">{{item.title}}</text>
+                <text class="gc-sub">{{item.summary}}</text>
+                <view class="gc-rule gc-rule-thin"></view>
+                <view class="gc-meta-row">
+                  <text class="gc-code">{{item.formatted_code || item.coupon_code}}</text>
+                  <text wx:if="{{item.editable}}" class="gc-edit-hint">{{lang === 'en' ? 'Change ›' : '改选 ›'}}</text>
+                </view>
+              </view>
+              <view class="gc-perf"></view>
+              <view class="gc-stub">
+                <text class="gc-stub-lbl">{{lang === 'en' ? 'PAID' : '实付'}}</text>
+                <view class="gc-stub-val">
+                  <text class="gc-stub-num">{{item.buy_yuan || '0'}}</text>
+                  <view class="gc-stub-unit"><text class="gc-stub-unit-txt">元</text></view>
+                </view>
+              </view>
+            </view>
+            <view class="groupon-checkout-add" bindtap="onTapAddGroupon">{{lang === 'en' ? '+ Add another groupon coupon' : '+ 继续添加团购券'}}</view>
+          </view>
+          <view wx:if="{{memberDiscount}}" class="checkout-hint">{{lang === 'en' ? 'Member discount' : '会员优惠'}} − {{memberDiscount}}</view>
+          <view wx:if="{{!grouponCoupons.length && voucherOptions.length}}" class="voucher-picker">
+            <view class="voucher-picker-head">
+              <text class="voucher-picker-title">{{lang === 'en' ? 'Product vouchers' : '商品券抵扣'}}</text>
+              <text class="voucher-picker-summary">{{voucherApplied ? ('− ' + voucherDiscount) : (lang === 'en' ? 'Select to apply' : '可勾选使用')}}</text>
+            </view>
+            <view wx:for="{{voucherOptions}}" wx:key="redemptionNo" class="voucher-option {{item.checked ? 'is-checked' : ''}} {{!item.eligible ? 'is-disabled' : ''}}" data-no="{{item.redemptionNo}}" bindtap="onToggleVoucherItem">
+              <view class="voucher-check">{{item.checked ? '✓' : ''}}</view>
+              <view class="voucher-body">
+                <view class="voucher-title">{{lang === 'en' ? item.en : item.zh}}{{item.codeHint ? ' · ' + item.codeHint : ''}}</view>
+                <view class="voucher-sub">{{item.eligible ? (item.checked ? (lang === 'en' ? 'Applied to 1 item · Tap to remove' : '已抵扣 1 份 · 点击取消') : (lang === 'en' ? 'Available · Tap to apply' : '可用 · 点击勾选抵扣')) : (lang === 'en' ? item.reasonEn : item.reasonZh)}}</view>
+              </view>
+              <text class="voucher-amount">{{item.eligible ? (item.checked ? ('− ' + item.discountText) : item.discountText) : (lang === 'en' ? 'N/A' : '不可用')}}</text>
+            </view>
+          </view>
+          <input class="checkout-note" value="{{note}}" maxlength="{{grouponCoupons.length ? 45 : 22}}" disabled="{{busy}}" bindinput="onNote" placeholder="{{lang === 'en' ? (grouponCoupons.length ? 'Preferences or notes (optional)' : 'Notes (optional, up to 22 chars)') : (grouponCoupons.length ? '口味偏好或备注（选填）' : '口味偏好或备注（选填，最多22字）')}}"/>
+          <view class="payment-options">
+            <view class="payment-option chosen"><text class="pay-mark">✓</text><view>{{zeroGrouponQuote ? (lang === 'en' ? 'Meituan Groupon' : '美团团购全额抵扣') : (zeroVoucherQuote ? (lang === 'en' ? 'Points Voucher' : '积分商品券全额抵扣') : (lang === 'en' ? 'WeChat Pay' : '微信支付'))}}<view class="checkout-hint">{{(zeroGrouponQuote || zeroVoucherQuote) ? (lang === 'en' ? 'No additional payment required' : '无需额外支付，确认后直接核销出单') : (lang === 'en' ? 'Secure payment' : '微信安全支付')}}</view></view><text class="pay-radio">●</text></view>
+          </view>
+          <view wx:if="{{mock}}" class="checkout-hint">{{t.takeaway_mock_note}}</view>
+          <button class="text-link" disabled="{{busy}}" bindtap="backToCart">{{lang === 'en' ? 'Edit selection' : '返回修改菜品'}}</button>
+        </block>
+      </block>
+    </scroll-view>
+  </view>
+  <view wx:if="{{!paid || collapsed}}" class="checkout-ribbon"><view class="ic ic-bag-w"></view><text>{{lang === 'en' ? 'Takeaway' : '打包带走'}}</text><text class="ribbon-end">TÉVO · YOUR SELECTION</text></view>
+  <view wx:if="{{paid}}" class="receipt-footer">
+    <button class="receipt-return" disabled="{{busy}}" bindtap="closeCard">{{lang === 'en' ? 'Back to menu' : '返回菜单'}} <text>↗</text></button>
+  </view>
+  <view wx:else class="checkout-footer">
+    <view class="checkout-footer-row"><view><view class="checkout-hint">{{lang === 'en' ? 'Total due' : '应付合计'}}</view><view class="checkout-sum">{{total}}</view></view>
+      <button wx:if="{{busy}}" class="checkout-primary is-disabled" disabled="true">{{lang === 'en' ? 'Checking…' : '正在核对…'}}</button>
+      <button wx:elif="{{ready}}" class="checkout-primary" bindtap="confirmPay">{{zeroGrouponQuote ? (lang === 'en' ? 'Redeem & order' : '确认核销下单') : (zeroVoucherQuote ? (lang === 'en' ? 'Redeem & order' : '确认兑换下单') : (lang === 'en' ? 'Pay now' : '确认支付'))}} ↗</button>
+      <button wx:else class="checkout-primary is-disabled" disabled="true">{{lang === 'en' ? 'Unavailable' : '暂不可下单'}}</button>
+    </view>
+    <view class="checkout-fine">{{lang === 'en' ? 'Final prices and discounts confirmed by the server' : '实际金额与优惠，以核对结果为准'}}</view>
+  </view>
+</view>

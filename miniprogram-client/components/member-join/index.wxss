@@ -1,0 +1,49 @@
+:host { font-family: -apple-system, "PingFang SC", sans-serif; }
+.join-mask { position: fixed; inset: 0; z-index: 12000; display: flex; align-items: center; justify-content: center; padding: 32px 24px; box-sizing: border-box; background: rgba(26, 20, 16, .86); animation: join-fade .2s ease-out; }
+.join-card { width: 100%; max-width: 320px; max-height: 86vh; overflow-y: auto; box-sizing: border-box; border-radius: 20px; background: #FAF6ED; text-align: center; color: #24201B; box-shadow: 0 20px 55px rgba(18, 12, 7, .14); animation: join-rise .3s cubic-bezier(.2, .8, .2, 1); }
+.join-card-header { position: relative; min-height: 138px; padding: 22px 22px 17px; box-sizing: border-box; border-radius: 20px 20px 0 0; background: #5B191C; color: #F4E8D1; text-align: left; }
+.join-card-header::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(235, 214, 180, .25); border-radius: 13px; pointer-events: none; }
+.join-wordmark { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 29px; font-weight: 500; line-height: 1.1; }
+.join-eyebrow { max-width: calc(100% - 86px); margin-top: 5px; color: #DCC5A6; font-size: 11px; line-height: 1.5; letter-spacing: 1.4px; }
+.join-logo { position: absolute; top: 24px; right: 54px; display: block; width: 38px; height: 48px; filter: brightness(0) invert(1); opacity: .92; }
+.join-card-caption { display: flex; justify-content: space-between; gap: 8px; margin-top: 25px; font-size: 11px; line-height: 1.6; letter-spacing: .5px; }
+/* Pure class specificity (0,3,0) beats WeChat style:v2 wx-button:not([size=mini]) and wx-button[disabled][type=default] without tag selectors under styleIsolation:isolated. */
+.join-card .join-card-header .join-close { position: absolute; top: 6px; right: 6px; width: 44px; min-width: 44px; max-width: 44px; height: 44px; min-height: 44px; max-height: 44px; margin: 0; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; line-height: 1; border: 0; border-radius: 50%; background: transparent; background-color: transparent; overflow: visible; }
+.join-card .join-card-header .join-close::after { border: 0; display: none; }
+.join-close-icon { position: relative; flex: none; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; background: rgba(244, 232, 209, .14); box-shadow: inset 0 0 0 1px rgba(244, 232, 209, .24); pointer-events: none; transition: background-color .15s ease, transform .15s ease; }
+.join-close-icon::before, .join-close-icon::after { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1.5px; border-radius: 1.5px; background: #F4E8D1; transform: translate(-50%, -50%) rotate(45deg); }
+.join-close-icon::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.join-card .join-card-header .join-close.join-close-hover { background: transparent; background-color: transparent; }
+.join-card .join-card-header .join-close.join-close-hover .join-close-icon { background: rgba(244, 232, 209, .26); transform: scale(.94); }
+.join-card .join-card-header .join-close.is-disabled { opacity: .4; background: transparent; background-color: transparent; }
+.join-card-body { padding: 18px 22px 10px; }
+.join-title { font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif; font-size: 23px; font-weight: 500; line-height: 1.5; }
+.join-copy { margin: 10px 0 14px; color: #777166; font-size: 13px; line-height: 1.8; }
+.join-benefit { margin: 9px 0 14px; }
+.join-benefit-title { font-size: 14px; font-weight: 500; line-height: 1.5; }
+.join-benefit-copy { margin-top: 4px; color: #777166; font-size: 11px; line-height: 1.7; }
+.join-phone-hint { margin-bottom: 12px; color: #777166; font-size: 12px; line-height: 1.8; }
+.join-consent { margin: 12px 0 16px; padding: 14px; border-radius: 12px; background: #F0E9DD; color: #514236; text-align: left; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: break-word; }
+.join-consent-title { margin-bottom: 6px; color: #24201B; font-weight: 500; }
+.join-consent-compact { margin: 10px 0 13px; padding: 0; background: transparent; color: #777166; font-size: 11px; }
+.join-status { margin: 12px 0 16px; color: #795744; font-size: 12px; line-height: 1.7; }
+.join-card .join-card-body .join-primary, .join-card .join-card-body .join-later, .join-card .join-card-body .join-terms { width: 100%; min-width: 0; margin: 0; box-sizing: border-box; font-family: -apple-system, "PingFang SC", sans-serif; font-weight: 500; white-space: normal; }
+.join-card .join-card-body .join-primary { min-height: 48px; padding: 12px 10px; border-radius: 12px; font-size: 15px; line-height: 24px; color: #FFF6E8; background: #651B1B; }
+.join-card .join-card-body .join-primary.is-disabled { color: #95877B; background: #E3DACD; }
+.join-card .join-card-body .join-later { min-height: 44px; padding: 11px 2px; border-radius: 0; color: #777166; background: transparent; font-size: 13px; font-weight: 400; line-height: 22px; }
+.join-card .join-card-body .join-terms { min-height: 44px; padding: 11px 4px; border-radius: 0; background: transparent; color: #777166; font-size: 11px; font-weight: 400; line-height: 22px; text-decoration: underline; text-underline-offset: 4px; }
+.join-card .join-card-body .join-primary::after, .join-card .join-card-body .join-later::after, .join-card .join-card-body .join-terms::after { border: 0; }
+/* 资料步：昵称 / 生日 / 手机号 */
+.join-field-row { margin: 10px 0 12px; text-align: left; }
+.join-field-label { margin-bottom: 6px; color: #795744; font-size: 12px; line-height: 1.6; }
+.join-field-ph { color: #AAA196; }
+.join-nick-input { width: 100%; min-height: 44px; padding: 0 14px; box-sizing: border-box; border-radius: 12px; background: #F0E9DD; color: #24201B; font-size: 14px; line-height: 44px; }
+.join-birthday { min-height: 44px; padding: 10px 14px; box-sizing: border-box; border-radius: 12px; background: #F0E9DD; color: #24201B; font-size: 14px; line-height: 24px; }
+.join-birthday.is-empty { color: #AAA196; }
+.join-card .join-card-body .join-phone-btn { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 14px; box-sizing: border-box; border-radius: 12px; background: #F0E9DD; color: #5B191C; font-size: 14px; font-weight: 500; line-height: 24px; border: 1px solid #DCC5A6; }
+.join-card .join-card-body .join-phone-btn::after { border: 0; }
+.join-phone-done { color: #4C7A54; font-size: 13px; line-height: 44px; }
+@keyframes join-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes join-rise { from { opacity: 0; transform: translateY(12px) scale(.975); } to { opacity: 1; transform: none; } }
+@media (max-width: 350px) { .join-card-header { padding: 20px 20px 17px; } .join-card-body { padding: 17px 20px 10px; } .join-eyebrow { max-width: calc(100% - 82px); } .join-logo { right: 52px; width: 34px; height: 43px; } }
+@media (prefers-reduced-motion: reduce) { .join-mask, .join-card { animation: none; } .join-close-icon { transition: none; } }

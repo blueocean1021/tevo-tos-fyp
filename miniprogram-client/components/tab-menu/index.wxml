@@ -1,0 +1,2 @@
+<wxs src="../../utils/product-sheet.wxs" module="sheetMotion" />
+<include src="../../pages/menu/menu.wxml"/>

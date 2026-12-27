@@ -1,0 +1,20 @@
+<view class="motion-preference" aria-hidden="true"></view>
+<image class="preload" src="/packages/language/images/animal-atlas.png" bindload="onAtlasLoad" binderror="onAtlasError" aria-hidden="true" />
+<image class="preload" src="/packages/language/images/turtle-walk.png" bindload="onTurtleLoad" binderror="onTurtleError" aria-hidden="true" />
+<view wx:if="{{running}}" class="parade" catchtap="noop" catchtouchmove="noop" aria-hidden="true">
+  <view class="paper-veil"></view>
+  <view wx:for="{{pets}}" wx:key="id" class="pet-runner" style="{{item.style}}">
+    <view class="pet-bounce" style="{{item.bounce}}">
+      <view class="pet-frame {{reverse ? 'mirrored' : ''}}">
+        <image class="atlas" src="/packages/language/images/animal-atlas.png" mode="scaleToFill" style="left:{{-100 * item.column}}%;top:{{-100 * item.row}}%;" />
+      </view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{turtle}}" class="turtle-overlay" aria-hidden="true">
+  <view class="late-turtle {{reverse ? 'returning' : ''}}" style="--window:{{width}}px;">
+    <view class="pet-frame {{reverse ? 'mirrored' : ''}}">
+      <image class="atlas turtle-steps" src="/packages/language/images/turtle-walk.png" mode="scaleToFill" />
+    </view>
+  </view>
+</view>

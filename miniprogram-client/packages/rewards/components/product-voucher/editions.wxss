@@ -1,0 +1,79 @@
+/* Shared coupon proportions stay fixed; the three plates have independent compositions. */
+.edition-art {position:absolute;display:block;pointer-events:none;}
+.edition-frame,.engraving,.printed-arc,.print-guide {pointer-events:none}
+.design-atlas .engraving,.design-bookplate .engraving,.design-theatre .printed-arc {display:none}
+.voucher-name {white-space:nowrap}
+.brand-words,.titles,.caption,.imprint {z-index:1}
+.design-atlas .edition-frame {
+  position:absolute;left:4.4%;top:7.6%;width:45%;height:74%;
+  border:1px solid var(--muted);
+  background:linear-gradient(0deg,transparent 52%,rgba(236,231,216,.10));
+}
+.design-atlas .edition-frame::before {
+  content:'';position:absolute;inset:3px;border:1px dotted var(--muted);opacity:.60
+}
+.design-atlas .edition-art {left:5.6%;top:11%;width:42.8%;height:65%;z-index:1}
+.design-atlas .imprint {left:53%;top:10.5%}
+.design-atlas .crest{width:calc(var(--u)*3.6);height:calc(var(--u)*4.4)}
+.design-atlas .brand-name{font-size:calc(var(--u)*1.68);letter-spacing:.085em}
+.design-atlas .brand-name-zh{font-size:calc(var(--u)*1.12)}
+.design-atlas .titles{left:53%;width:45%;bottom:24%;display:flex;flex-direction:column}
+.design-atlas .product-name{font-size:calc(var(--u)*4.1);line-height:1.4;letter-spacing:.035em}
+.design-atlas .voucher-name{font-weight:400;font-size:calc(var(--u)*2.18);letter-spacing:.1em}
+.design-atlas .voucher-name-en{font-size:calc(var(--u)*2.45);margin-left:calc(var(--u)*.9)}
+.design-atlas .printed-arc{display:none}
+.design-atlas .print-guide{left:53%;right:5%;bottom:49%;opacity:.46}
+.design-atlas .caption{left:4.4%;right:5.8%;bottom:4%;height:12%;align-items:center}
+.design-atlas .product-name-en{font-size:calc(var(--u)*1.36);letter-spacing:.045em}
+.design-atlas .signature-art{width:23%}
+
+/* A proscenium arch and fan lights enclose one centered title. */
+.design-theatre .edition-frame {
+  position:absolute;inset:6% 4% 6.8%;border:1px solid var(--muted);
+  border-radius:49% 49% 2% 2% / 26% 26% 3% 3%;
+}
+.design-theatre .edition-frame::before {
+  content:'';position:absolute;inset:3px;border:1px solid var(--muted);border-radius:inherit;opacity:.68
+}
+.design-theatre .engraving {
+  display:block;left:6%;right:6%;top:8%;bottom:auto;width:auto;height:42%;
+  border-radius:48% 48% 0 0;transform:none;
+  background:repeating-conic-gradient(from 276deg at 50% 128%,transparent 0deg 7deg,var(--muted) 7.1deg 7.42deg,transparent 7.5deg 9deg);
+  -webkit-mask-image:linear-gradient(to bottom,#000 46%,transparent 100%);mask-image:linear-gradient(to bottom,#000 46%,transparent 100%);opacity:.5;
+}
+.design-theatre .edition-art{left:33%;width:34%;height:38%;top:10%;z-index:1}
+.design-theatre .imprint{left:9%;top:27%;flex-direction:column;align-items:flex-start}
+.design-theatre .brand-words{margin-top:calc(var(--u)*.7)}
+.design-theatre .brand-name{font-size:calc(var(--u)*1.26);letter-spacing:.1em}
+.design-theatre .brand-name-zh{display:none}
+.design-theatre .crest{width:calc(var(--u)*3.2);height:calc(var(--u)*4)}
+.design-theatre .titles{left:7%;right:7%;width:auto;bottom:22%;text-align:center}
+.design-theatre .product-name{font-size:calc(var(--u)*5.6);letter-spacing:.15em;line-height:1.1;text-indent:.15em;margin-bottom:calc(var(--u)*1.4)}
+.design-theatre .voucher-name-line{justify-content:center}
+.design-theatre .voucher-name{font-size:calc(var(--u)*1.9);letter-spacing:.18em;font-weight:400}
+.design-theatre .voucher-name-en{font-size:calc(var(--u)*2);margin-left:calc(var(--u)*1)}
+.design-theatre .caption{left:12%;right:12%;bottom:11.5%;justify-content:center}
+.design-theatre .product-name-en{max-width:100%;font-size:calc(var(--u)*1.18);letter-spacing:.17em}
+.design-theatre .signature-art{display:none}
+.design-theatre .print-guide{left:18%;right:18%;bottom:18.4%;opacity:.58}
+
+/* A vertical Chinese title, a horizontal colophon and a broad unframed plate. */
+.design-bookplate .edition-frame{position:absolute;inset:8% 5.4% 9% 7.8%;border-left:3px double var(--muted)}
+.design-bookplate .printed-arc{left:35%;right:auto;top:10%;bottom:auto;width:56%;height:64%;opacity:.35;transform:rotate(-22deg)}
+.design-bookplate .edition-art{left:34%;top:10%;width:58%;height:62%}
+.design-bookplate .imprint{top:9.5%;left:28%;gap:calc(var(--u)*.7);align-items:center}
+.design-bookplate .crest{width:calc(var(--u)*2.5);height:calc(var(--u)*3.1);margin:0}
+.design-bookplate .brand-name{font-size:calc(var(--u)*1.2);letter-spacing:.11em}
+.design-bookplate .brand-name-zh{display:none}
+.design-bookplate .titles{left:10%;top:11%;height:75%;width:18%;bottom:auto}
+.design-bookplate .product-name{writing-mode:vertical-rl;text-orientation:upright;font-size:calc(var(--u)*4.8);line-height:1.1;letter-spacing:.13em;font-weight:500;margin:0}
+.design-bookplate .voucher-name-line{position:absolute;bottom:-4%;left:calc(var(--u)*10.6)}
+.design-bookplate .voucher-name{font-size:calc(var(--u)*1.88);letter-spacing:.12em;font-weight:400}
+.design-bookplate .voucher-name-en{font-size:calc(var(--u)*2.1);margin-left:calc(var(--u)*.9)}
+.design-bookplate .caption{left:28%;right:7%;bottom:19%;height:8%;align-items:center}
+.design-bookplate .product-name-en{max-width:100%;font-size:calc(var(--u)*1.33);letter-spacing:.08em}
+.design-bookplate .signature-art{position:absolute;right:0;top:125%;width:30%;height:calc(var(--u)*3.8)}
+.design-bookplate .print-guide{left:25.4%;right:7%;bottom:18%;opacity:.38}
+.design-atlas:not(.dark-paper) .signature-art,.design-bookplate:not(.dark-paper) .signature-art {
+  filter:brightness(.27) sepia(.3);mix-blend-mode:multiply;opacity:.74
+}

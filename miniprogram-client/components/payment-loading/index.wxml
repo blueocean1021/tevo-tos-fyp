@@ -1,0 +1,10 @@
+<view class="payment-loading {{compact ? 'compact' : ''}}" aria-role="status">
+  <view class="veno-figure" aria-hidden="true">
+    <view class="cup-window"><view class="cup-liquid"><view class="liquid-wave"></view></view></view>
+    <view class="pour-stream"></view>
+    <view class="pour-droplet"></view><view class="pour-droplet drop-two"></view>
+    <image class="veno-image" src="/assets/tevo-cheers-transparent.png" mode="aspectFit"/>
+  </view>
+  <view class="loading-title">{{title}}</view>
+  <view class="loading-hint">{{lang === 'en' ? 'Just a moment, please' : '马上就好，请稍候'}}</view>
+</view>

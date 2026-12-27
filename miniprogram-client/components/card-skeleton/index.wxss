@@ -1,0 +1,14 @@
+:host{display:block;position:absolute;inset:0;pointer-events:none;}
+.skeleton{position:absolute;inset:0;border-radius:24rpx;overflow:hidden;background:#e9e7de;opacity:1;transition:opacity 360ms ease;}
+.placeholder{position:absolute;background:#d8d9cf;border-radius:8rpx;}
+.title{left:6.2%;top:4.3%;width:39%;height:4.2%;}
+.artwork{left:9%;right:9%;top:18%;bottom:30%;border-radius:16rpx;background:#dfe1d7;}
+.chip{right:6.7%;top:55%;width:13%;height:12%;border-radius:7rpx;background:#d0d3c7;}
+.number-label{left:6.2%;bottom:13%;width:29%;height:2.7%;}
+.number{left:6.2%;bottom:7%;width:23%;height:3.8%;}
+.seal{right:7%;bottom:7%;width:11%;height:8%;border-radius:50%;}
+.shared-shimmer{position:absolute;inset:-25% -55%;background:linear-gradient(112deg,transparent 34%,#fffdf54d 46%,#fffdf580 50%,#fffdf54d 54%,transparent 66%);transform:translateX(-80%);animation:card-skeleton-sweep 1.5s ease-in-out infinite;}
+@keyframes card-skeleton-sweep{to{transform:translateX(80%);}}
+.revealed{opacity:0;pointer-events:none;}.revealed .shared-shimmer,.paused .shared-shimmer{animation-play-state:paused;}
+.reduced .shared-shimmer{animation:none;}.reduced{transition:none;}
+@media(prefers-reduced-motion:reduce){.shared-shimmer{animation:none;}.skeleton{transition:none;}}

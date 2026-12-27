@@ -1,0 +1,66 @@
+<view class="page-motion {{pageMotion}} page">
+  <view class="topline">
+    <text class="h2">{{t.checkout_title}}</text>
+  </view>
+
+  <view wx:if="{{pendingRecovery}}" class="recovery-card">
+    <view class="recovery-title">{{lang === 'en' ? 'Previous order pending verification' : '原订单待核对'}}</view>
+    <view class="recovery-text">{{displayCopy.recoveryMessage}}</view>
+    <button class="recovery-view" bindtap="onViewPending" disabled="{{paying}}">{{lang === 'en' ? 'View my orders' : '查看我的订单'}}</button>
+  </view>
+  <block wx:if="{{!pendingRecovery}}">
+  <!-- 堂食 / 打包：在这里选，不在进店时选（同一桌的人也可能打包一份带走） -->
+  <view wx:if="{{!paymentPilot}}" class="dine">
+    <view class="dine-seg {{!takeaway ? 'on' : ''}} {{table ? '' : 'off'}}" data-t="0" bindtap="onDine">
+      {{t.dine_in}}<text wx:if="{{table}}" class="dine-sub">{{table.label}}</text>
+    </view>
+    <view class="dine-seg {{takeaway ? 'on' : ''}}" data-t="1" bindtap="onDine">{{t.dine_takeaway}}</view>
+  </view>
+  <view wx:if="{{paymentPilot}}" class="dine-note">{{lang === 'en' ? 'Internal test: one ¥0.01 test item, recorded as takeaway. No food or drink will be prepared.' : '内部测试：仅 1 件 ¥0.01 测试商品，按外带登记，不安排实际出品。'}}</view>
+  <view wx:elif="{{!table}}" class="dine-note">{{t.dine_need_table}}</view>
+
+  <view class="items">
+    <view wx:for="{{items}}" wx:key="key" class="ci">
+      <image class="cthumb" src="{{item.img}}" mode="aspectFill"></image>
+      <view class="cinfo">
+        <view class="cname">{{item.name}}</view>
+        <view wx:if="{{item.modText}}" class="cmod">{{item.modText}}</view>
+      </view>
+      <view class="cright">
+        <view class="cprice">{{item.lineTotal}}</view>
+        <view class="cqty">x{{item.qty}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!paymentPilot}}" class="locked">
+    <view class="lrow"><view class="ic ic-ticket rowic"></view><text class="lk">{{t.checkout_coupon}}</text><text class="soon">{{t.checkout_soon}}</text></view>
+    <view class="divider-beige"></view>
+    <view class="lrow" bindtap="togglePoints">
+      <view class="ic ic-gem rowic"></view>
+      <text class="{{maxDeduct > 0 ? 'lk2' : 'lk'}}">{{t.checkout_points}}</text>
+      <block wx:if="{{maxDeduct > 0}}">
+        <text class="pts-hint">{{usePoints ? ptsUsedText : ptsAvailText}}</text>
+        <text class="pts-pill {{usePoints ? 'on' : ''}}">{{usePoints ? t.pts_on : t.pts_use}}</text>
+      </block>
+      <text wx:else class="soon">{{ptsHintOff}}</text>
+    </view>
+  </view>
+
+  <view class="noterow" bindtap="onNote">
+    <text class="lk2">{{t.checkout_note}}</text>
+    <text class="{{note ? 'note-val' : 'soon'}}">{{note || t.checkout_note_ph}} ›</text>
+  </view>
+
+  </block>
+  <view class="foot">
+    <view wx:if="{{!pendingRecovery}}" class="foot-row">
+      <text class="muted2">{{itemsText}}</text>
+      <view class="foot-right">
+        <text wx:if="{{usePoints}}" class="pts-cut">{{deductedText}}</text>
+        <text class="foot-sum">{{t.checkout_payable}} <text class="foot-total">{{payable}}</text></text>
+      </view>
+    </view>
+    <button class="paybtn" loading="{{paying}}" disabled="{{paying}}" bindtap="onPay">{{pendingRecovery ? (lang === 'en' ? 'Check previous order status' : '查询原订单结果') : t.checkout_pay_wx}}</button>
+  </view>
+</view>

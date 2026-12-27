@@ -1,0 +1,16 @@
+<view class="{{sheet ? 'ms-overlay ms-entered' : 'rl-page'}}">
+  <view wx:if="{{sheet}}" class="ms-scrim" bindtap="close" catchtouchmove="stop"></view>
+  <view class="{{sheet ? 'ms-sheet rl-sheet' : 'rl-full'}}">
+    <view wx:if="{{sheet}}" class="ms-handle"></view>
+    <view wx:if="{{sheet}}" class="ms-heading">
+      <view>
+        <text class="ms-kicker">TÉVO · {{lang === 'en' ? 'REWARDS' : '汀梵茶集'}}</text>
+        <view class="ms-title">{{lang === 'en' ? 'My vouchers' : '券包'}}</view>
+      </view>
+      <button size="mini" class="ms-close" bindtap="close" aria-label="{{lang === 'en' ? 'Close' : '关闭'}}"><view class="ms-close-icon"></view></button>
+    </view>
+    <view class="rl-body">
+      <payment-loading compact="{{true}}" lang="{{lang || 'zh'}}" title="{{sheet ? (lang === 'en' ? 'Preparing vouchers' : '正在准备券包') : (lang === 'en' ? 'Preparing Points Shop' : '正在准备积分商城')}}"/>
+    </view>
+  </view>
+</view>

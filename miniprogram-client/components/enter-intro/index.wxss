@@ -1,0 +1,47 @@
+/* 全屏进店幕布（米色，化入米色菜单，过渡无缝） */
+.intro {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #F2F1EE;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: transform .6s cubic-bezier(.6,0,.2,1), opacity .6s ease;
+}
+.intro.out { transform: translateY(-100%); opacity: 0; }
+
+.intro-inner { display: flex; flex-direction: column; align-items: center; }
+
+/* logo：缩放+上浮淡入 */
+.intro-logo {
+  width: 232rpx; height: 284rpx;
+  opacity: 0; transform: scale(.82) translateY(12rpx);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+}
+/* 店名 */
+.intro-word {
+  margin-top: 28rpx; font-size: 42rpx; font-weight: 800; font-style: italic;
+  color: #191919; letter-spacing: 2rpx;
+  opacity: 0; transform: translateY(16rpx);
+  transition: opacity .6s ease .25s, transform .6s ease .25s;
+}
+/* 酒红细线：从中间展开 */
+.intro-line {
+  width: 0; height: 2rpx; background: #600000; margin: 26rpx 0;
+  opacity: 0; transition: width .6s ease .5s, opacity .5s ease .5s;
+}
+/* 欢迎语（桌号） */
+.intro-label {
+  font-size: 26rpx; color: #6E655A; letter-spacing: 3rpx;
+  opacity: 0; transform: translateY(12rpx);
+  transition: opacity .6s ease .72s, transform .6s ease .72s;
+}
+
+.intro.in .intro-logo { opacity: 1; transform: scale(1) translateY(0); }
+.intro.in .intro-word { opacity: 1; transform: translateY(0); }
+.intro.in .intro-line { width: 128rpx; opacity: 1; }
+.intro.in .intro-label { opacity: 1; transform: translateY(0); }
+
+.intro-skip {
+  position: absolute; bottom: calc(64rpx + env(safe-area-inset-bottom));
+  font-size: 20rpx; color: #B3AA9C; letter-spacing: 2rpx;
+  opacity: 0; transition: opacity .5s ease 1s;
+}
+.intro.in .intro-skip { opacity: 1; }

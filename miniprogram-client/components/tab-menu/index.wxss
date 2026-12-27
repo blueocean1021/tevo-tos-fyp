@@ -1,0 +1,5 @@
+@import "../../pages/menu/menu.wxss";
+:host { display: block; min-height: 100%; }
+
+/* The shell draws behind system controls; interactive content stays below them. */
+.page { padding-top: var(--system-content-top, 0px); box-sizing: border-box; }

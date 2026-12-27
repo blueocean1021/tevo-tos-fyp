@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 渠道详情</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<style>[data-od="c1-body"] ~ *{display:none !important}</style>
+<script src="assets/chart-tap.js" defer></script><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="01c-全平台曝光-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate" data-od="c1-title">渠道详情</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div class="flex gap-2 overflow-x-auto -mx-space-md px-space-md pt-1 pb-0.5"><button type="button" data-ch="dianping" class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-ink text-paper" style="box-shadow: 0 0 0 1px #dddcd5;">大众点评</button><button type="button" data-ch="meituan" class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">美团</button><button type="button" data-ch="xhs" class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">小红书</button><button type="button" data-ch="douyin" class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">抖音</button></div><div data-od="c1-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><div id="c-dianping" class="flex flex-col gap-space-md" style="">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日曝光</span>
+<span class="inline-flex items-center gap-1 py-1 px-2 rounded-[6px] bg-green/10 text-green font-label-sm text-[11px] font-medium"><span class="material-symbols-outlined text-[13px]">arrow_outward</span>较昨日 +3.8%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">6,240</div>
+<div class="grid grid-cols-4 gap-2 mt-4">
+<div><div class="font-label-sm text-[10px] text-muted">访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">720</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">32</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">曝光→访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">11.5%</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">访问→下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">4.4%</div></div>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天曝光</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gchdianping" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">次</text>
+<path d="M8.0,112 L8.0,82.4 L31.4,75.7 L54.8,69.8 L78.2,63.6 L101.5,73.0 L124.9,56.4 L148.3,50.1 L171.7,86.9 L195.1,92.2 L218.5,80.6 L241.8,66.2 L265.2,60.9 L288.6,46.1 L312.0,35.8 L312.0,112 Z" fill="url(#gchdianping)"/>
+<polyline points="8.0,82.4 31.4,75.7 54.8,69.8 78.2,63.6 101.5,73.0 124.9,56.4 148.3,50.1 171.7,86.9 195.1,92.2 218.5,80.6 241.8,66.2 265.2,60.9 288.6,46.1 312.0,35.8" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="82.4" r="11" fill="transparent" data-tip="11/14  5.2k"/><circle class="c-hit" cx="31.4" cy="75.7" r="11" fill="transparent" data-tip="11/15  5.3k"/><circle class="c-hit" cx="54.8" cy="69.8" r="11" fill="transparent" data-tip="11/16  5.5k"/><circle class="c-hit" cx="78.2" cy="63.6" r="11" fill="transparent" data-tip="11/17  5.6k"/><circle class="c-hit" cx="101.5" cy="73.0" r="11" fill="transparent" data-tip="11/18  5.4k"/><circle class="c-hit" cx="124.9" cy="56.4" r="11" fill="transparent" data-tip="11/19  5.8k"/><circle class="c-hit" cx="148.3" cy="50.1" r="11" fill="transparent" data-tip="11/20  5.9k"/><circle class="c-hit" cx="171.7" cy="86.9" r="11" fill="transparent" data-tip="11/21  5.1k"/><circle class="c-hit" cx="195.1" cy="92.2" r="11" fill="transparent" data-tip="11/22  5.0k"/><circle class="c-hit" cx="218.5" cy="80.6" r="11" fill="transparent" data-tip="11/23  5.2k"/><circle class="c-hit" cx="241.8" cy="66.2" r="11" fill="transparent" data-tip="11/24  5.6k"/><circle class="c-hit" cx="265.2" cy="60.9" r="11" fill="transparent" data-tip="11/25  5.7k"/><circle class="c-hit" cx="288.6" cy="46.1" r="11" fill="transparent" data-tip="11/26  6.0k"/><circle class="c-hit" cx="312.0" cy="35.8" r="11" fill="transparent" data-tip="11/27  6.2k"/>
+<circle cx="312.0" cy="35.8" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="23.8" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">6.2k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">曝光来源</h2><span class="font-label-sm text-label-sm text-muted">占比</span></div>
+<div class="space-y-3"><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">搜索</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:42%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">42%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">首页推荐</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:33%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">33%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">收藏</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:15%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">15%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">分享</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:10%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">10%</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">内容表现</h2><span class="font-label-sm text-label-sm text-muted">本月</span></div>
+<div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">探店笔记</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">3 篇</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">用户评价</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">12 条</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">店铺评分</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">4.6 / 5</span></div></div>
+</section>
+</div><div id="c-meituan" class="flex flex-col gap-space-md" style="display:none">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日曝光</span>
+<span class="inline-flex items-center gap-1 py-1 px-2 rounded-[6px] bg-green/10 text-green font-label-sm text-[11px] font-medium"><span class="material-symbols-outlined text-[13px]">arrow_outward</span>较昨日 +2.9%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">4,180</div>
+<div class="grid grid-cols-4 gap-2 mt-4">
+<div><div class="font-label-sm text-[10px] text-muted">访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">340</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">14</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">曝光→访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">8.1%</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">访问→下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">4.1%</div></div>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天曝光</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gchmeituan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">次</text>
+<path d="M8.0,112 L8.0,81.3 L31.4,71.8 L54.8,64.8 L78.2,57.7 L101.5,70.3 L124.9,53.0 L148.3,48.3 L171.7,82.8 L195.1,92.2 L218.5,78.1 L241.8,64.0 L265.2,57.7 L288.6,45.2 L312.0,35.8 L312.0,112 Z" fill="url(#gchmeituan)"/>
+<polyline points="8.0,81.3 31.4,71.8 54.8,64.8 78.2,57.7 101.5,70.3 124.9,53.0 148.3,48.3 171.7,82.8 195.1,92.2 218.5,78.1 241.8,64.0 265.2,57.7 288.6,45.2 312.0,35.8" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="81.3" r="11" fill="transparent" data-tip="11/14  3.6k"/><circle class="c-hit" cx="31.4" cy="71.8" r="11" fill="transparent" data-tip="11/15  3.7k"/><circle class="c-hit" cx="54.8" cy="64.8" r="11" fill="transparent" data-tip="11/16  3.8k"/><circle class="c-hit" cx="78.2" cy="57.7" r="11" fill="transparent" data-tip="11/17  3.9k"/><circle class="c-hit" cx="101.5" cy="70.3" r="11" fill="transparent" data-tip="11/18  3.7k"/><circle class="c-hit" cx="124.9" cy="53.0" r="11" fill="transparent" data-tip="11/19  4.0k"/><circle class="c-hit" cx="148.3" cy="48.3" r="11" fill="transparent" data-tip="11/20  4.0k"/><circle class="c-hit" cx="171.7" cy="82.8" r="11" fill="transparent" data-tip="11/21  3.6k"/><circle class="c-hit" cx="195.1" cy="92.2" r="11" fill="transparent" data-tip="11/22  3.5k"/><circle class="c-hit" cx="218.5" cy="78.1" r="11" fill="transparent" data-tip="11/23  3.6k"/><circle class="c-hit" cx="241.8" cy="64.0" r="11" fill="transparent" data-tip="11/24  3.8k"/><circle class="c-hit" cx="265.2" cy="57.7" r="11" fill="transparent" data-tip="11/25  3.9k"/><circle class="c-hit" cx="288.6" cy="45.2" r="11" fill="transparent" data-tip="11/26  4.1k"/><circle class="c-hit" cx="312.0" cy="35.8" r="11" fill="transparent" data-tip="11/27  4.2k"/>
+<circle cx="312.0" cy="35.8" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="23.8" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">4.2k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">曝光来源</h2><span class="font-label-sm text-label-sm text-muted">占比</span></div>
+<div class="space-y-3"><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">团购频道</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:51%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">51%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">搜索</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:27%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">27%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">附近推荐</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:14%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">14%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">收藏</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:8%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">8%</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">内容表现</h2><span class="font-label-sm text-label-sm text-muted">本月</span></div>
+<div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">在售团购</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">4 个</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">本月核销</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">79 单</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">评分</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">4.5 / 5</span></div></div>
+</section>
+</div><div id="c-xhs" class="flex flex-col gap-space-md" style="display:none">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日曝光</span>
+<span class="inline-flex items-center gap-1 py-1 px-2 rounded-[6px] bg-green/10 text-green font-label-sm text-[11px] font-medium"><span class="material-symbols-outlined text-[13px]">arrow_outward</span>较昨日 +15.7%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">2,060</div>
+<div class="grid grid-cols-4 gap-2 mt-4">
+<div><div class="font-label-sm text-[10px] text-muted">访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">150</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">8</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">曝光→访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">7.3%</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">访问→下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">5.3%</div></div>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天曝光</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gchxhs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">次</text>
+<path d="M8.0,112 L8.0,92.2 L31.4,89.1 L54.8,84.9 L78.2,81.8 L101.5,88.1 L124.9,78.6 L148.3,74.5 L171.7,81.8 L195.1,84.9 L218.5,77.6 L241.8,68.2 L265.2,64.0 L288.6,50.4 L312.0,35.8 L312.0,112 Z" fill="url(#gchxhs)"/>
+<polyline points="8.0,92.2 31.4,89.1 54.8,84.9 78.2,81.8 101.5,88.1 124.9,78.6 148.3,74.5 171.7,81.8 195.1,84.9 218.5,77.6 241.8,68.2 265.2,64.0 288.6,50.4 312.0,35.8" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="92.2" r="11" fill="transparent" data-tip="11/14  980"/><circle class="c-hit" cx="31.4" cy="89.1" r="11" fill="transparent" data-tip="11/15  1.0k"/><circle class="c-hit" cx="54.8" cy="84.9" r="11" fill="transparent" data-tip="11/16  1.1k"/><circle class="c-hit" cx="78.2" cy="81.8" r="11" fill="transparent" data-tip="11/17  1.2k"/><circle class="c-hit" cx="101.5" cy="88.1" r="11" fill="transparent" data-tip="11/18  1.1k"/><circle class="c-hit" cx="124.9" cy="78.6" r="11" fill="transparent" data-tip="11/19  1.2k"/><circle class="c-hit" cx="148.3" cy="74.5" r="11" fill="transparent" data-tip="11/20  1.3k"/><circle class="c-hit" cx="171.7" cy="81.8" r="11" fill="transparent" data-tip="11/21  1.2k"/><circle class="c-hit" cx="195.1" cy="84.9" r="11" fill="transparent" data-tip="11/22  1.1k"/><circle class="c-hit" cx="218.5" cy="77.6" r="11" fill="transparent" data-tip="11/23  1.3k"/><circle class="c-hit" cx="241.8" cy="68.2" r="11" fill="transparent" data-tip="11/24  1.4k"/><circle class="c-hit" cx="265.2" cy="64.0" r="11" fill="transparent" data-tip="11/25  1.5k"/><circle class="c-hit" cx="288.6" cy="50.4" r="11" fill="transparent" data-tip="11/26  1.8k"/><circle class="c-hit" cx="312.0" cy="35.8" r="11" fill="transparent" data-tip="11/27  2.1k"/>
+<circle cx="312.0" cy="35.8" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="23.8" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">2.1k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">曝光来源</h2><span class="font-label-sm text-label-sm text-muted">占比</span></div>
+<div class="space-y-3"><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">笔记推荐</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:58%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">58%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">搜索</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:24%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">24%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">同城</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:12%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">12%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">关注</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:6%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">6%</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">内容表现</h2><span class="font-label-sm text-label-sm text-muted">本月</span></div>
+<div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">本月笔记</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">6 篇</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">互动量</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">1,284</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">收藏</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">318</span></div></div>
+</section>
+</div><div id="c-douyin" class="flex flex-col gap-space-md" style="display:none">
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日曝光</span>
+<span class="inline-flex items-center gap-1 py-1 px-2 rounded-[6px] bg-risk/10 text-risk font-label-sm text-[11px] font-medium"><span class="material-symbols-outlined text-[13px]">south_east</span>较昨日 -7.0%</span>
+</div>
+<div class="mt-2 font-title-lg text-[34px] leading-none font-semibold text-ink tracking-tight" style="font-variant-numeric:tabular-nums;">1,860</div>
+<div class="grid grid-cols-4 gap-2 mt-4">
+<div><div class="font-label-sm text-[10px] text-muted">访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">76</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">4</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">曝光→访问</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">4.1%</div></div>
+<div><div class="font-label-sm text-[10px] text-muted">访问→下单</div><div class="font-headline text-[13px] text-ink font-semibold mt-0.5">5.3%</div></div>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-start justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">近 14 天曝光</h2>
+</div>
+<svg viewBox="0 0 320 132" class="w-full" style="height:auto;overflow:visible">
+<defs><linearGradient id="gchdouyin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2238" stop-opacity="0.13"/><stop offset="1" stop-color="#1a2238" stop-opacity="0"/></linearGradient></defs>
+<text x="312" y="8" text-anchor="end" font-size="9" fill="#a9a8a1">次</text>
+<path d="M8.0,112 L8.0,35.8 L31.4,47.5 L54.8,64.0 L78.2,54.6 L101.5,73.4 L124.9,92.2 L148.3,82.8 L171.7,54.6 L195.1,35.8 L218.5,49.9 L241.8,68.7 L265.2,78.1 L288.6,59.3 L312.0,92.2 L312.0,112 Z" fill="url(#gchdouyin)"/>
+<polyline points="8.0,35.8 31.4,47.5 54.8,64.0 78.2,54.6 101.5,73.4 124.9,92.2 148.3,82.8 171.7,54.6 195.1,35.8 218.5,49.9 241.8,68.7 265.2,78.1 288.6,59.3 312.0,92.2" fill="none" stroke="#1a2238" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="c-hit" cx="8.0" cy="35.8" r="11" fill="transparent" data-tip="11/14  2.1k"/><circle class="c-hit" cx="31.4" cy="47.5" r="11" fill="transparent" data-tip="11/15  2.0k"/><circle class="c-hit" cx="54.8" cy="64.0" r="11" fill="transparent" data-tip="11/16  2.0k"/><circle class="c-hit" cx="78.2" cy="54.6" r="11" fill="transparent" data-tip="11/17  2.0k"/><circle class="c-hit" cx="101.5" cy="73.4" r="11" fill="transparent" data-tip="11/18  1.9k"/><circle class="c-hit" cx="124.9" cy="92.2" r="11" fill="transparent" data-tip="11/19  1.9k"/><circle class="c-hit" cx="148.3" cy="82.8" r="11" fill="transparent" data-tip="11/20  1.9k"/><circle class="c-hit" cx="171.7" cy="54.6" r="11" fill="transparent" data-tip="11/21  2.0k"/><circle class="c-hit" cx="195.1" cy="35.8" r="11" fill="transparent" data-tip="11/22  2.1k"/><circle class="c-hit" cx="218.5" cy="49.9" r="11" fill="transparent" data-tip="11/23  2.0k"/><circle class="c-hit" cx="241.8" cy="68.7" r="11" fill="transparent" data-tip="11/24  2.0k"/><circle class="c-hit" cx="265.2" cy="78.1" r="11" fill="transparent" data-tip="11/25  1.9k"/><circle class="c-hit" cx="288.6" cy="59.3" r="11" fill="transparent" data-tip="11/26  2.0k"/><circle class="c-hit" cx="312.0" cy="92.2" r="11" fill="transparent" data-tip="11/27  1.9k"/>
+<circle cx="312.0" cy="92.2" r="4" fill="#a8874a" stroke="#fcfbf8" stroke-width="2"/>
+<text x="308.0" y="80.2" text-anchor="end" font-size="10" font-weight="600" fill="#1a2238">1.9k</text>
+</svg>
+<div class="flex justify-between mt-2 font-label-sm text-[11px] text-muted"><span>11/14</span><span>11/20</span><span>11/27</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">曝光来源</h2><span class="font-label-sm text-label-sm text-muted">占比</span></div>
+<div class="space-y-3"><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">同城推荐</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:62%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">62%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">搜索</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:18%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">18%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">团购</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:14%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">14%</span></div><div class="flex items-center gap-3"><span class="w-16 shrink-0 font-label-sm text-[12px] text-muted">关注</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:6%"></div></div><span class="w-9 text-right font-headline text-[12px] text-ink" style="font-variant-numeric:tabular-nums;">6%</span></div></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">内容表现</h2><span class="font-label-sm text-label-sm text-muted">本月</span></div>
+<div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">本月视频</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">2 条</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">播放量</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">8,420</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-muted">团购点击</span><span class="font-headline text-[13px] text-ink" style="font-variant-numeric:tabular-nums;">96</span></div></div>
+</section>
+</div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script>
+(function(){
+  var q=(location.search.match(/[?&]c=([a-z]+)/)||[])[1]||'dianping';
+  var btns=document.querySelectorAll('[data-ch]');
+  function show(k){
+    var url=new URL(location.href);
+    url.searchParams.set('c',k);
+    history.replaceState(null,'',url.pathname+url.search);
+    window.dispatchEvent(new CustomEvent('owner4:channel',{detail:k}));
+    for(var i=0;i<btns.length;i++){
+      var on=btns[i].getAttribute('data-ch')===k;
+      btns[i].className='px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap '+(on?'bg-ink text-paper':'bg-white/60 text-muted');
+    }
+  }
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){show(this.getAttribute('data-ch'));});}
+  show(q);
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

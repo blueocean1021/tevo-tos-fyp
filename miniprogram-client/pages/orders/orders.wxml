@@ -1,0 +1,49 @@
+<view class="tab-page-motion {{pageMotion}} page">
+  <view class="tab-motion-content head"><text class="head-cn">{{t.orders_title}}</text><text class="head-en">ORDERS</text></view>
+  <view wx:if="{{active && loggedIn && searchEnabled}}" class="tab-motion-content order-search">
+    <view class="order-search-field">
+      <view class="order-search-icon" aria-hidden="true"></view>
+      <input class="order-search-input" value="{{searchInput}}" maxlength="80" placeholder="{{lang === 'en' ? 'Search dishes or table' : '搜索菜品或桌号'}}" placeholder-class="order-search-placeholder" confirm-type="search" bindinput="onSearchInput" bindconfirm="searchOrders" />
+      <button wx:if="{{searchInput || searchQuery}}" class="order-search-clear" aria-label="{{lang === 'en' ? 'Clear search' : '清除搜索'}}" bindtap="clearSearch">×</button>
+      <button class="order-search-submit" bindtap="searchOrders">{{lang === 'en' ? 'Search' : '搜索'}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!loggedIn && !localTakeawayOnly}}" class="tab-motion-content guest-card">
+    <view class="guest-symbol"><view class="ic ic-receipt rowic"></view></view>
+    <view class="guest-title">{{sessionErrorKey ? t[sessionErrorKey] : t.orders_guest_title}}</view>
+    <view class="guest-copy">{{sessionErrorKey ? t.orders_error_browse : t.orders_guest_copy}}</view>
+    <button wx:if="{{!accountDisabled}}" class="go" bindtap="goLogin">{{t.orders_login}}</button>
+    <view class="browse-link" bindtap="goMenu">{{t.login_guest}} ›</view>
+  </view>
+  <view wx:elif="{{loading}}" class="tab-motion-content tip">{{t.loading}}</view>
+  <view wx:elif="{{loadError}}" class="tab-motion-content empty">
+    <view class="empty-t">{{t[loadErrorKey] || t.orders_error_service}}</view>
+    <button class="go" bindtap="_load">{{t.retry}}</button>
+  </view>
+
+  <view wx:elif="{{orders.length === 0}}" class="tab-motion-content empty">
+    <view class="empty-t">{{searchQuery ? (lang === 'en' ? 'No matching orders. Try another dish or table number.' : '没有找到相关订单，请换个菜名或桌号') : t.orders_empty}}</view>
+    <view class="go press" hover-class="press-hover" hover-stay-time="80" bindtap="goMenu">{{t.cart_go_menu}}</view>
+  </view>
+
+  <view wx:else class="tab-motion-content list">
+    <view wx:for="{{orders}}" wx:key="id" class="order" aria-role="button" aria-label="{{((item.receipt && item.receipt.status) || item.status) + ' · ' + item.time + ' · ' + item.totalText}}" data-id="{{item.id}}" bindtap="openOrder">
+      <order-receipt receipt="{{item.receipt}}"></order-receipt>
+    </view>
+    <view wx:if="{{moreError}}" class="tip">{{t[moreErrorKey] || t.orders_error_service}}</view>
+    <button wx:if="{{nextCursor}}" loading="{{loadingMore}}" disabled="{{loadingMore}}" bindtap="loadMore">{{t.orders_load_more}}</button>
+  </view>
+
+  <view wx:if="{{takeawayDetail}}" class="tk-detail-mask">
+    <scroll-view scroll-y class="tk-detail-scroll">
+      <view class="tk-detail-sheet">
+        <order-receipt receipt="{{takeawayDetail}}" detail="{{true}}" joined-footer="{{true}}"></order-receipt>
+        <view class="tk-detail-actions">
+          <button class="tk-detail-back" bindtap="closeTakeawayDetail"><text class="tk-detail-back-label">{{lang === 'en' ? 'Back to orders' : '返回订单'}}</text><text class="tk-detail-back-arrow" aria-hidden="true">↗</text></button>
+          <view class="tk-detail-foot">{{lang === 'en' ? 'For a refund, please contact a team member.' : '如需退款，请联系店员'}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

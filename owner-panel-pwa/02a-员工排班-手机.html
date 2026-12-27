@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 员工与排班</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<style>
+.sheet-mask{opacity:0;transition:opacity .22s ease}
+.sheet-panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#sheet.open .sheet-mask{opacity:1}
+#sheet.open .sheet-panel{transform:translateY(0)}
+</style><style>[data-od="a2-body"] ~ *{display:none !important}</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">员工与排班</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="a2-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-muted">今日到岗</span>
+<span class="font-label-sm text-[11px] text-muted">截至 17:24</span>
+</div>
+<div class="mt-2 flex items-end gap-1.5">
+<span class="font-title-lg text-[34px] leading-none font-semibold text-ink" style="font-variant-numeric:tabular-nums;">12</span>
+<span class="font-headline text-[18px] text-muted leading-none mb-0.5">/ 14 人</span>
+</div>
+<div class="mt-4"><div class="grid grid-cols-3 gap-2"><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">迟到</div><div class="font-headline text-[16px] text-risk font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">2 人</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">请假</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1 人</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">未打卡</div><div class="font-headline text-[16px] text-risk font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1 人</div></div></div></div>
+</section>
+
+<div class="flex gap-2 pt-1 pb-0.5">
+<button type="button" data-tab="shift" class="px-3.5 py-1.5 rounded-full bg-ink text-paper font-label-sm text-label-sm font-medium whitespace-nowrap tap">今日排班</button>
+<button type="button" data-tab="roster" class="px-3.5 py-1.5 rounded-full bg-white/60 text-muted font-label-sm text-label-sm font-medium whitespace-nowrap tap" style="box-shadow: 0 0 0 1px #dddcd5;">花名册 14</button>
+<button type="button" data-tab="exception" class="px-3.5 py-1.5 rounded-full bg-white/60 text-muted font-label-sm text-label-sm font-medium whitespace-nowrap tap" style="box-shadow: 0 0 0 1px #dddcd5;">考勤异常 3</button>
+</div>
+
+<div id="s-shift" class="flex flex-col gap-space-md"><div class="rounded-[20px] bg-white/60 p-4 mb-3" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3.5 rounded-full bg-ink"></span>
+<span class="font-title-md text-[15px] font-semibold text-ink">早班</span>
+<span class="font-label-sm text-[11px] text-muted">08:00–14:00 · 6h</span>
+</div>
+<span class="font-label-sm text-[11px] text-muted">6 人</span>
+</div>
+<a href="02a1-员工详情-手机.html?p=E1001" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">阿</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">阿立</span><span class="font-label-sm text-[11px] text-muted truncate">陈立 · E1001</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:58</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1002" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">小</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">小雨</span><span class="font-label-sm text-[11px] text-muted truncate">林小雨 · E1002</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 08:02</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1003" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">大</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">大浩</span><span class="font-label-sm text-[11px] text-muted truncate">王浩 · E1003</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 14 分钟</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1004" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">一</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">一鸣</span><span class="font-label-sm text-[11px] text-muted truncate">赵一鸣 · E1004</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:55</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1005" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">琪</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">琪琪</span><span class="font-label-sm text-[11px] text-muted truncate">周琪 · E1005</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">吧台 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 08:05</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1006" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">涛</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">涛子</span><span class="font-label-sm text-[11px] text-muted truncate">马涛 · E1006</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:59</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a>
+</div><div class="rounded-[20px] bg-white/60 p-4 mb-3" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3.5 rounded-full bg-ink"></span>
+<span class="font-title-md text-[15px] font-semibold text-ink">店长班</span>
+<span class="font-label-sm text-[11px] text-muted">16:00–23:00 · 7h</span>
+</div>
+<span class="font-label-sm text-[11px] text-muted">1 人</span>
+</div>
+<a href="02a1-员工详情-手机.html?p=E1014" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">静</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">静静</span><span class="font-label-sm text-[11px] text-muted truncate">沈静 · E1014</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">店长 · 店长班 16:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 15:52</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a>
+</div><div class="rounded-[20px] bg-white/60 p-4 mb-3" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1 h-3.5 rounded-full bg-ink"></span>
+<span class="font-title-md text-[15px] font-semibold text-ink">晚班</span>
+<span class="font-label-sm text-[11px] text-muted">17:00–23:00 · 6h</span>
+</div>
+<span class="font-label-sm text-[11px] text-muted">7 人</span>
+</div>
+<a href="02a1-员工详情-手机.html?p=E1007" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">阿</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">阿泽</span><span class="font-label-sm text-[11px] text-muted truncate">李泽 · E1007</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 16:58</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1008" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">小</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">小敏</span><span class="font-label-sm text-[11px] text-muted truncate">吴敏 · E1008</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-muted font-medium">事假（已审批）</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1009" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">凯</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">凯子</span><span class="font-label-sm text-[11px] text-muted truncate">郑凯 · E1009</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 17:03</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1010" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">悦</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">悦悦</span><span class="font-label-sm text-[11px] text-muted truncate">孙悦 · E1010</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">吧台 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 7 分钟</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1011" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">磊</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">磊子</span><span class="font-label-sm text-[11px] text-muted truncate">黄磊 · E1011</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">未打卡</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1012" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">蕾</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">蕾蕾</span><span class="font-label-sm text-[11px] text-muted truncate">徐蕾 · E1012</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 17:01</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1013" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">川</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">川子</span><span class="font-label-sm text-[11px] text-muted truncate">何川 · E1013</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 16:56</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a>
+</div></div>
+<div id="s-roster" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);"><div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">花名册</h2><span class="font-label-sm text-label-sm text-muted">工号 / 花名 / 岗位</span></div><div class="mb-3"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md text-ink font-semibold">前厅</span><span class="font-label-sm text-[11px] text-muted">6 人</span></div><a href="02a1-员工详情-手机.html?p=E1001" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">阿</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">阿立</span><span class="font-label-sm text-[11px] text-muted truncate">陈立 · E1001</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:58</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1002" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">小</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">小雨</span><span class="font-label-sm text-[11px] text-muted truncate">林小雨 · E1002</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 08:02</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1006" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">涛</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">涛子</span><span class="font-label-sm text-[11px] text-muted truncate">马涛 · E1006</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:59</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1007" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">阿</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">阿泽</span><span class="font-label-sm text-[11px] text-muted truncate">李泽 · E1007</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 16:58</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1008" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">小</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">小敏</span><span class="font-label-sm text-[11px] text-muted truncate">吴敏 · E1008</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-muted font-medium">事假（已审批）</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1012" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">蕾</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">蕾蕾</span><span class="font-label-sm text-[11px] text-muted truncate">徐蕾 · E1012</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">前厅 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 17:01</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a></div><div class="mb-3"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md text-ink font-semibold">后厨</span><span class="font-label-sm text-[11px] text-muted">5 人</span></div><a href="02a1-员工详情-手机.html?p=E1003" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">大</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">大浩</span><span class="font-label-sm text-[11px] text-muted truncate">王浩 · E1003</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 14 分钟</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1004" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">一</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">一鸣</span><span class="font-label-sm text-[11px] text-muted truncate">赵一鸣 · E1004</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 07:55</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1009" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">凯</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">凯子</span><span class="font-label-sm text-[11px] text-muted truncate">郑凯 · E1009</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 17:03</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1011" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">磊</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">磊子</span><span class="font-label-sm text-[11px] text-muted truncate">黄磊 · E1011</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">未打卡</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1013" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">川</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">川子</span><span class="font-label-sm text-[11px] text-muted truncate">何川 · E1013</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">后厨 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 16:56</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a></div><div class="mb-3"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md text-ink font-semibold">吧台</span><span class="font-label-sm text-[11px] text-muted">2 人</span></div><a href="02a1-员工详情-手机.html?p=E1005" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">琪</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">琪琪</span><span class="font-label-sm text-[11px] text-muted truncate">周琪 · E1005</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">吧台 · 早班 08:00–14:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 08:05</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1010" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">悦</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">悦悦</span><span class="font-label-sm text-[11px] text-muted truncate">孙悦 · E1010</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">吧台 · 晚班 17:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 7 分钟</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a></div><div class="mb-3"><div class="flex items-center justify-between mb-1"><span class="font-label-md text-label-md text-ink font-semibold">店长</span><span class="font-label-sm text-[11px] text-muted">1 人</span></div><a href="02a1-员工详情-手机.html?p=E1014" class="flex items-center gap-3 py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;">
+<span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center font-headline text-[13px] text-ink shrink-0">静</span>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5"><span class="font-body-md text-body-md text-ink font-medium">静静</span><span class="font-label-sm text-[11px] text-muted truncate">沈静 · E1014</span></div>
+<div class="font-label-sm text-[11px] text-muted mt-0.5">店长 · 店长班 16:00–23:00</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-label-sm text-[11px] text-green font-medium">到岗 15:52</span>
+<span class="material-symbols-outlined text-[16px] text-muted mt-0.5">chevron_right</span>
+</div>
+</a></div></section></div>
+<div id="s-exception" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);"><div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">考勤异常</h2><span class="font-label-sm text-label-sm text-muted">今日 3 条</span></div><a href="02a1-员工详情-手机.html?p=E1003" class="block rounded-[20px] bg-white/60 p-4 mb-3 active:scale-[0.99] transition-transform" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20"></span><span class="font-body-md text-body-md text-ink font-medium">大浩 · 王浩</span><span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium whitespace-nowrap">早班</span></div>
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 14 分钟</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">打卡时间</div><div class="font-headline text-[13px] text-ink mt-0.5">08:14</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">距店距离</div><div class="font-headline text-[13px] text-ink mt-0.5">82 m</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">本月迟到</div><div class="font-headline text-[13px] text-ink mt-0.5">3 次</div></div>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1010" class="block rounded-[20px] bg-white/60 p-4 mb-3 active:scale-[0.99] transition-transform" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20"></span><span class="font-body-md text-body-md text-ink font-medium">悦悦 · 孙悦</span><span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium whitespace-nowrap">晚班</span></div>
+<span class="font-label-sm text-[11px] text-risk font-medium">迟到 7 分钟</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">打卡时间</div><div class="font-headline text-[13px] text-ink mt-0.5">17:07</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">距店距离</div><div class="font-headline text-[13px] text-ink mt-0.5">56 m</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">本月迟到</div><div class="font-headline text-[13px] text-ink mt-0.5">2 次</div></div>
+</div>
+</a><a href="02a1-员工详情-手机.html?p=E1011" class="block rounded-[20px] bg-white/60 p-4 mb-3 active:scale-[0.99] transition-transform" style="box-shadow: 0 0 0 1px #dddcd5;">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20"></span><span class="font-body-md text-body-md text-ink font-medium">磊子 · 黄磊</span><span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium whitespace-nowrap">晚班</span></div>
+<span class="font-label-sm text-[11px] text-risk font-medium">未打卡</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">打卡时间</div><div class="font-headline text-[13px] text-ink mt-0.5">—</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">距店距离</div><div class="font-headline text-[13px] text-ink mt-0.5">—</div></div>
+<div class="rounded-xl bg-cream/70 px-2.5 py-2"><div class="font-label-sm text-[10px] text-muted">本月迟到</div><div class="font-headline text-[13px] text-ink mt-0.5">1 次</div></div>
+</div>
+</a></section></div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><div id="sheet" class="fixed inset-0 z-[100] hidden">
+<div class="sheet-mask absolute inset-0 bg-ink/35 backdrop-blur-[2px]" data-sheet-close></div>
+<div class="sheet-panel absolute left-0 right-0 bottom-0 rounded-t-[24px] bg-paper px-space-md pt-3 pb-9" style="box-shadow:0 -8px 32px rgba(26,34,56,.14)">
+<div class="w-9 h-1 rounded-full bg-line mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0"><h3 id="sheet-title" class="font-title-md text-title-md font-semibold text-ink">指标说明</h3>
+<p id="sheet-sub" class="font-label-sm text-[11px] text-muted mt-0.5"></p></div>
+<button type="button" data-sheet-close aria-label="关闭" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center text-muted active:bg-cream shrink-0"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<p id="sheet-body" class="font-body-sm text-[13px] text-ink leading-[1.85] mt-3"></p>
+<div id="sheet-meta" class="mt-3 rounded-2xl bg-cream/70 px-3.5 py-3 space-y-1.5"></div>
+<a href="00-指标说明-手机.html" class="mt-4 flex items-center justify-between pt-3.5" style="box-shadow: inset 0 1px 0 #dddcd5">
+<span class="font-label-sm text-[11.5px] text-muted">全部指标定义与口径</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">指标说明<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span></a>
+</div></div><script>
+(function(){
+  var el = document.getElementById('sheet');
+  if (!el) return;
+  var S = window.__SHEETS__ || {};
+  function open(k){
+    var d = S[k]; if (!d) return;
+    document.getElementById('sheet-title').textContent = d.title || '指标说明';
+    document.getElementById('sheet-sub').textContent = d.sub || '';
+    document.getElementById('sheet-body').textContent = d.body || '';
+    var meta = document.getElementById('sheet-meta');
+    meta.innerHTML = '';
+    (d.meta || []).forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'flex items-baseline gap-2';
+      var a = document.createElement('span'); a.className = 'w-10 shrink-0 font-label-sm text-[10.5px] text-muted'; a.textContent = m[0];
+      var b = document.createElement('span'); b.className = 'font-label-sm text-[11.5px] text-ink leading-snug'; b.textContent = m[1];
+      row.appendChild(a); row.appendChild(b); meta.appendChild(row);
+    });
+    meta.style.display = (d.meta && d.meta.length) ? '' : 'none';
+    el.classList.remove('hidden');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+  }
+  function close(){ el.classList.remove('open'); setTimeout(function(){ el.classList.add('hidden'); }, 260); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-sheet]') : null;
+    if (t){ open(t.getAttribute('data-sheet')); return; }
+    if (e.target.closest && e.target.closest('[data-sheet-close]')) close();
+  });
+})();
+</script><script>
+(function(){
+  var q = (location.search.match(/[?&]t=([a-z]+)/) || [])[1];
+  var ok = {shift:1, roster:1, exception:1};
+  var key = ok[q] ? q : 'shift';
+  var btns = document.querySelectorAll('[data-tab]');
+  function apply(k){
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-tab') === k;
+      btns[i].className = 'px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap tap ' + (on ? 'bg-ink text-paper' : 'bg-white/60 text-muted');
+      btns[i].style.boxShadow = on ? 'none' : '0 0 0 1px #dddcd5';
+    }
+    ['shift','roster','exception'].forEach(function(x){
+      var el = document.getElementById('s-' + x);
+      if (el) el.style.display = x === k ? '' : 'none';
+    });
+  }
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', function(){ apply(this.getAttribute('data-tab')); });
+  }
+  apply(key);
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

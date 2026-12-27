@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 菜品管理</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}</style>
+<link href="assets/fonts/material-symbols.css" rel="stylesheet"/><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head>
+<body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20">
+<header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">菜品管理</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5">小程序实时菜单</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header>
+<main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2">
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-1"><h2 class="font-title-md text-title-md font-semibold text-ink">售卖状态</h2><span class="font-label-sm text-[11px] text-muted" data-od="mpc-revision">加载中…</span></div>
+<div class="grid grid-cols-3 gap-2.5 mt-3">
+<div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">在售</div><div class="font-headline text-[19px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="mpc-available">—</div></div>
+<div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">今日售罄</div><div class="font-headline text-[19px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="mpc-soldout">—</div></div>
+<div class="rounded-2xl bg-cream/70 px-3 py-2.5"><div class="font-label-sm text-[11px] text-muted">已下架</div><div class="font-headline text-[19px] font-semibold text-ink mt-1 leading-none" style="font-variant-numeric:tabular-nums;" data-od="mpc-offshelf">—</div></div>
+</div>
+<p class="font-label-sm text-[11px] text-muted mt-2.5" data-od="mpc-note">点菜品可切换在售 / 今日售罄 / 长期下架</p>
+</section>
+<div class="flex gap-2 pt-0.5 pb-0.5" data-od="mpc-filters">
+<button type="button" data-mpc-filter="all" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-ink text-paper">全部</button>
+<button type="button" data-mpc-filter="available" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">在售</button>
+<button type="button" data-mpc-filter="sold_out_today" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">今日售罄</button>
+<button type="button" data-mpc-filter="off_shelf" class="px-4 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap transition-colors tap bg-white/60 text-muted" style="box-shadow: 0 0 0 1px #dddcd5;">已下架</button>
+</div>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-2"><h2 class="font-title-md text-title-md font-semibold text-ink">全部菜品</h2><span class="font-label-sm text-[11px] text-muted" data-od="mpc-count">—</span></div>
+<div class="divide-y divide-line" data-od="mpc-list">
+<div class="py-3 font-body-sm text-[13px] text-muted">加载中…</div>
+</div>
+</section>
+</div></main>
+<nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav>
+<div id="dishSheet" class="fixed inset-0 z-[100] hidden">
+<div class="absolute inset-0 bg-ink/35 backdrop-blur-[2px]" data-dish-close></div>
+<div class="absolute left-0 right-0 bottom-0 rounded-t-[24px] bg-paper px-space-md pt-3 pb-9" style="box-shadow:0 -8px 32px rgba(26,34,56,.14)">
+<div class="w-9 h-1 rounded-full bg-line mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0"><h3 id="dishTitle" class="font-title-md text-title-md font-semibold text-ink">菜品</h3>
+<p id="dishSub" class="font-label-sm text-[11px] text-muted mt-0.5"></p></div>
+<button type="button" data-dish-close aria-label="关闭" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center text-muted active:bg-cream shrink-0"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<input id="dishReason" maxlength="120" placeholder="备注（可选，例如：现场卖完）" class="mt-3 w-full h-10 rounded-xl bg-cream/70 px-3 font-body-sm text-[13px] text-ink outline-none"/>
+<div class="grid grid-cols-3 gap-2 mt-3">
+<button type="button" data-dish-status="available" class="h-11 rounded-xl bg-green/10 text-green font-label-md text-[13px] font-semibold active:scale-95 transition">恢复上架</button>
+<button type="button" data-dish-status="sold_out_today" class="h-11 rounded-xl bg-gold/12 text-gold font-label-md text-[13px] font-semibold active:scale-95 transition">今日售罄</button>
+<button type="button" data-dish-status="off_shelf" class="h-11 rounded-xl bg-risk/10 text-risk font-label-md text-[13px] font-semibold active:scale-95 transition">长期下架</button>
+</div>
+<p id="dishMsg" class="font-label-sm text-[11px] text-muted mt-3"></p>
+</div>
+</div>
+<script src="assets/owner-data.js" defer></script>
+</body>
+</html>

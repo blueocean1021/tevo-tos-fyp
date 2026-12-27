@@ -1,0 +1,4 @@
+@import "/components/member-points-sheet/index.wxss";
+.rl-page { min-height: 100vh; background: #f4f1ea; display: flex; align-items: center; justify-content: center; }
+.rl-full { width: 100%; padding: 40rpx; box-sizing: border-box; }
+.rl-body { padding: 18rpx 0 36rpx; display: flex; align-items: center; justify-content: center; }

@@ -1,0 +1,1 @@
+:host{display:block;height:100%;}.loading-card{height:100%;position:relative;border-radius:24rpx;overflow:hidden;}.loading-retry{position:absolute;left:20%;right:20%;top:45%;background:#eeece1e8;font-size:22rpx;color:#475043;}.loading-retry::after{border:0;}

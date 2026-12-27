@@ -1,0 +1,28 @@
+.lp-mask { position: fixed; inset: 0; z-index: 1100; background: rgba(0,0,0,0); display: flex; align-items: flex-end; transition: background .3s ease; }
+.lp-mask.on { background: rgba(28,26,23,.55); }
+
+.lp-sheet { position: relative; width: 100%; box-sizing: border-box; background: #F6F1E9; border-radius: 34rpx 34rpx 0 0; padding: 56rpx 56rpx calc(60rpx + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; transform: translateY(100%); transition: transform .42s cubic-bezier(.16,1,.3,1); }
+.lp-sheet.on { transform: translateY(0); }
+
+.lp-close { position: absolute; top: 28rpx; right: 34rpx; width: 56rpx; height: 56rpx; border-radius: 50%; background: #ECE4D6; color: #6E655A; font-size: 28rpx; display: flex; align-items: center; justify-content: center; }
+.lp-logo { width: 200rpx; margin-top: 20rpx; }
+.lp-title { font-size: 36rpx; font-weight: 800; color: #1C1A17; margin-top: 26rpx; }
+.lp-sub { font-size: 25rpx; color: #9A9184; margin-top: 10rpx; text-align: center; }
+
+.lp-btn { width: 100%; background: #6E1212; color: #F6E9E6; border-radius: 16rpx; font-size: 31rpx; font-weight: 600; padding: 28rpx 0; line-height: 1.2; margin-top: 40rpx; }
+.lp-btn::after { border: none; }
+.lp-link { font-size: 27rpx; color: #6E655A; margin-top: 28rpx; }
+
+.lp-field { width: 100%; box-sizing: border-box; background: #FFFFFF; border: 1rpx solid #E6DCCC; border-radius: 16rpx; padding: 0 28rpx; height: 96rpx; display: flex; align-items: center; margin-top: 24rpx; }
+.lp-field.lp-codefield { justify-content: space-between; }
+.lp-input { flex: 1; font-size: 29rpx; color: #1C1A17; }
+.lp-ph { color: #B0A695; }
+.lp-codebtn { color: #6E1212; font-size: 27rpx; padding-left: 24rpx; border-left: 1rpx solid #E0D4C4; }
+.lp-codebtn.off { color: #B0A695; }
+
+
+.lp-account-copy { font-size: 24rpx; line-height: 1.8; color: #6E655A; text-align: center; margin-top: 22rpx; }
+.lp-error { color: #8C3028; font-size: 24rpx; line-height: 1.7; margin-top: 20rpx; }
+.lp-btn.is-disabled { background: #DCD2C3; color: #716658; }
+
+.lp-btn[disabled] { background: #DCD2C3; color: #716658; }

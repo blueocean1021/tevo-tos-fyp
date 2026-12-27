@@ -1,0 +1,7 @@
+<view wx:if="{{memberId && detected && state !== 'claimed' && state !== 'loading'}}" class="legacy-card">
+  <view class="legacy-title">{{copy.title}}</view>
+  <view class="legacy-copy">{{copy[state]}}</view>
+  <button wx:if="{{state === 'eligible'}}" class="legacy-action" bindtap="claim" disabled="{{busy}}">{{copy.claim}}</button>
+  <view wx:if="{{error}}" class="legacy-copy">{{error}}</view>
+  <button wx:if="{{state !== 'loading'}}" class="legacy-refresh" bindtap="refresh" disabled="{{busy}}">{{copy.retry}}</button>
+</view>

@@ -1,0 +1,22 @@
+<view class="page-motion {{pageMotion}} page">
+  <view class="head">
+    <view class="h-left">
+      <view class="h-cn">{{t.svc_title}}</view>
+      <view class="h-en">TABLE SERVICE</view>
+    </view>
+    <view class="h-table">{{table.label}}</view>
+  </view>
+
+  <view class="grid">
+    <view wx:for="{{services}}" wx:key="key" class="svc {{item.state}} press"
+          hover-class="press-hover" hover-stay-time="80" data-key="{{item.key}}" bindtap="onCall">
+      <view class="svc-ic ic-{{item.icon}}"></view>
+      <view class="svc-name">{{lang === 'en' ? item.en : item.name}}</view>
+      <view wx:if="{{item.state==='called'}}" class="svc-badge">{{t.svc_notified}}</view>
+      <view wx:elif="{{item.state==='read'}}" class="svc-badge read">{{t.svc_received}}</view>
+      <view wx:else class="svc-en">{{item.en}}</view>
+    </view>
+  </view>
+
+  <view class="tip">{{t.svc_hint}}</view>
+</view>

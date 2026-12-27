@@ -1,0 +1,6 @@
+<view class="skeleton {{revealed ? 'revealed' : ''}} {{paused ? 'paused' : ''}} {{reducedMotion ? 'reduced' : ''}}" aria-hidden="true">
+  <view class="placeholder title"/><view class="placeholder artwork"/>
+  <view class="placeholder chip"/><view class="placeholder number-label"/>
+  <view class="placeholder number"/><view class="placeholder seal"/>
+  <view class="shared-shimmer"/>
+</view>

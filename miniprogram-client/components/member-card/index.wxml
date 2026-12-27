@@ -1,0 +1,17 @@
+<view class="deck {{reducedMotion ? 'motion-reduced' : ''}} {{!active || suspended || pageHidden ? 'ambient-paused' : ''}}" bindtouchstart="onTouchStart" catchtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchCancel">
+  <view class="ambient-shadow" aria-hidden="true"></view>
+  <view class="ambient-float">
+  <view wx:for="{{cardSlots}}" wx:for-item="slotId" wx:key="*this" class="card-slot {{slotId === activeSlot ? 'primary' : 'incoming'}} theme-{{slotThemes[slotId]}} {{flipped ? 'flipped' : ''}}" hidden="{{slotId !== activeSlot && !incomingVisible}}" style="transition-duration:{{slideDuration}}ms;{{slotId === activeSlot ? outgoingStyle : incomingStyle}}" aria-hidden="{{slotId !== activeSlot}}">
+    <view class="card-body">
+      <view class="turner">
+        <view class="face front" aria-hidden="{{flipped || slotId !== activeSlot}}">
+          <member-card-skin wx:if="{{slotMounted[slotId]}}" theme="{{slotThemes[slotId]}}" side="front" values="{{values}}" lang="{{lang}}" loading="{{loading}}" unit="{{cardUnit}}" can-copy="{{!flipped && slotId === activeSlot && values.canCopy && active && !suspended}}" data-slot="{{slotId}}" bindskinready="onSkinReady" bindskinretry="onRetrySkin" bindskinerror="onSkinError" paused="{{!active || suspended || pageHidden}}" reduced-motion="{{reducedMotion}}" bindcopymemberid="onCopy" bindtap="onFlip"/>
+        </view>
+        <view class="face back" aria-hidden="{{!flipped || slotId !== activeSlot}}">
+          <member-card-skin wx:if="{{slotMounted[slotId]}}" theme="{{slotThemes[slotId]}}" side="back" values="{{values}}" lang="{{lang}}" loading="{{loading}}" unit="{{cardUnit}}" can-copy="{{!flipped && slotId === activeSlot && values.canCopy && active && !suspended}}" data-slot="{{slotId}}" bindskinready="onSkinReady" bindskinretry="onRetrySkin" bindskinerror="onSkinError" paused="{{!active || suspended || pageHidden}}" reduced-motion="{{reducedMotion}}" bindcopymemberid="onCopy" bindtap="onFlip"/>
+        </view>
+      </view>
+    </view>
+  </view>
+  </view>
+</view>

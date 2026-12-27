@@ -1,0 +1,368 @@
+<template name="face"><product-voucher product-id="{{p.id}}" group="{{p.group}}" ticket="{{p.ticket}}" theme="{{p.theme}}" design="{{design}}" lang="{{lang}}" tear="{{tear}}" torn="{{torn}}" stub-hidden="{{stubHidden}}" stub-unit="{{unit || 0}}" /></template>
+
+<!-- Full-page Points Shop mode with custom nav bar & zero-conflict GPU transitions -->
+<view wx:if="{{!sheet && !embedded}}" class="shop-shell {{pane ? 'is-pane' : ''}}">
+  <view class="rw-nav" style="padding-top:{{navTop}}px;height:{{navHeight}}px;">
+    <view wx:if="{{!pane || scene !== 'shop' || rulesOpen}}" class="rw-nav-back" bindtap="navBack" hover-class="rw-nav-back-hover" hover-stay-time="80" role="button" aria-label="{{lang === 'en' ? 'Back' : '返回'}}">
+      <view class="rw-nav-chevron"></view>
+    </view>
+    <view wx:else class="rw-nav-spacer"></view>
+    <view class="rw-nav-title">{{navTitle}}</view>
+    <view class="rw-nav-spacer"></view>
+  </view>
+
+  <view class="rw-stage">
+    <!-- Layer 1: Shop catalog (pure WebView scroll-view + dual pre-mounted grid panes for zero-flash tab switching) -->
+    <view class="rw-layer rw-layer-shop {{scene === 'shop' ? 'is-active' : 'is-under'}}">
+      <scroll-view id="shop-scroll" scroll-y scroll-top="{{shopScrollTop}}" scroll-with-animation="{{true}}" class="rw-scroll">
+        <view class="shop-content">
+          <view class="ledger">
+            <view class="ledger-balance">
+              <view>{{lang === 'en' ? 'Available points' : '可用积分'}}</view>
+              <view class="number">{{balance}}</view>
+              <view wx:if="{{heldPoints > 0}}" class="ledger-held">{{lang === 'en' ? (heldPoints + ' pts held in vouchers') : ('另有 ' + heldPoints + ' 积分待使用券锁定')}}</view>
+              <view wx:if="{{expiryNote}}" class="ledger-held">{{expiryNote}}</view>
+              <view wx:if="{{debtPoints > 0}}" class="ledger-debt">{{lang === 'en' ? (debtPoints + ' pts refund debt · auto-offset on earn') : ('当前待补扣 ' + debtPoints + ' 积分 · 新消费自动抵扣')}}</view>
+            </view>
+            <view class="ledger-actions">
+              <view id="ledger-wallet-btn" class="ledger-wallet-btn {{walletPulse ? 'is-catching' : ''}}" hover-class="reward-pressed" hover-stay-time="70" bindtap="wallet" role="button">{{lang === 'en' ? 'My vouchers' : '我的券包'}} · {{activeCount}} ›</view>
+              <view class="ledger-rules-btn" hover-class="reward-pressed" hover-stay-time="70" bindtap="openRules" role="button">{{lang === 'en' ? 'Points rules' : '积分规则'}} ›</view>
+            </view>
+          </view>
+          <view class="tabs rw-rail {{group === 'food' ? 'rw-second' : ''}}">
+            <view class="rw-tab {{group === 'drinks' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="drinks" bindtap="category" role="tab">{{lang === 'en' ? 'Drinks' : '饮品券'}} · {{drinksCount}}</view>
+            <view class="rw-tab {{group === 'food' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="food" bindtap="category" role="tab">{{lang === 'en' ? 'Food' : '餐食券'}} · {{foodCount}}</view>
+            <view class="rw-indicator"></view>
+          </view>
+          <view class="rw-track">
+            <view wx:for="{{shopPanes}}" wx:key="id" wx:for-item="pane" aria-hidden="{{pane.id !== group}}" class="rw-pane {{pane.id === group ? 'rw-current' : ''}} {{pane.id === 'food' && shopCollapseFood ? 'is-collapsed' : ''}}">
+              <view wx:for="{{pane.rows}}" wx:key="key" class="tile" hover-class="reward-pressed" hover-stay-time="60" data-key="{{item.key}}" bindtap="open" role="button" aria-label="{{lang === 'en' ? item.ticket.productNameEn : item.ticket.productName}}">
+                <view id="voucher-box-{{item.key}}" class="tile-voucher">
+                  <template is="face" data="{{p:item,design:item.design,lang,tear:tearingKey === item.key ? shopTear : restTear,torn:false,stubHidden:detachedKey === item.key}}"/>
+                </view>
+                <view class="caption"><text>{{lang === 'en' ? item.ticket.subtitleEn : item.ticket.subtitle}}</text><text class="caption-cta">{{lang === 'en' ? 'View reward' : '查看兑换'}} ↗</text></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Layer 2: Wallet (mounted only while open or gliding out — never blocks shop taps) -->
+    <view wx:if="{{walletMounted}}" class="rw-layer rw-layer-wallet {{walletActive ? 'is-active' : (scene === 'shop' ? 'is-ahead' : 'is-under')}}">
+      <scroll-view scroll-y class="rw-scroll">
+        <view class="shop-content">
+          <view class="tabs rw-rail {{tab === 'used' ? 'rw-second' : ''}}">
+            <view class="rw-tab {{tab === 'active' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="active" bindtap="tab" role="tab">{{lang === 'en' ? 'Ready to use' : '待使用'}} · {{activeCount}}</view>
+            <view class="rw-tab {{tab === 'used' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="used" bindtap="tab" role="tab">{{lang === 'en' ? 'Used' : '已使用'}} · {{usedCount}}</view>
+            <view class="rw-indicator"></view>
+          </view>
+          <view class="rw-track">
+            <view wx:for="{{walletPanes}}" wx:key="id" wx:for-item="pane" aria-hidden="{{pane.id !== tab}}" class="rw-pane {{pane.id === tab ? 'rw-current' : ''}} {{pane.id !== tab && walletCollapseInactive ? 'is-collapsed' : ''}}">
+              <view wx:for="{{pane.rows}}" wx:key="key" class="tile" hover-class="reward-pressed" hover-stay-time="60" data-key="{{item.key}}" bindtap="open" role="button" aria-label="{{lang === 'en' ? item.ticket.productNameEn : item.ticket.productName}}">
+                <template is="face" data="{{p:item,design:item.design,lang,tear:restTear,torn:item.state === 'used',stubHidden:false}}"/>
+                <view class="caption"><text>{{item.state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}{{item.ticket.specification ? (' · ' + (lang === 'en' ? item.ticket.specificationEn : item.ticket.specification)) : ''}}{{item.state === 'active' && item.expiresDate ? (' · ' + (lang === 'en' ? 'Valid thru ' : '有效期至 ') + item.expiresDate) : ''}}</text><text class="caption-cta">{{item.state === 'used' ? (lang === 'en' ? 'View record' : '查看记录') : (lang === 'en' ? 'Show voucher' : '出示票券')}} ↗</text></view>
+              </view>
+              <view wx:if="{{!pane.rows.length}}" class="empty-wrap">
+                <view class="ms-state">{{pane.id === 'used' ? (lang === 'en' ? 'No used vouchers yet' : '还没有使用记录') : (lang === 'en' ? 'No vouchers to use yet' : '还没有待使用的券')}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Layer 3: Detail scenes (success / owned / cancel / tear — mounted only while open or gliding out) -->
+    <view wx:if="{{detailMounted}}" class="rw-layer rw-layer-detail {{detailActive ? 'is-active' : 'is-ahead'}}">
+      <scroll-view scroll-y scroll-top="{{detailScrollTop}}" class="rw-scroll">
+        <view wx:if="{{product}}" class="shop-content {{detailSwapClass}}">
+          <view class="detail">
+            <view wx:if="{{detailScene === 'owned'}}" class="status-row"><text class="status-pill {{state === 'used' ? 'status-pill--used' : ''}}">{{state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}</text></view>
+            <view class="ticket">
+              <template is="face" data="{{p:product,design,lang,tear,torn:state === 'used' && detailScene !== 'tear',stubHidden:false}}"/>
+              <view wx:if="{{detailScene === 'tear'}}" class="pull" bindtouchstart="startPull" catchtouchmove="pull" bindtouchend="endPull" bindtouchcancel="resetPull">
+                <view wx:if="{{!tear.progress}}" class="pull-cue">{{lang === 'en' ? 'Tear ››' : '向右撕 ››'}}</view>
+              </view>
+            </view>
+            <view wx:if="{{detailScene === 'owned' || detailScene === 'success'}}" class="meta-card">
+              <view class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Redeem at' : '兑换门店'}}</text><text class="meta-v">{{lang === 'en' ? 'Tévo Lounge' : '汀梵茶集'}}</text></view>
+              <view wx:if="{{product.ticket.specification}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Quantity' : '单张份量'}}</text><text class="meta-v">{{lang === 'en' ? product.ticket.specificationEn : product.ticket.specification}}</text></view>
+              <view class="meta-line"><text class="meta-k">{{state === 'used' ? (lang === 'en' ? 'Points used' : '已核销积分') : (lang === 'en' ? 'Points held' : '已锁定积分')}}</text><text class="meta-v">{{product.ticket.points}} {{lang === 'en' ? 'pts' : '积分'}}</text></view>
+              <view wx:if="{{state === 'active' && expiresDate}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Valid through' : '有效期至'}}</text><text class="meta-v">{{expiresDate}}</text></view>
+            </view>
+          </view>
+
+          <block wx:if="{{detailScene === 'success'}}">
+            <view class="note">{{lang === 'en' ? 'Available points' : '剩余可用积分'}} · {{balance}}</view>
+            <view class="action-bar">
+              <button class="btn-soft-pill" bindtap="shop">{{lang === 'en' ? 'Keep browsing' : '继续挑券'}}</button>
+              <button class="btn-primary-pill" bindtap="wallet"><text>{{lang === 'en' ? 'My vouchers' : '打开券包'}}</text><text class="pill-arrow">↗</text></button>
+            </view>
+          </block>
+
+          <block wx:elif="{{detailScene === 'owned' && state === 'active'}}">
+            <view class="note">{{lang === 'en' ? 'Tap Use now to tear the stub and open this item on the menu.' : '点击去使用，自动撕下副券并直达该商品的风味卡片。'}}</view>
+            <view class="action-bar">
+              <button class="btn-soft-pill" bindtap="back">{{lang === 'en' ? 'Back' : '返回'}}</button>
+              <button class="btn-primary-pill" bindtap="useNow"><text>{{lang === 'en' ? 'Use now' : '去使用'}}</text><text class="pill-arrow">↗</text></button>
+            </view>
+            <button class="sheet-quiet-link" bindtap="cancel">{{lang === 'en' ? 'Cancel redemption' : '取消本次兑换'}}</button>
+          </block>
+
+          <block wx:elif="{{detailScene === 'owned' && state === 'used'}}">
+            <view class="action-bar action-bar--single">
+              <button class="btn-soft-pill btn-soft-pill--wide" bindtap="back">{{lang === 'en' ? 'Back to vouchers' : '返回券包'}}</button>
+            </view>
+          </block>
+
+          <block wx:elif="{{detailScene === 'cancel'}}">
+            <view class="note">{{lang === 'en' ? 'Points to be returned' : '将退回积分'}} · {{product.ticket.points}}</view>
+            <view class="action-bar">
+              <button class="btn-soft-pill" bindtap="keep">{{lang === 'en' ? 'Keep it' : '保留票券'}}</button>
+              <button class="btn-primary-pill" bindtap="release"><text>{{lang === 'en' ? 'Confirm cancel' : '确认取消'}}</text></button>
+            </view>
+          </block>
+
+          <block wx:elif="{{detailScene === 'tear'}}">
+            <view class="note">{{lang === 'en' ? 'Pull the stub to the right to simulate handover.' : '按住右侧票根向右撕下，演示店员已交付商品。'}}</view>
+            <view class="action-bar action-bar--single">
+              <button class="btn-soft-pill btn-soft-pill--wide" bindtap="back">{{lang === 'en' ? 'Back to voucher' : '返回票券'}}</button>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- Center-stage torn-stub focus overlay (blurs background slightly; blocks outside clicks; flies into My Vouchers on confirm) -->
+  <view wx:if="{{stubModal.active}}" class="rw-focus-overlay" catchtouchmove="stop">
+    <view class="rw-focus-scrim {{stubModal.scrimIn ? 'is-in' : ''}}" catchtap="stop" catchtouchmove="stop"></view>
+    <view class="rw-floating-stub {{stubModal.animating ? 'is-animating' : ''}} {{stubModal.collecting ? 'is-collecting' : ''}}"
+      style="left:{{stubModal.left}}px;top:{{stubModal.top}}px;width:{{stubModal.width}}px;transform:{{stubModal.transform}};">
+      <product-voucher
+        stub-only="{{true}}"
+        stub-focused="{{stubModal.focused}}"
+        can-redeem="{{stubModal.canRedeem}}"
+        stub-unit="{{stubModal.unit}}"
+        product-id="{{stubModal.product.id}}"
+        group="{{stubModal.product.group}}"
+        ticket="{{stubModal.product.ticket}}"
+        theme="{{stubModal.product.theme}}"
+        design="{{stubModal.design}}"
+        lang="{{lang}}"
+        tear="{{restTear}}"
+        bindstubcancel="onStubCancel"
+        bindstubconfirm="onStubConfirm"
+      />
+    </view>
+  </view>
+
+  <!-- Subtle ethereal bottom whisper when a voucher flies into My Vouchers -->
+  <view wx:if="{{collectHint}}" class="rw-collect-whisper {{collectHintLeaving ? 'is-leaving' : ''}}" aria-live="polite">
+    <text class="rw-collect-whisper-text">{{lang === 'en' ? 'Added to vouchers' : '已收入券包'}}</text>
+  </view>
+
+  <!-- Points rules & expiry schedule sheet (subpackage, no enhanced scroll-view) -->
+  <view wx:if="{{rulesOpen}}" class="rw-rules-overlay" catchtouchmove="stop">
+    <view class="rw-rules-scrim" bindtap="closeRules" catchtouchmove="stop"></view>
+    <view class="rw-rules-card" role="dialog" aria-label="{{lang === 'en' ? 'Points rules' : '积分规则'}}" catchtouchmove="stop">
+      <view class="rw-rules-head">
+        <view>
+          <text class="ms-kicker">TÉVO · RULES</text>
+          <view class="ms-title">{{lang === 'en' ? 'Points rules' : '积分规则说明'}}</view>
+        </view>
+        <button size="mini" class="ms-close" bindtap="closeRules" aria-label="{{lang === 'en' ? 'Close' : '关闭'}}"><view class="ms-close-icon"></view></button>
+      </view>
+      <scroll-view class="rw-rules-scroll" scroll-y>
+        <view wx:if="{{expiryBuckets.length}}" class="rw-rules-buckets">
+          <view class="rw-rules-section">{{lang === 'en' ? 'Your clearing schedule' : '当前积分清零计划'}}</view>
+          <view wx:for="{{expiryBuckets}}" wx:key="expires_date_bj" class="rw-rules-bucket-row">
+            <text class="rw-bucket-date">{{item.expires_date_bj}} {{lang === 'en' ? '24:00' : '24:00 清零'}}</text>
+            <text class="rw-bucket-pts">{{item.points}} {{lang === 'en' ? 'pts' : '积分'}} · {{lang === 'en' ? (item.days_left + 'd left') : ('剩 ' + item.days_left + ' 天')}}</text>
+          </view>
+        </view>
+        <view class="rw-rules-list">
+          <view class="rw-rules-item"><text class="rw-rules-k">{{lang === 'en' ? '1. How to earn' : '1. 怎么获得积分'}}</text><text class="rw-rules-v">{{lang === 'en' ? 'WeChat Pay orders and Meituan/Dianping groupon redemptions earn 1 point per whole ¥1 paid (floored per order/coupon). Voucher discounts earn 0 points.' : '小程序微信实付及美团/大众点评团购核销，按实付金额每满 1 元积 1 分，不满 1 元零头按单舍去；用积分商品券抵扣的金额不重复发分。'}}</text></view>
+          <view class="rw-rules-item"><text class="rw-rules-k">{{lang === 'en' ? '2. Two-step redemption' : '2. 换券与扣分说明'}}</text><text class="rw-rules-v">{{lang === 'en' ? 'Redeeming holds points in your voucher wallet immediately. Final deduction posts to your points journal after POS checkout completes. Cancel unused vouchers anytime; no per-order stacking limit.' : '在商城换券时先锁定对应积分，此时明细暂不记扣分；待到店点单用券且收银机出单结台完成后，才写入正式核销扣分流水。未用随时可取消并原路解锁，单笔订单用券张数不限。'}}</text></view>
+          <view class="rw-rules-item"><text class="rw-rules-k">{{lang === 'en' ? '3. Annual clearing' : '3. 积分何时清零'}}</text><text class="rw-rules-v">{{lang === 'en' ? 'Points earned in a calendar year clear uniformly at 24:00 on Dec 31 of the following year (Beijing time). Every point lasts at least 1 year; earliest-clearing points are used first.' : '当年获得的积分统一于次年 12 月 31 日 24:00 清零（例如 2026 年全年获得的积分统一于 2027 年 12 月 31 日 24:00 清零）。每笔积分保底满 1 年，用券时系统自动优先扣最早清零的批次。'}}</text></view>
+          <view class="rw-rules-item"><text class="rw-rules-k">{{lang === 'en' ? '4. Voucher validity' : '4. 商品券有效期'}}</text><text class="rw-rules-v">{{lang === 'en' ? 'Each voucher expires on the earliest clearing date of the points used to redeem it. If a voucher item is returned at POS, an active replacement voucher is reissued.' : '换出的商品券有效期与该券所用积分的最早清零日一致。若用券下单后在收银机退菜，原券退回并自动补发一张同款待使用新券回券包。'}}</text></view>
+          <view class="rw-rules-item"><text class="rw-rules-k">{{lang === 'en' ? '5. Refunds & debt' : '5. 退单与待补扣'}}</text><text class="rw-rules-v">{{lang === 'en' ? 'Partial or full refunds recalculate points by net paid amount. If redeemed points exceed remaining balance, the shortfall becomes refund debt automatically offset by future earns.' : '部分或整单退款按退完后的累计净实付重算应留积分，仅冲回差额。若积分已换券核销导致余额不足，差额记为待补扣积分，后续新得积分优先自动抵扣，结清前暂不可换新券。'}}</text></view>
+        </view>
+      </scroll-view>
+      <view class="action-bar action-bar--single">
+        <button class="btn-primary-pill" bindtap="closeRules">{{lang === 'en' ? 'Got it' : '知道了'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Global anti-conflict touch shield while tearing, floating in/out, or switching layers -->
+  <view wx:if="{{uiLocked}}" class="rw-touch-shield" catchtap="stop" catchtouchmove="stop"></view>
+</view>
+
+<!-- Home bottom-drawer wallet mode -->
+<view wx:elif="{{sheet && mounted}}" class="{{entered ? 'ms-overlay ms-entered' : 'ms-overlay'}}">
+  <view class="ms-scrim" bindtap="close" catchtouchmove="stop"></view>
+  <view class="ms-sheet">
+    <view class="ms-handle"></view>
+    <view class="ms-heading">
+      <view>
+        <text class="ms-kicker">TÉVO · {{lang === 'en' ? 'DEMO' : '体验样稿'}}</text>
+        <view class="ms-title">{{navTitle}}</view>
+      </view>
+      <button size="mini" class="ms-close" bindtap="close" aria-label="{{lang === 'en' ? 'Close' : '关闭'}}"><view class="ms-close-icon"></view></button>
+    </view>
+    <view class="rw-sheet-stage {{hasAnyVoucher || isDetail ? 'rw-sheet-stage--tall' : 'rw-sheet-stage--empty'}}">
+      <view class="rw-layer rw-layer-wallet {{scene === 'wallet' ? 'is-active' : 'is-under'}}">
+        <scroll-view scroll-y class="rw-scroll">
+          <view class="tabs rw-rail {{tab === 'used' ? 'rw-second' : ''}}">
+            <view class="rw-tab {{tab === 'active' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="active" bindtap="tab" role="tab">{{lang === 'en' ? 'Ready to use' : '待使用'}} · {{activeCount}}</view>
+            <view class="rw-tab {{tab === 'used' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="used" bindtap="tab" role="tab">{{lang === 'en' ? 'Used' : '已使用'}} · {{usedCount}}</view>
+            <view class="rw-indicator"></view>
+          </view>
+          <view class="rw-track">
+            <view wx:for="{{walletPanes}}" wx:key="id" wx:for-item="pane" aria-hidden="{{pane.id !== tab}}" class="rw-pane {{pane.id === tab ? 'rw-current' : ''}} {{pane.id !== tab && walletCollapseInactive ? 'is-collapsed' : ''}}">
+              <view wx:for="{{pane.rows}}" wx:key="key" class="tile" hover-class="reward-pressed" hover-stay-time="60" data-key="{{item.key}}" bindtap="open" role="button" aria-label="{{lang === 'en' ? item.ticket.productNameEn : item.ticket.productName}}">
+                <template is="face" data="{{p:item,design:item.design,lang,tear:restTear,torn:item.state === 'used',stubHidden:false}}"/>
+                <view class="caption"><text>{{item.state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}{{item.ticket.specification ? (' · ' + (lang === 'en' ? item.ticket.specificationEn : item.ticket.specification)) : ''}}{{item.state === 'active' && item.expiresDate ? (' · ' + (lang === 'en' ? 'Valid thru ' : '有效期至 ') + item.expiresDate) : ''}}</text><text class="caption-cta">{{item.state === 'used' ? (lang === 'en' ? 'View record' : '查看记录') : (lang === 'en' ? 'Show voucher' : '出示票券')}} ↗</text></view>
+              </view>
+              <view wx:if="{{!pane.rows.length}}" class="empty-wrap">
+                <view class="ms-state">{{pane.id === 'used' ? (lang === 'en' ? 'No used vouchers yet' : '还没有使用记录') : (lang === 'en' ? 'No vouchers to use yet' : '还没有待使用的券')}}</view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view wx:if="{{detailMounted}}" class="rw-layer rw-layer-detail {{detailActive ? 'is-active' : 'is-ahead'}}">
+        <scroll-view scroll-y scroll-top="{{detailScrollTop}}" class="rw-scroll">
+          <view wx:if="{{product}}" class="sheet-detail-pad {{detailSwapClass}}">
+            <view class="detail">
+              <view wx:if="{{detailScene === 'owned'}}" class="status-row"><text class="status-pill {{state === 'used' ? 'status-pill--used' : ''}}">{{state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}</text></view>
+              <view class="ticket">
+                <template is="face" data="{{p:product,design,lang,tear,torn:state === 'used' && detailScene !== 'tear',stubHidden:false}}"/>
+                <view wx:if="{{detailScene === 'tear'}}" class="pull" bindtouchstart="startPull" catchtouchmove="pull" bindtouchend="endPull" bindtouchcancel="resetPull">
+                  <view wx:if="{{!tear.progress}}" class="pull-cue">{{lang === 'en' ? 'Tear ››' : '向右撕 ››'}}</view>
+                </view>
+              </view>
+              <view wx:if="{{detailScene === 'owned'}}" class="meta-card">
+                <view class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Redeem at' : '兑换门店'}}</text><text class="meta-v">{{lang === 'en' ? 'Tévo Lounge' : '汀梵茶集'}}</text></view>
+                <view wx:if="{{product.ticket.specification}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Quantity' : '单张份量'}}</text><text class="meta-v">{{lang === 'en' ? product.ticket.specificationEn : product.ticket.specification}}</text></view>
+                <view class="meta-line"><text class="meta-k">{{state === 'used' ? (lang === 'en' ? 'Points used' : '已核销积分') : (lang === 'en' ? 'Points held' : '已锁定积分')}}</text><text class="meta-v">{{product.ticket.points}} {{lang === 'en' ? 'pts' : '积分'}}</text></view>
+              <view wx:if="{{state === 'active' && expiresDate}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Valid through' : '有效期至'}}</text><text class="meta-v">{{expiresDate}}</text></view>
+              </view>
+            </view>
+
+            <block wx:if="{{detailScene === 'owned' && state === 'active'}}">
+              <view class="note">{{lang === 'en' ? 'Tap Use now to tear the stub and open this item on the menu.' : '点击去使用，自动撕下副券并直达该商品的风味卡片。'}}</view>
+              <view class="action-bar">
+                <button class="btn-soft-pill" bindtap="back">{{lang === 'en' ? 'Back' : '返回'}}</button>
+                <button class="btn-primary-pill" bindtap="useNow"><text>{{lang === 'en' ? 'Use now' : '去使用'}}</text><text class="pill-arrow">↗</text></button>
+              </view>
+              <button class="sheet-quiet-link" bindtap="cancel">{{lang === 'en' ? 'Cancel redemption' : '取消本次兑换'}}</button>
+            </block>
+
+            <block wx:elif="{{detailScene === 'owned' && state === 'used'}}">
+              <view class="action-bar action-bar--single">
+                <button class="btn-soft-pill btn-soft-pill--wide" bindtap="back">{{lang === 'en' ? 'Back to vouchers' : '返回券包'}}</button>
+              </view>
+            </block>
+
+            <block wx:elif="{{detailScene === 'cancel'}}">
+              <view class="note">{{lang === 'en' ? 'Points to be returned' : '将退回积分'}} · {{product.ticket.points}}</view>
+              <view class="action-bar">
+                <button class="btn-soft-pill" bindtap="keep">{{lang === 'en' ? 'Keep it' : '保留票券'}}</button>
+                <button class="btn-primary-pill" bindtap="release"><text>{{lang === 'en' ? 'Confirm cancel' : '确认取消'}}</text></button>
+              </view>
+            </block>
+
+            <block wx:elif="{{detailScene === 'tear'}}">
+              <view class="note">{{lang === 'en' ? 'Pull the stub to the right to simulate handover.' : '按住右侧票根向右撕下，演示店员已交付商品。'}}</view>
+              <view class="action-bar action-bar--single">
+                <button class="btn-soft-pill btn-soft-pill--wide" bindtap="back">{{lang === 'en' ? 'Back to voucher' : '返回票券'}}</button>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+      </view>
+      <view wx:if="{{uiLocked}}" class="rw-touch-shield" catchtap="stop" catchtouchmove="stop"></view>
+    </view>
+  </view>
+</view>
+
+<!-- Embedded Menu empty-basket dock mode (extends directly upward from the shopping basket) -->
+<view wx:elif="{{embedded}}" class="rw-embedded">
+  <view class="rw-embedded-head">
+    <view class="rw-embedded-side">
+      <view wx:if="{{isDetail}}" class="rw-embedded-back" bindtap="back" role="button">‹ {{lang === 'en' ? 'Back' : '返回'}}</view>
+    </view>
+    <view class="rw-embedded-title">{{navTitle}}</view>
+    <view class="rw-embedded-side rw-embedded-side--end"></view>
+  </view>
+  <view class="rw-embedded-stage">
+    <view class="rw-layer rw-layer-wallet {{scene === 'wallet' ? 'is-active' : 'is-under'}}">
+      <scroll-view scroll-y show-scrollbar="{{false}}" class="rw-scroll">
+        <view class="rw-embedded-pad">
+          <view class="tabs rw-rail {{tab === 'used' ? 'rw-second' : ''}}">
+            <view class="rw-tab {{tab === 'active' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="active" bindtap="tab" role="tab">{{lang === 'en' ? 'Ready to use' : '待使用'}} · {{activeCount}}</view>
+            <view class="rw-tab {{tab === 'used' ? 'selected' : ''}}" hover-class="rw-tab-hover" hover-stay-time="60" data-id="used" bindtap="tab" role="tab">{{lang === 'en' ? 'Used' : '已使用'}} · {{usedCount}}</view>
+            <view class="rw-indicator"></view>
+          </view>
+          <view class="rw-track">
+            <view wx:for="{{walletPanes}}" wx:key="id" wx:for-item="pane" aria-hidden="{{pane.id !== tab}}" class="rw-pane {{pane.id === tab ? 'rw-current' : ''}} {{pane.id !== tab && walletCollapseInactive ? 'is-collapsed' : ''}}">
+              <view wx:for="{{pane.rows}}" wx:key="key" class="tile" hover-class="reward-pressed" hover-stay-time="60" data-key="{{item.key}}" bindtap="open" role="button" aria-label="{{lang === 'en' ? item.ticket.productNameEn : item.ticket.productName}}">
+                <template is="face" data="{{p:item,design:item.design,lang,tear:restTear,torn:item.state === 'used',stubHidden:false,unit:embeddedUnit}}"/>
+                <view class="caption"><text>{{item.state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}{{item.ticket.specification ? (' · ' + (lang === 'en' ? item.ticket.specificationEn : item.ticket.specification)) : ''}}{{item.state === 'active' && item.expiresDate ? (' · ' + (lang === 'en' ? 'Valid thru ' : '有效期至 ') + item.expiresDate) : ''}}</text><text class="caption-cta">{{item.state === 'used' ? (lang === 'en' ? 'View record' : '查看记录') : (lang === 'en' ? 'Show voucher' : '出示票券')}} ↗</text></view>
+              </view>
+              <view wx:if="{{!pane.rows.length}}" class="empty-wrap">
+                <view class="ms-state">{{pane.id === 'used' ? (lang === 'en' ? 'No used vouchers yet' : '还没有使用记录') : (lang === 'en' ? 'No vouchers to use yet' : '还没有待使用的券')}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:if="{{detailMounted}}" class="rw-layer rw-layer-detail {{detailActive ? 'is-active' : 'is-ahead'}}">
+      <scroll-view scroll-y show-scrollbar="{{false}}" scroll-top="{{detailScrollTop}}" class="rw-scroll">
+        <view wx:if="{{product}}" class="rw-embedded-pad sheet-detail-pad {{detailSwapClass}}">
+          <view class="detail">
+            <view wx:if="{{detailScene === 'owned'}}" class="status-row"><text class="status-pill {{state === 'used' ? 'status-pill--used' : ''}}">{{state === 'used' ? (lang === 'en' ? 'Used' : '已核销') : (lang === 'en' ? 'Ready to use' : '待使用')}}</text></view>
+            <view class="ticket">
+              <template is="face" data="{{p:product,design,lang,tear,torn:state === 'used' && detailScene !== 'tear',stubHidden:false,unit:embeddedUnit}}"/>
+            </view>
+            <view wx:if="{{detailScene === 'owned'}}" class="meta-card">
+              <view class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Redeem at' : '兑换门店'}}</text><text class="meta-v">{{lang === 'en' ? 'Tévo Lounge' : '汀梵茶集'}}</text></view>
+              <view wx:if="{{product.ticket.specification}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Quantity' : '单张份量'}}</text><text class="meta-v">{{lang === 'en' ? product.ticket.specificationEn : product.ticket.specification}}</text></view>
+              <view class="meta-line"><text class="meta-k">{{state === 'used' ? (lang === 'en' ? 'Points used' : '已核销积分') : (lang === 'en' ? 'Points held' : '已锁定积分')}}</text><text class="meta-v">{{product.ticket.points}} {{lang === 'en' ? 'pts' : '积分'}}</text></view>
+              <view wx:if="{{state === 'active' && expiresDate}}" class="meta-line"><text class="meta-k">{{lang === 'en' ? 'Valid through' : '有效期至'}}</text><text class="meta-v">{{expiresDate}}</text></view>
+            </view>
+          </view>
+
+          <block wx:if="{{detailScene === 'owned' && state === 'active'}}">
+            <view class="note">{{lang === 'en' ? 'Tap Use now to tear the stub and open this item on the menu.' : '点击去使用，自动撕下副券并直达该商品的风味卡片。'}}</view>
+            <view class="action-bar">
+              <button class="btn-soft-pill" bindtap="back">{{lang === 'en' ? 'Back' : '返回'}}</button>
+              <button class="btn-primary-pill" bindtap="useNow"><text>{{lang === 'en' ? 'Use now' : '去使用'}}</text><text class="pill-arrow">↗</text></button>
+            </view>
+            <button class="sheet-quiet-link" bindtap="cancel">{{lang === 'en' ? 'Cancel redemption' : '取消本次兑换'}}</button>
+          </block>
+
+          <block wx:elif="{{detailScene === 'owned' && state === 'used'}}">
+            <view class="action-bar action-bar--single">
+              <button class="btn-soft-pill btn-soft-pill--wide" bindtap="back">{{lang === 'en' ? 'Back to vouchers' : '返回券包'}}</button>
+            </view>
+          </block>
+
+          <block wx:elif="{{detailScene === 'cancel'}}">
+            <view class="note">{{lang === 'en' ? 'Points to be returned' : '将退回积分'}} · {{product.ticket.points}}</view>
+            <view class="action-bar">
+              <button class="btn-soft-pill" bindtap="keep">{{lang === 'en' ? 'Keep it' : '保留票券'}}</button>
+              <button class="btn-primary-pill" bindtap="release"><text>{{lang === 'en' ? 'Confirm cancel' : '确认取消'}}</text></button>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+    <view wx:if="{{uiLocked}}" class="rw-touch-shield" catchtap="stop" catchtouchmove="stop"></view>
+  </view>
+</view>

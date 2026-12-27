@@ -1,0 +1,1 @@
+<view class="loading-card"><card-skeleton paused="{{paused}}" reduced-motion="{{reducedMotion}}"/><button wx:if="{{failed}}" class="loading-retry" catchtap="retry" loading="{{retrying}}">{{lang === 'en' ? 'Tap to retry' : '轻点重试'}}</button></view>

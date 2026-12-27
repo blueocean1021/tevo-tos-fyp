@@ -1,0 +1,31 @@
+<view wx:if="{{show && !showMemberJoin}}" class="lp-mask {{anim ? 'on' : ''}}" catchtap="close">
+  <view class="lp-sheet {{anim ? 'on' : ''}}" catchtap="noop">
+    <view wx:if="{{closable}}" class="lp-close" catchtap="close">✕</view>
+    <image class="lp-logo" src="/images/logo-red.png" mode="widthFix"></image>
+    <view class="lp-title">{{title || t.login_popup_title}}</view>
+    <view wx:if="{{subtitle}}" class="lp-sub">{{subtitle}}</view>
+
+    <block wx:if="{{mode === 'entry'}}">
+      <view class="lp-account-copy">{{loginAvailable ? t.login_register_hint : t.login_unavailable_copy}}</view>
+      <view wx:if="{{errorText}}" class="lp-error" aria-role="alert">{{errorText}}</view>
+      <button class="lp-btn {{loading || !loginAvailable || !agreed ? 'is-disabled' : ''}}" loading="{{loading}}" disabled="{{loading || !loginAvailable || !agreed}}" catchtap="onWxLogin">{{loginAvailable ? t.login_wx : t.login_unavailable}}</button>
+      <view wx:if="{{phoneLogin}}" class="lp-link" catchtap="toPhone">{{t.login_phone_reg}}</view>
+    </block>
+
+    <block wx:else>
+      <view class="lp-field">
+        <input class="lp-input" type="number" maxlength="11" placeholder="{{t.login_phone_ph}}" placeholder-class="lp-ph" value="{{phone}}" bindinput="onPhone" />
+      </view>
+      <view class="lp-field lp-codefield">
+        <input class="lp-input" type="number" maxlength="6" placeholder="{{t.login_code_ph}}" placeholder-class="lp-ph" value="{{code}}" bindinput="onCode" />
+        <view class="lp-codebtn {{countdown>0 ? 'off' : ''}}" catchtap="sendCode">{{countdown>0 ? countdown+'s' : t.login_send_code}}</view>
+      </view>
+      <button class="lp-btn" loading="{{loading}}" disabled="{{loading || !agreed}}" catchtap="onPhoneLogin">{{t.login_phone_reg}}</button>
+      <view class="lp-link" catchtap="toEntry">← {{t.back}}</view>
+    </block>
+
+    <agreement-consent checked="{{agreed}}" lang="{{lang}}" bindchange="onAgreementChange" />
+  </view>
+</view>
+
+<member-join automatic="{{true}}" show="{{show && showMemberJoin}}" binddone="onMembershipDone" />

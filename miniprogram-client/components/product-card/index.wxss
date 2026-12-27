@@ -1,0 +1,10 @@
+@import "../../styles/product-sheet.wxss";
+
+/* Use the menu's geometry, colors and type; only mount animation is local. */
+.mask.maskon { animation: recommend-mask-in .28s ease; }
+.sheet.sheeton { animation: recommend-sheet-in .3s cubic-bezier(.22,1,.36,1); }
+.is-disabled { opacity: .45; }
+.add-error { margin-top: 20rpx; font-size: 24rpx; line-height: 1.6; color: #8A3D2C; }
+@keyframes recommend-mask-in { from { background: rgba(28,26,23,0); } to { background: rgba(28,26,23,.5); } }
+@keyframes recommend-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .mask.maskon, .sheet.sheeton { animation: none; } }

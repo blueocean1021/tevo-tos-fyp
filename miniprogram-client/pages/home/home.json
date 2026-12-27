@@ -1,0 +1,26 @@
+{
+  "navigationStyle": "default",
+  "usingComponents": {
+    "language-switch": "/packages/language/switch/index",
+    "product-card": "/components/product-card/index",
+    "login-popup": "/components/login-popup/index",
+    "language-loading": "/components/language-loading/index",
+    "companions-scene": "/packages/companions/scene/index",
+    "companions-loading": "/components/companions-loading/index",
+    "team-notice": "/packages/companions/notice/index",
+    "wifi-entry": "/packages/companions/wifi-entry/index",
+    "wifi-loading": "/components/wifi-loading/index",
+    "reward-panel": "/packages/rewards/panel/index"
+  },
+  "navigationBarTitleText": "Tévo",
+  "navigationBarBackgroundColor": "#F1EBDE",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F1EBDE",
+  "componentPlaceholder": {
+    "language-switch": "language-loading",
+    "companions-scene": "companions-loading",
+    "team-notice": "view",
+    "wifi-entry": "wifi-loading",
+    "reward-panel": "view"
+  }
+}

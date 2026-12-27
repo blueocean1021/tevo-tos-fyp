@@ -1,0 +1,11 @@
+/* Explicit paint states: opening and closing use the same native transition. */
+.ms-overlay .ms-scrim { animation:none; opacity:0; transition:opacity 400ms ease; }
+.ms-overlay .ms-sheet { animation:none; opacity:0; transform:translateY(calc(100% + 80rpx)); transition:transform 480ms cubic-bezier(.22,.75,.24,1),opacity 320ms ease; }
+.ms-overlay.ms-entered .ms-scrim { opacity:1; }
+.ms-overlay.ms-entered .ms-sheet { opacity:1; transform:translateY(0); }
+.ms-heading > view:first-child { flex:1; min-width:0; }
+.ms-sheet button.ms-close { display:flex; align-items:center; justify-content:center; flex:0 0 44px; width:44px; min-width:44px; max-width:44px; height:44px; box-sizing:border-box; padding:0; margin:0; line-height:1; background:rgba(255,250,244,.36); color:#897766; border-radius:50%; }
+.ms-close-icon { position:relative; width:18px; height:18px; pointer-events:none; }
+.ms-close-icon::before,.ms-close-icon::after { content:""; position:absolute; left:8px; top:0; width:2px; height:18px; border-radius:2px; background:currentColor; transform:rotate(45deg); }
+.ms-close-icon::after { transform:rotate(-45deg); }
+@media(prefers-reduced-motion:reduce) { .ms-overlay .ms-sheet,.ms-overlay .ms-scrim { transition:none; } }

@@ -1,0 +1,14 @@
+{
+  "name": "tevo-tos-fyp-showcase",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "澳门城市大学本科毕业设计｜基于前后端分离的茶饮门店数字化管理系统（汀梵茶集 T.OS）全栈展示仓库",
+  "scripts": {
+    "test": "node --test backend-core/test/backend-core.test.mjs",
+    "preview": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

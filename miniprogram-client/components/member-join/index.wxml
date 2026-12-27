@@ -1,0 +1,71 @@
+<view wx:if="{{show && dialogVisible}}" class="join-mask" catchtouchmove="noop" catchtap="noop">
+  <view class="join-card" aria-role="dialog" aria-label="{{t.join_card_title}}">
+    <view class="join-card-header">
+      <view class="join-wordmark">Tévo</view>
+      <view class="join-eyebrow">LOUNGE · MEMBERS</view>
+      <image class="join-logo" src="/images/logo-red.png" mode="aspectFit" aria-hidden="true" />
+      <view class="join-card-caption"><text>{{state === 'enrolled' ? t.join_card_welcome : restoring ? t.join_card_membership : t.join_card_invitation}}</text><text>{{state === 'enrolled' ? 'WELCOME TO TÉVO' : restoring ? 'MEMBERSHIP' : 'YOU ARE INVITED'}}</text></view>
+      <button size="mini" hover-class="join-close-hover" class="join-close {{submitting ? 'is-disabled' : ''}}" disabled="{{submitting}}" bindtap="later" aria-label="{{state === 'enrolled' ? t.join_continue : t.join_card_close}}"><view class="join-close-icon" aria-hidden="true"></view></button>
+    </view>
+    <view class="join-card-body">
+      <!-- 第一步：完善资料（可选跳过）。微信昵称与手机号可一键填入；生日用日历选择。 -->
+      <block wx:if="{{phase === 'profile'}}">
+        <view class="join-title">{{t.join_profile_title}}</view>
+        <view class="join-copy">{{t.join_profile_copy}}</view>
+        <view class="join-field-row">
+          <view class="join-field-label">{{t.join_profile_nick}}</view>
+          <input class="join-nick-input" type="nickname" maxlength="20" placeholder="{{t.join_profile_nick_ph}}" placeholder-class="join-field-ph" value="{{nicknameDraft}}" disabled="{{savingProfile || busy}}" bindinput="onNicknameInput" />
+        </view>
+        <view class="join-field-row">
+          <view class="join-field-label">{{t.join_profile_birthday}}</view>
+          <picker mode="date" value="{{birthdayDraft || today}}" start="1920-01-01" end="{{today}}" disabled="{{savingProfile || busy}}" bindchange="onBirthdayChange">
+            <view class="join-birthday {{birthdayDraft ? '' : 'is-empty'}}">{{birthdayDraft || t.join_profile_birthday_ph}}</view>
+          </picker>
+        </view>
+        <view class="join-field-row">
+          <view class="join-field-label">{{t.join_profile_phone}}</view>
+          <view wx:if="{{phoneLinked}}" class="join-phone-done">✓ {{t.join_profile_phone_ok}}</view>
+          <button wx:elif="{{needsPhone}}" class="join-phone-btn" open-type="getPhoneNumber" loading="{{busy}}" disabled="{{busy || savingProfile}}" bindgetphonenumber="onBindPhone">{{t.join_profile_phone_bind}}</button>
+          <view wx:else class="join-phone-done">✓ {{t.join_profile_phone_ok}}</view>
+        </view>
+        <view wx:if="{{profileError}}" class="join-status" aria-role="alert">{{t[profileError]}}</view>
+        <view wx:if="{{error}}" class="join-status" aria-role="alert">{{t[error]}}</view>
+        <button class="join-primary {{savingProfile || busy ? 'is-disabled' : ''}}" loading="{{savingProfile}}" disabled="{{savingProfile || busy}}" bindtap="saveProfile">{{t.join_profile_save}}</button>
+        <button class="join-later" disabled="{{savingProfile || submitting || busy}}" bindtap="skipProfile">{{t.join_profile_skip}}</button>
+      </block>
+      <!-- 第二步：确认入会（已入会/老会员补绑沿用原流程） -->
+      <block wx:else>
+        <view class="join-title">{{state === 'enrolled' ? t.join_welcome : restoring ? t.member_phone_required_title : state === 'invited' ? t.join_card_confirm : t.join_card_title}}</view>
+        <view wx:if="{{state === 'enrolled' || restoring}}" class="join-copy">{{state === 'enrolled' ? t.join_success_copy : t.member_phone_required_copy}}</view>
+        <view class="join-benefit">
+          <view class="join-benefit-title">{{t.join_benefit}}</view>
+          <view class="join-benefit-copy">{{t.join_card_benefit_copy}}</view>
+        </view>
+        <view wx:if="{{state === 'phone_required' && !restoring}}" class="join-phone-hint">{{t.join_card_phone_hint_fresh}}</view>
+        <view wx:if="{{consentText && (state === 'invited' || (state === 'phone_required' && (!restoring || termsExpanded)))}}" class="join-consent {{state === 'phone_required' && !restoring ? 'join-consent-compact' : ''}}">
+          <view wx:if="{{state !== 'phone_required' || restoring}}" class="join-consent-title">{{t.join_card_terms}}</view>
+          <view>{{consentText}}</view>
+        </view>
+        <view wx:if="{{phoneLinked && state === 'invited'}}" class="join-status">{{t.join_phone_ready}}</view>
+        <view wx:if="{{error}}" class="join-status" aria-role="alert">{{t[error]}}</view>
+        <view wx:if="{{state === 'loading'}}" class="join-status" aria-role="status">{{t.join_loading}}</view>
+        <view wx:elif="{{state === 'joining'}}" class="join-status" aria-role="status">{{t.join_completing}}</view>
+        <view wx:elif="{{state === 'unavailable'}}" class="join-status">{{phoneLinked ? t.join_bound_pending : t.join_unavailable}}</view>
+        <view wx:elif="{{state === 'error'}}" class="join-status" aria-role="alert">{{t.join_error}}</view>
+        <view wx:elif="{{state === 'unknown'}}" class="join-status" aria-role="alert">{{phoneLinked ? t.join_bound_pending : t.join_unknown}}</view>
+        <view wx:elif="{{state === 'phone_unknown'}}" class="join-status" aria-role="alert">{{phoneLinked ? t.join_bound_pending : t.phone_bind_unknown}}</view>
+        <view wx:elif="{{state === 'changed'}}" class="join-status" aria-role="alert">{{t.join_changed}}</view>
+        <view wx:elif="{{state === 'revoked'}}" class="join-status">{{t.join_revoked}}</view>
+        <view wx:elif="{{state === 'session'}}" class="join-status" aria-role="alert">{{t.join_session}}</view>
+        <button wx:if="{{state === 'enrolled'}}" class="join-primary" bindtap="later">{{t.join_continue}}</button>
+        <button wx:elif="{{state === 'joining'}}" class="join-primary" loading disabled>{{t.join_completing}}</button>
+        <button wx:elif="{{state === 'phone_required'}}" class="join-primary {{busy ? 'is-disabled' : ''}}" loading="{{busy}}" disabled="{{busy}}" open-type="getPhoneNumber" bindgetphonenumber="onBindPhone">{{restoring ? t.member_bind_activate : t.join_card_bind_phone_fresh}}</button>
+        <button wx:elif="{{state === 'unavailable'}}" class="join-primary {{busy ? 'is-disabled' : ''}}" loading="{{busy}}" disabled="{{busy}}" bindtap="refresh">{{t.join_refresh_service}}</button>
+        <button wx:elif="{{state === 'unknown' || state === 'phone_unknown' || state === 'error' || state === 'changed'}}" class="join-primary {{busy ? 'is-disabled' : ''}}" loading="{{busy}}" disabled="{{busy}}" bindtap="refresh">{{t.join_check}}</button>
+        <button wx:else class="join-primary {{busy || state !== 'invited' ? 'is-disabled' : ''}}" loading="{{busy}}" disabled="{{busy || state !== 'invited'}}" bindtap="agree">{{t.join_agree}}</button>
+        <button wx:if="{{state !== 'enrolled'}}" class="join-later" disabled="{{submitting}}" bindtap="later">{{!restoring && (state === 'phone_required' || state === 'invited') ? t.join_card_later : t.join_card_handle_later}}</button>
+        <button wx:if="{{state === 'phone_required' && restoring && consentText}}" class="join-terms" disabled="{{submitting}}" bindtap="toggleTerms" aria-expanded="{{termsExpanded}}">{{termsExpanded ? t.join_card_hide_terms : t.join_card_view_terms}}</button>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 今日待办</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<style>[data-od="e-body"] ~ *{display:none !important}</style>
+<script src="assets/chart-tap.js" defer></script><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="01-经营数据-手机.html" aria-label="返回经营数据" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">今日待办</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="e-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><div class="flex gap-2 pt-1 pb-0.5">
+<button type="button" data-filter="all" class="px-3.5 py-1.5 rounded-full bg-ink text-paper font-label-sm text-label-sm font-medium tap">全部 3</button>
+<button type="button" data-filter="purchase" class="px-3.5 py-1.5 rounded-full bg-white/60 text-muted font-label-sm text-label-sm font-medium" style="box-shadow: 0 0 0 1px #dddcd5;">报货 1</button>
+<button type="button" data-filter="review" class="px-3.5 py-1.5 rounded-full bg-white/60 text-muted font-label-sm text-label-sm font-medium" style="box-shadow: 0 0 0 1px #dddcd5;">点评 2</button>
+</div>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);" data-group="purchase">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20"></span><span class="font-title-md text-title-md font-semibold text-ink">报货单待确认</span></div>
+<span class="px-2 py-0.5 rounded-[5px] bg-risk/10 text-risk font-label-sm text-[11px] font-medium">待确认</span>
+</div>
+<div class="font-label-sm text-label-sm text-muted mb-3">PO-20261127-03 · 前厅生鲜 · 11月27日 09:12 提交</div>
+<div class="space-y-2 mb-3">
+<div class="flex items-center justify-between py-2" style="box-shadow: inset 0 1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-ink">鲜奶 1L × 12 箱</span><span class="font-body-sm text-body-sm text-ink" style="font-variant-numeric: tabular-nums;">¥1,680</span></div>
+<div class="flex items-center justify-between py-2" style="box-shadow: inset 0 1px 0 #dddcd5;"><span class="font-body-sm text-body-sm text-ink">蓝莓 × 6 盒</span><span class="font-body-sm text-body-sm text-ink" style="font-variant-numeric: tabular-nums;">¥800</span></div>
+</div>
+<div class="flex items-center justify-between pt-3" style="box-shadow: inset 0 1px 0 #dddcd5;">
+<span class="font-label-sm text-label-sm text-muted">合计</span>
+<span class="font-headline text-[16px] text-ink font-semibold" style="font-variant-numeric: tabular-nums;">¥2,480</span>
+</div>
+<div class="flex gap-2 mt-4">
+<a href="01e1-报货单详情-手机.html" class="flex-1 h-10 rounded-full bg-cream text-ink font-label-md text-label-md font-medium flex items-center justify-center active:scale-[0.97] transition-transform">查看单据</a>
+<button type="button" class="flex-1 h-10 rounded-full bg-ink text-paper font-label-md text-label-md font-medium active:scale-[0.97] transition-transform">确认入库</button>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);" data-group="review">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gold ring-2 ring-gold/20"></span><span class="font-title-md text-title-md font-semibold text-ink">点评待回复</span></div>
+<span class="font-label-sm text-label-sm text-muted">2 条未回复</span>
+</div>
+<div class="py-3" style="box-shadow: inset 0 1px 0 #dddcd5;">
+<div class="flex items-center gap-2 mb-1.5"><span class="font-body-sm text-body-sm text-ink font-medium">大众点评</span><span class="font-label-sm text-[11px] text-gold">★★★★☆</span><span class="ml-auto font-label-sm text-[11px] text-muted">11/27 14:20</span></div>
+<p class="font-body-sm text-body-sm text-muted leading-relaxed">环境不错，甜品好吃，就是上菜略慢，等了二十分钟。</p>
+<div class="flex gap-2 mt-2.5"><button type="button" class="px-3 py-1 rounded-full bg-cream text-gold font-label-sm text-label-sm font-medium">去回复</button><button type="button" class="px-3 py-1 rounded-full text-muted font-label-sm text-label-sm">忽略</button></div>
+</div>
+<div class="py-3" style="box-shadow: inset 0 1px 0 #dddcd5;">
+<div class="flex items-center gap-2 mb-1.5"><span class="font-body-sm text-body-sm text-ink font-medium">美团</span><span class="font-label-sm text-[11px] text-gold">★★★★★</span><span class="ml-auto font-label-sm text-[11px] text-muted">11/27 12:05</span></div>
+<p class="font-body-sm text-body-sm text-muted leading-relaxed">团购套餐很划算，服务员态度很好，下次还来。</p>
+<div class="flex gap-2 mt-2.5"><button type="button" class="px-3 py-1 rounded-full bg-cream text-gold font-label-sm text-label-sm font-medium">去回复</button><button type="button" class="px-3 py-1 rounded-full text-muted font-label-sm text-label-sm">忽略</button></div>
+</div>
+</section></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script>
+(function(){
+  var btns = document.querySelectorAll('[data-filter]');
+  var groups = document.querySelectorAll('[data-group]');
+  function apply(f){
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-filter') === f;
+      btns[i].className = 'px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium ' + (on ? 'bg-ink text-paper' : 'bg-white/60 text-muted');
+    }
+    for (var j = 0; j < groups.length; j++){
+      var g = groups[j].getAttribute('data-group');
+      groups[j].style.display = (f === 'all' || f === g) ? '' : 'none';
+    }
+  }
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', function(){ apply(this.getAttribute('data-filter')); });
+  }
+  apply('all');
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

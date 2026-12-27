@@ -1,0 +1,32 @@
+<view wx:if="{{mounted}}" class="ms-overlay {{entered ? 'ms-entered' : ''}}">
+  <view class="ms-scrim" bindtap="close" catchtouchmove="stop"></view>
+  <view class="ms-sheet" role="dialog" aria-label="{{copy.title}}" catchtouchmove="stop">
+    <view class="ms-handle"></view>
+    <view class="ms-heading"><view><text class="ms-kicker">TÉVO · REWARDS</text><view class="ms-title">{{copy.title}}</view></view><button size="mini" class="ms-close" bindtap="close" aria-label="{{copy.close}}"><view class="ms-close-icon" aria-hidden="true"></view></button></view>
+    <view class="ms-points-hero">
+      <view class="ms-points-main">
+        <view class="ms-total" aria-live="polite">{{balance}}</view>
+        <text wx:if="{{heldText}}" class="ms-held-note">{{heldText}}</text>
+        <text wx:if="{{expiryText}}" class="ms-held-note">{{expiryText}}</text>
+        <text wx:if="{{debtText}}" class="ms-error">{{debtText}}</text>
+      </view>
+    </view>
+    <view class="ms-ledger-heading"><text>{{showRules ? copy.rules : copy.history}}</text><text class="ms-rules-link" bindtap="toggleRules">{{showRules ? copy.back : copy.rules}} ›</text></view>
+    <scroll-view class="ms-ledger" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{showRules}}" class="ms-rules-box"><text>{{copy.rulesBody}}</text></view>
+      <block wx:elif="{{state === 'ready'}}">
+        <view wx:for="{{transactions}}" wx:key="id" class="ms-entry">
+          <view class="ms-entry-mark" aria-hidden="true">{{item.change < 0 ? '−' : '+'}}</view>
+          <view class="ms-entry-copy"><text class="ms-entry-title">{{item.label}}</text><text class="ms-entry-date">{{item.date}}</text></view>
+          <text class="ms-entry-value {{item.change < 0 ? 'ms-debit' : ''}}">{{item.changeText}}</text>
+        </view>
+        <view wx:if="{{!transactions.length}}" class="ms-state">{{copy.empty}}</view>
+        <view wx:if="{{error}}" class="ms-error" role="alert">{{error}}</view>
+        <button size="mini" wx:if="{{hasMore}}" class="ms-text-button" disabled="{{busy}}" loading="{{busy}}" bindtap="loadMore">{{copy.more}}</button>
+      </block>
+      <view wx:else class="ms-state" aria-live="polite">{{state === 'guest' ? copy.guest : state === 'loading' ? copy.loading : state === 'unavailable' ? copy.unavailable : copy.failed}}</view>
+    </scroll-view>
+    <button size="mini" wx:if="{{state !== 'guest' && state !== 'unavailable'}}" class="ms-text-button ms-refresh" disabled="{{busy}}" bindtap="refresh">{{copy.retry}}</button>
+    <text wx:if="{{state === 'ready'}}" class="ms-footnote">{{copy.scope}}</text>
+  </view>
+</view>

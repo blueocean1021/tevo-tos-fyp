@@ -1,0 +1,32 @@
+<view class="agreement-page">
+  <block wx:if="{{lang === 'en'}}">
+    <view class="title">Tévo Terms of Service</view>
+    <view class="date">Updated November 7, 2026</view>
+    <view class="paragraph">This service is provided by 广州汀梵茶集餐饮管理有限公司. Please read these terms and the Privacy Policy before signing in. You can choose whether to agree. You can still browse the menu as a guest.</view>
+    <view class="heading">1. Accounts and membership</view>
+    <view class="paragraph">WeChat sign-in creates or identifies your account. Membership is optional. You can order without joining. Use your own account and provide accurate membership details when requested.</view>
+    <view class="heading">2. Ordering and payment</view>
+    <view class="paragraph">For dine-in and takeaway, scan the store code to select your items. Before submitting, check the table, items, options, quantities, notes and quoted price. Other guests at your table can update the shared cart. Member discounts depend on the eligibility of the person paying. Confirm payment yourself in WeChat.</view>
+    <view class="heading">3. Orders and after-sales service</view>
+    <view class="paragraph">View payment and order progress under Orders. If the status is unclear, check the original order or contact the store before paying again. Contact the store for cancellations, returns and refunds. We handle them according to the order details and applicable law. Refund progress follows confirmation from the order system and payment channel.</view>
+    <view class="heading">4. Personal information and contact</view>
+    <view class="paragraph">See the Privacy Policy on the sign-in page for how we handle personal information and your rights. For questions about the service, an order or your information, contact the store or message tevo_demo_service on WeChat.</view>
+    <view class="heading">5. Changes to these terms</view>
+    <view class="paragraph">We will notify you of service or terms changes as required by law. If the purpose or scope of personal information processing changes, we will give separate notice and obtain any necessary consent under our Privacy Policy and applicable rules. These terms do not limit your statutory consumer rights.</view>
+  </block>
+  <block wx:else>
+  <view class="title">Tévo 用户服务协议</view>
+  <view class="date">更新日期：2026年11月7日</view>
+  <view class="paragraph">本服务由广州汀梵茶集餐饮管理有限公司提供。请在登录前阅读本协议及《隐私政策》，由你自主选择是否同意；不同意时仍可选择“先逛逛菜单”。</view>
+  <view class="heading">1. 账号与会员</view>
+  <view class="paragraph">微信登录用于建立或识别你的账号。加入会员由你自主选择；不加入会员也可正常点餐。请使用本人账号，按需提供真实的会员资料。</view>
+  <view class="heading">2. 扫码点餐与付款</view>
+  <view class="paragraph">堂食和打包均通过门店扫码入口选择菜品。提交前请核对桌台、菜品、规格、数量、备注及实际报价；同桌购物车中的菜品可能由同桌其他人更新。会员优惠按实际付款人的资格核算。付款须由你在微信收银台确认。</view>
+  <view class="heading">3. 订单与售后</view>
+  <view class="paragraph">可在订单入口查看支付和订单进度。支付或订单状态不明确时，请先查询原订单或联系门店核对，避免重复付款。取消、退单和退款请联系门店，按实际订单情况及适用法律处理；退款进度以订单和支付渠道的确认结果为准。</view>
+  <view class="heading">4. 个人信息与联系</view>
+  <view class="paragraph">个人信息的处理规则及相关权利详见登录页可打开的《隐私政策》。有关服务、订单或个人信息的问题，可联系门店或微信号 tevo_demo_service。</view>
+  <view class="heading">5. 协议变更</view>
+  <view class="paragraph">服务及协议变更将依法告知；涉及个人信息处理目的或范围变更的，将按隐私政策及适用规定另行告知并取得所需同意。本协议不限制你依法享有的消费者权益。</view>
+  </block>
+</view>

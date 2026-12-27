@@ -1,0 +1,10 @@
+:host{display:block;width:100%;pointer-events:none}
+.companions{width:100%;height:164rpx;padding-top:8rpx;box-sizing:border-box;pointer-events:none}
+.scene{position:relative;width:580rpx;max-width:88%;height:151.5rpx;margin:0 auto;pointer-events:none;opacity:0}
+.scene.ready{opacity:1}
+.actor{position:absolute;overflow:hidden}
+.sheet{position:absolute;width:200%;height:200%;max-width:none}
+.veno{left:1.388889%;top:12.765957%;width:35.777778%;height:82.978723%}
+.nono{left:61.111111%;top:7.446809%;width:35.472222%;height:88.297872%}
+.plate{position:absolute;left:39.027778%;top:64.468085%;width:20.555556%;height:35.531915%}
+.cake{position:absolute;left:42.583333%;top:26.914894%;width:13.444444%;height:64.595745%}

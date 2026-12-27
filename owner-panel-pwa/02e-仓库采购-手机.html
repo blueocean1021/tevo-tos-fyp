@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 仓库采购</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<style>
+.sheet-mask{opacity:0;transition:opacity .22s ease}
+.sheet-panel{transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+#sheet.open .sheet-mask{opacity:1}
+#sheet.open .sheet-panel{transform:translateY(0)}
+</style><style>[data-od="e2-body"] ~ *{display:none !important}</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="02-店铺管理-手机.html" aria-label="返回" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">仓库与采购</span>
+<span class="font-label-sm text-label-sm text-muted leading-tight mt-0.5" data-date-label>—</span>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#" onclick="return false"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><div data-od="e2-body" class="flex flex-col gap-space-md"><div class="py-6 text-center font-body-sm text-[13px] text-muted">加载中…</div></div><section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="font-label-md text-label-md text-muted">库存货值</span><button type="button" data-sheet="stockValue" aria-label="指标说明" class="w-5 h-5 inline-flex items-center justify-center rounded-full text-muted/70 active:bg-cream shrink-0"><span class="material-symbols-outlined text-[15px]">info</span></button>
+</div>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-muted">数据截至 15:20</span>
+</div>
+<div class="mt-2 flex items-end gap-1.5">
+<span class="font-title-lg text-[34px] leading-none font-semibold text-ink" style="font-variant-numeric:tabular-nums;">¥28,640</span>
+</div>
+<div class="mt-4"><div class="grid grid-cols-3 gap-2"><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">SKU</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">42 项</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">低于安全</div><div class="font-headline text-[16px] text-risk font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">3 项</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">类别</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">4 类</div></div></div></div>
+</section>
+
+<div class="flex gap-2 pt-1 pb-0.5">
+<button type="button" data-tab="stock" class="px-3.5 py-1.5 rounded-full bg-ink text-paper font-label-sm text-label-sm font-medium whitespace-nowrap tap">仓库 42</button>
+<button type="button" data-tab="spend" class="px-3.5 py-1.5 rounded-full bg-white/60 text-muted font-label-sm text-label-sm font-medium whitespace-nowrap tap" style="box-shadow: 0 0 0 1px #dddcd5;">采购 5</button>
+</div>
+
+<div id="s-stock" class="flex flex-col gap-space-md"><section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">分类货值</h2><span class="font-label-sm text-label-sm text-muted">占库存 100%</span></div>
+<div class="space-y-2.5"><div class="flex items-center gap-2.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">酒水</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:43%"></div></div><span class="w-20 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥12,400 · 10 项</span></div><div class="flex items-center gap-2.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">生鲜</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:24%"></div></div><span class="w-20 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥6,840 · 12 项</span></div><div class="flex items-center gap-2.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">干货</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:18%"></div></div><span class="w-20 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥5,280 · 10 项</span></div><div class="flex items-center gap-2.5"><span class="w-12 shrink-0 font-label-sm text-[11px] text-muted">包装</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:15%"></div></div><span class="w-20 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥4,120 · 10 项</span></div></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">低于安全库存</h2><span class="font-label-sm text-label-sm text-muted">3 项</span></div>
+<div><div class="flex items-center justify-between py-3" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium">鲜奶</div><div class="font-label-sm text-[11px] text-muted mt-0.5">现 1.2 箱 · 安全 3 箱</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">缺 1.8 箱</span></div><div class="flex items-center justify-between py-3" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium">蓝莓</div><div class="font-label-sm text-[11px] text-muted mt-0.5">现 2 盒 · 安全 5 盒</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">缺 3 盒</span></div><div class="flex items-center justify-between py-3" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="flex items-center gap-2.5 min-w-0"><span class="w-2 h-2 rounded-full bg-risk ring-2 ring-risk/20 shrink-0"></span><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium">咖啡豆</div><div class="font-label-sm text-[11px] text-muted mt-0.5">现 1.5 kg · 安全 3 kg</div></div></div><span class="font-label-sm text-[11px] text-risk font-medium shrink-0">缺 1.5 kg</span></div></div>
+<a href="02d-经营风险-手机.html?t=stock" class="flex items-center justify-between mt-3 pt-3" style="box-shadow: inset 0 1px 0 #dddcd5;">
+<span class="font-label-sm text-[11px] text-muted">缺货上报 2 项 · 鲜奶 / 蓝莓</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">去处理<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span>
+</a>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">库存明细</h2><span class="font-label-sm text-label-sm text-muted">12 / 42 项</span></div>
+<div class="mb-3"><div class="flex items-center justify-between mb-0.5"><span class="font-label-md text-label-md text-ink font-semibold">生鲜</span><span class="font-label-sm text-[11px] text-muted">¥6,840 · 12 项</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">鲜奶</div><div class="font-label-sm text-[11px] text-muted mt-0.5">12 箱 × ¥280</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥3,360</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">蓝莓</div><div class="font-label-sm text-[11px] text-muted mt-0.5">2 盒 × ¥8</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥16</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">牛肉</div><div class="font-label-sm text-[11px] text-muted mt-0.5">18 kg × ¥92</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥1,656</span></div></div><div class="mb-3"><div class="flex items-center justify-between mb-0.5"><span class="font-label-md text-label-md text-ink font-semibold">酒水</span><span class="font-label-sm text-[11px] text-muted">¥12,400 · 10 项</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">IPA 20L</div><div class="font-label-sm text-[11px] text-muted mt-0.5">6 桶 × ¥420</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥2,520</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">白桃小麦 20L</div><div class="font-label-sm text-[11px] text-muted mt-0.5">4 桶 × ¥430</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥1,720</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">红酒</div><div class="font-label-sm text-[11px] text-muted mt-0.5">24 瓶 × ¥88</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥2,112</span></div></div><div class="mb-3"><div class="flex items-center justify-between mb-0.5"><span class="font-label-md text-label-md text-ink font-semibold">干货</span><span class="font-label-sm text-[11px] text-muted">¥5,280 · 10 项</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">咖啡豆</div><div class="font-label-sm text-[11px] text-muted mt-0.5">1.5 kg × ¥160</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥240</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">糖</div><div class="font-label-sm text-[11px] text-muted mt-0.5">40 kg × ¥6</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥240</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">面粉</div><div class="font-label-sm text-[11px] text-muted mt-0.5">25 kg × ¥8</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥200</span></div></div><div class="mb-3"><div class="flex items-center justify-between mb-0.5"><span class="font-label-md text-label-md text-ink font-semibold">包装</span><span class="font-label-sm text-[11px] text-muted">¥4,120 · 10 项</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">打包盒</div><div class="font-label-sm text-[11px] text-muted mt-0.5">1,200 个 × ¥0.80</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥960</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">杯盖</div><div class="font-label-sm text-[11px] text-muted mt-0.5">900 个 × ¥0.35</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥315</span></div><div class="flex items-center justify-between py-2.5" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="font-body-sm text-body-sm text-ink font-medium truncate">纸袋</div><div class="font-label-sm text-[11px] text-muted mt-0.5">600 个 × ¥1.20</div></div><span class="font-headline text-[12px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥720</span></div></div>
+</section></div>
+<div id="s-spend" class="flex flex-col gap-space-md" style="display:none"><section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">本月采购</h2><span class="font-label-sm text-label-sm text-muted">2026年11月</span></div>
+<div class="flex items-end gap-1.5 mb-4">
+<span class="font-title-lg text-[30px] leading-none font-semibold text-ink" style="font-variant-numeric:tabular-nums;">¥42,860</span>
+</div>
+<div class="grid grid-cols-3 gap-2"><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">今日</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥7,760</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">本周</div><div class="font-headline text-[16px] text-ink font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">¥12,340</div></div><div class="rounded-2xl bg-cream/70 px-2.5 py-2.5 min-w-0"><div class="font-label-sm text-[10px] text-muted truncate">待确认</div><div class="font-headline text-[16px] text-gold font-semibold mt-0.5" style="font-variant-numeric:tabular-nums;">1 单</div></div></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">供应商分布</h2><span class="font-label-sm text-label-sm text-muted">本月</span></div>
+<div class="space-y-2.5"><div class="flex items-center gap-2.5"><span class="w-16 shrink-0 font-label-sm text-[11px] text-muted">前厅生鲜</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:30%"></div></div><span class="w-16 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥12,800</span></div><div class="flex items-center gap-2.5"><span class="w-16 shrink-0 font-label-sm text-[11px] text-muted">城南果蔬</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:25%"></div></div><span class="w-16 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥10,700</span></div><div class="flex items-center gap-2.5"><span class="w-16 shrink-0 font-label-sm text-[11px] text-muted">酒水仓</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:22%"></div></div><span class="w-16 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥9,400</span></div><div class="flex items-center gap-2.5"><span class="w-16 shrink-0 font-label-sm text-[11px] text-muted">海鲜直供</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:13%"></div></div><span class="w-16 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥5,600</span></div><div class="flex items-center gap-2.5"><span class="w-16 shrink-0 font-label-sm text-[11px] text-muted">其他</span><div class="flex-1 h-2 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-gold" style="width:10%"></div></div><span class="w-16 text-right font-headline text-[11px] text-ink" style="font-variant-numeric:tabular-nums;">¥4,360</span></div></div>
+</section>
+
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-title-md text-title-md font-semibold text-ink">今日采购</h2>
+<a href="02d-经营风险-手机.html?t=arrival" class="flex items-center gap-0.5 font-label-sm text-label-sm text-gold font-medium">到货明细<span class="material-symbols-outlined text-[15px]">chevron_right</span></a>
+</div>
+<div><div class="flex items-center justify-between py-3 " style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-body-sm text-body-sm text-ink font-medium">城南果蔬</span><span class="px-2 py-0.5 rounded-[5px] bg-green/10 text-green font-label-sm text-[11px] font-medium whitespace-nowrap">已入库</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">PO-20261127-05 · 4 品项</div></div><span class="font-headline text-[13px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥1,860</span></div><div class="flex items-center justify-between py-3 " style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-body-sm text-body-sm text-ink font-medium">海鲜直供</span><span class="px-2 py-0.5 rounded-[5px] bg-green/10 text-green font-label-sm text-[11px] font-medium whitespace-nowrap">已入库</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">PO-20261127-04 · 2 品项</div></div><span class="font-headline text-[13px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥1,240</span></div><a href="01e1-报货单详情-手机.html" class="block"><div class="flex items-center justify-between py-3 row-press" style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-body-sm text-body-sm text-ink font-medium">前厅生鲜</span><span class="px-2 py-0.5 rounded-[5px] bg-gold/12 text-gold font-label-sm text-[11px] font-medium whitespace-nowrap">待确认</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">PO-20261127-03 · 2 品项</div></div><span class="font-headline text-[13px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥2,480</span></div></a><div class="flex items-center justify-between py-3 " style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-body-sm text-body-sm text-ink font-medium">酒水仓</span><span class="px-2 py-0.5 rounded-[5px] bg-green/10 text-green font-label-sm text-[11px] font-medium whitespace-nowrap">已入库</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">PO-20261127-02 · 3 品项</div></div><span class="font-headline text-[13px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥1,320</span></div><div class="flex items-center justify-between py-3 " style="box-shadow: inset 0 -1px 0 #dddcd5;"><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-body-sm text-body-sm text-ink font-medium">烘焙坊</span><span class="px-2 py-0.5 rounded-[5px] bg-green/10 text-green font-label-sm text-[11px] font-medium whitespace-nowrap">已入库</span></div><div class="font-label-sm text-[11px] text-muted mt-0.5">PO-20261127-01 · 3 品项</div></div><span class="font-headline text-[13px] text-ink shrink-0" style="font-variant-numeric:tabular-nums;">¥860</span></div></div>
+</section></div></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a aria-current="page" data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script>window.__SHEETS__ = {"stockValue": {"title": "库存货值", "sub": "全仓 · 成本口径", "body": "按 SKU 汇总的库存成本金额，用于看压货，不等于可售金额。", "meta": [["公式", "Σ(库存数量 × 成本价)"], ["范围", "42 个 SKU，含 4 个类别"], ["时点", "11月27日 15:20"]]}};</script><div id="sheet" class="fixed inset-0 z-[100] hidden">
+<div class="sheet-mask absolute inset-0 bg-ink/35 backdrop-blur-[2px]" data-sheet-close></div>
+<div class="sheet-panel absolute left-0 right-0 bottom-0 rounded-t-[24px] bg-paper px-space-md pt-3 pb-9" style="box-shadow:0 -8px 32px rgba(26,34,56,.14)">
+<div class="w-9 h-1 rounded-full bg-line mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0"><h3 id="sheet-title" class="font-title-md text-title-md font-semibold text-ink">指标说明</h3>
+<p id="sheet-sub" class="font-label-sm text-[11px] text-muted mt-0.5"></p></div>
+<button type="button" data-sheet-close aria-label="关闭" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center text-muted active:bg-cream shrink-0"><span class="material-symbols-outlined text-[18px]">close</span></button>
+</div>
+<p id="sheet-body" class="font-body-sm text-[13px] text-ink leading-[1.85] mt-3"></p>
+<div id="sheet-meta" class="mt-3 rounded-2xl bg-cream/70 px-3.5 py-3 space-y-1.5"></div>
+<a href="00-指标说明-手机.html" class="mt-4 flex items-center justify-between pt-3.5" style="box-shadow: inset 0 1px 0 #dddcd5">
+<span class="font-label-sm text-[11.5px] text-muted">全部指标定义与口径</span>
+<span class="inline-flex items-center gap-0.5 font-label-md text-label-md font-semibold" style="color:#8a6a2f">指标说明<span class="material-symbols-outlined text-[15px]">arrow_forward</span></span></a>
+</div></div><script>
+(function(){
+  var el = document.getElementById('sheet');
+  if (!el) return;
+  var S = window.__SHEETS__ || {};
+  function open(k){
+    var d = S[k]; if (!d) return;
+    document.getElementById('sheet-title').textContent = d.title || '指标说明';
+    document.getElementById('sheet-sub').textContent = d.sub || '';
+    document.getElementById('sheet-body').textContent = d.body || '';
+    var meta = document.getElementById('sheet-meta');
+    meta.innerHTML = '';
+    (d.meta || []).forEach(function(m){
+      var row = document.createElement('div');
+      row.className = 'flex items-baseline gap-2';
+      var a = document.createElement('span'); a.className = 'w-10 shrink-0 font-label-sm text-[10.5px] text-muted'; a.textContent = m[0];
+      var b = document.createElement('span'); b.className = 'font-label-sm text-[11.5px] text-ink leading-snug'; b.textContent = m[1];
+      row.appendChild(a); row.appendChild(b); meta.appendChild(row);
+    });
+    meta.style.display = (d.meta && d.meta.length) ? '' : 'none';
+    el.classList.remove('hidden');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+  }
+  function close(){ el.classList.remove('open'); setTimeout(function(){ el.classList.add('hidden'); }, 260); }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-sheet]') : null;
+    if (t){ open(t.getAttribute('data-sheet')); return; }
+    if (e.target.closest && e.target.closest('[data-sheet-close]')) close();
+  });
+})();
+</script><script>
+(function(){
+  var q = (location.search.match(/[?&]t=([a-z]+)/) || [])[1];
+  var ok = {stock:1, spend:1};
+  var key = ok[q] ? q : 'stock';
+  var btns = document.querySelectorAll('[data-tab]');
+  function apply(k){
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-tab') === k;
+      btns[i].className = 'px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-medium whitespace-nowrap tap ' + (on ? 'bg-ink text-paper' : 'bg-white/60 text-muted');
+      btns[i].style.boxShadow = on ? 'none' : '0 0 0 1px #dddcd5';
+    }
+    ['stock','spend'].forEach(function(x){
+      var el = document.getElementById('s-' + x);
+      if (el) el.style.display = x === k ? '' : 'none';
+    });
+  }
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener('click', function(){ apply(this.getAttribute('data-tab')); });
+  }
+  apply(key);
+})();
+</script><script src="assets/owner-data.js" defer></script></body></html>

@@ -1,0 +1,13 @@
+<view class="language-entry {{busy ? 'is-busy' : ''}}" bindtap="switchLanguage" aria-role="button" aria-label="{{failed ? (lang === 'en' ? 'Language unavailable. Reload to try again' : '语言设置暂不可用，请重新进入后重试') : (lang === 'en' ? 'Language: English. Switch to Chinese' : '语言设置：简体中文。切换为英文')}}" aria-disabled="{{busy || !ready}}" hover-class="language-pressed">
+  <view class="animal-stage {{reverse ? 'reverse' : ''}}" aria-hidden="true">
+    <view class="animal-shadow {{busy ? 'moving' : ''}}"></view>
+    <view class="animal-actor {{phase}}">
+      <view class="animal-frame">
+        <image class="animal-sheet {{animal === 'cat' && !turning ? 'visible' : ''}}" src="/packages/language/images/cat-poses.png" mode="scaleToFill" style="left:{{-column * 100}}%;top:{{-row * 100}}%;" data-animal="cat" bindload="onImageLoad" binderror="onImageError" />
+        <image class="animal-sheet {{animal === 'dog' ? 'visible' : ''}}" src="/packages/language/images/dog-poses.png" mode="scaleToFill" style="left:{{-column * 100}}%;top:{{-row * 100}}%;" data-animal="dog" bindload="onImageLoad" binderror="onImageError" />
+        <image class="animal-sheet {{turning ? 'visible' : ''}}" src="/packages/language/images/cat-turn-poses.png" mode="scaleToFill" style="left:{{-column * 100}}%;top:{{-row * 100}}%;" data-animal="catTurn" bindload="onImageLoad" binderror="onImageError" />
+      </view>
+    </view>
+  </view>
+  <text class="language-title">{{lang === 'en' ? '语言设置' : 'Language'}}</text>
+</view>

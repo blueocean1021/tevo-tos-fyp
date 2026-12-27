@@ -1,0 +1,127 @@
+var EXP_H = 860;
+var COMP_H = 248;
+var DELTA = 612;
+var HERO_SIZE = 620;
+
+function applyProgress(ownerInstance, p, winWidth, overscrollPx) {
+  if (!ownerInstance) return;
+  var rpxToPx = (winWidth || 390) / 750;
+  if (p < 0) p = 0;
+  if (p > 1) p = 1;
+  var eh = 1 - Math.pow(1 - p, 2.6);
+  var ety = 0.66 * p + 0.34 * p * p;
+
+  var headerBg = ownerInstance.selectComponent('.js-sheet-header-bg');
+  if (headerBg) {
+    var bgY = -DELTA * rpxToPx * p;
+    headerBg.setStyle({
+      transform: 'translate3d(0,' + bgY.toFixed(2) + 'px,0)'
+    });
+  }
+
+  var headerLine = ownerInstance.selectComponent('.js-sheet-header-line');
+  if (headerLine) {
+    var lineOp = p > 0.82 ? ((p - 0.82) / 0.18).toFixed(3) : '0';
+    headerLine.setStyle({
+      opacity: lineOp
+    });
+  }
+
+  var hero = ownerInstance.selectComponent('.js-sheet-hero');
+  if (hero) {
+    if (overscrollPx > 0 && p === 0) {
+      var extra = Math.min(0.05, overscrollPx / 900);
+      var os = 1 + extra;
+      var shift = -0.5 * HERO_SIZE * rpxToPx * extra;
+      hero.setStyle({
+        transform: 'translate3d(' + shift.toFixed(2) + 'px,' + shift.toFixed(2) + 'px,0) scale(' + os.toFixed(4) + ')'
+      });
+    } else {
+      var dx = -21 * rpxToPx * eh;
+      var dy = -60 * rpxToPx * eh;
+      var s = 1 - 0.6903 * eh;
+      hero.setStyle({
+        transform: 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')'
+      });
+    }
+  }
+
+  var title = ownerInstance.selectComponent('.js-sheet-title');
+  if (title) {
+    var tdx = 208 * rpxToPx * eh;
+    var tdy = -644 * rpxToPx * ety;
+    var ts = 1 - 0.1 * ety;
+    title.setStyle({
+      transform: 'translate3d(' + tdx.toFixed(2) + 'px,' + tdy.toFixed(2) + 'px,0) scale(' + ts.toFixed(4) + ')'
+    });
+  }
+
+  var fadeOp = Math.max(0, 1 - p * 2.5).toFixed(3);
+  var fadePointer = p > 0.35 ? 'none' : 'auto';
+
+  var swipeHint = ownerInstance.selectComponent('.js-sheet-swipe-hint');
+  if (swipeHint) {
+    swipeHint.setStyle({
+      opacity: fadeOp,
+      'pointer-events': fadePointer
+    });
+  }
+
+  var zoom = ownerInstance.selectComponent('.js-sheet-zoom');
+  if (zoom) {
+    zoom.setStyle({
+      opacity: fadeOp,
+      'pointer-events': fadePointer
+    });
+  }
+
+  var tabs = ownerInstance.selectComponent('.js-sheet-card-tabs');
+  if (tabs) {
+    tabs.setStyle({
+      opacity: fadeOp
+    });
+  }
+
+  var state = ownerInstance.getState();
+  var prevCompact = !!state.compact;
+  if (!prevCompact && p >= 0.92) {
+    state.compact = true;
+    ownerInstance.callMethod('onSheetCompactChange', { compact: true });
+  } else if (prevCompact && p < 0.15) {
+    state.compact = false;
+    ownerInstance.callMethod('onSheetCompactChange', { compact: false });
+  }
+}
+
+function onScroll(e, ownerInstance) {
+  var ds = e && e.currentTarget && e.currentTarget.dataset;
+  if (ds && (ds.morphEnabled === '0' || ds.morphEnabled === 0 || ds.morphEnabled === false)) {
+    return;
+  }
+  var scrollTop = (e && e.detail && e.detail.scrollTop) || 0;
+  var winWidth = (ds && parseFloat(ds.winWidth)) || 390;
+  if (scrollTop < 0) {
+    applyProgress(ownerInstance, 0, winWidth, -scrollTop);
+    return;
+  }
+  var deltaPx = DELTA * (winWidth / 750);
+  var p = deltaPx > 0 ? scrollTop / deltaPx : 0;
+  if (p < 0) p = 0;
+  if (p > 1) p = 1;
+  applyProgress(ownerInstance, p, winWidth, 0);
+}
+
+function resetOnGen(newGen, oldGen, ownerInstance, instance) {
+  if (newGen === oldGen) return;
+  var ds = instance && instance.getDataset ? instance.getDataset() : null;
+  var winWidth = (ds && parseFloat(ds.winWidth)) || 390;
+  if (ownerInstance && ownerInstance.getState) {
+    ownerInstance.getState().compact = false;
+  }
+  applyProgress(ownerInstance, 0, winWidth, 0);
+}
+
+module.exports = {
+  onScroll: onScroll,
+  resetOnGen: resetOnGen
+};

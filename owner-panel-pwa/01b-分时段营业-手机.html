@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 分时段营业</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="01-经营数据-手机.html" aria-label="返回经营数据" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">分时段营业</span>
+<button type="button" data-date-picker class="flex items-center gap-0.5 min-w-0 active:opacity-60 transition-opacity mt-0.5"><span class="font-label-sm text-label-sm text-muted leading-tight truncate" data-date-label>—</span><span class="material-symbols-outlined text-[14px] text-muted">expand_more</span></button>
+</div>
+<a aria-label="账户中心" class="ml-auto w-10 h-10 shrink-0 rounded-full bg-paper flex items-center justify-center shadow-[0_2px_8px_rgba(26,34,56,0.06)] active:scale-90 transition" href="#"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2"><a href="01b1-时段详情-手机.html?p=lunch" class="block rounded-[24px] p-5 bg-white/65 backdrop-blur-xl active:scale-[0.99] transition-transform" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-baseline justify-between">
+<div><span class="font-title-md text-title-md font-semibold text-ink">午市</span><span class="font-label-sm text-label-sm text-muted ml-1.5">11:00–14:00</span></div>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-muted font-medium" data-od="b-p1-vs">—</span>
+</div>
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight mt-2" style="font-variant-numeric: tabular-nums;" data-od="b-p1-amount">—</div>
+<div class="flex items-center gap-3 mt-1 font-label-sm text-label-sm text-muted"><span data-od="b-p1-orders">—</span><span class="w-px h-3 bg-line"></span><span data-od="b-p1-aov">—</span></div>
+<div class="mt-3 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:0%" data-od="b-p1-bar"></div></div>
+</a><a href="01b1-时段详情-手机.html?p=tea" class="block rounded-[24px] p-5 bg-white/65 backdrop-blur-xl active:scale-[0.99] transition-transform" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-baseline justify-between">
+<div><span class="font-title-md text-title-md font-semibold text-ink">下午茶</span><span class="font-label-sm text-label-sm text-muted ml-1.5">14:00–17:00</span></div>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-muted font-medium" data-od="b-p2-vs">—</span>
+</div>
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight mt-2" style="font-variant-numeric: tabular-nums;" data-od="b-p2-amount">—</div>
+<div class="flex items-center gap-3 mt-1 font-label-sm text-label-sm text-muted"><span data-od="b-p2-orders">—</span><span class="w-px h-3 bg-line"></span><span data-od="b-p2-aov">—</span></div>
+<div class="mt-3 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:0%" data-od="b-p2-bar"></div></div>
+</a><a href="01b1-时段详情-手机.html?p=dinner" class="block rounded-[24px] p-5 bg-white/65 backdrop-blur-xl active:scale-[0.99] transition-transform" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);">
+<div class="flex items-baseline justify-between">
+<div><span class="font-title-md text-title-md font-semibold text-ink">晚市</span><span class="font-label-sm text-label-sm text-muted ml-1.5">17:00–21:30</span></div>
+<span class="flex items-center gap-0.5 font-label-sm text-label-sm text-muted font-medium" data-od="b-p3-vs">—</span>
+</div>
+<div class="font-title-lg text-[25px] font-semibold text-ink tracking-tight mt-2" style="font-variant-numeric: tabular-nums;" data-od="b-p3-amount">—</div>
+<div class="flex items-center gap-3 mt-1 font-label-sm text-label-sm text-muted"><span data-od="b-p3-orders">—</span><span class="w-px h-3 bg-line"></span><span data-od="b-p3-aov">—</span></div>
+<div class="mt-3 h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full rounded-full bg-ink" style="width:0%" data-od="b-p3-bar"></div></div>
+</a><section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-4"><h2 class="font-title-md text-title-md font-semibold text-ink">按小时营收</h2><span class="font-label-sm text-label-sm text-muted">08:00 – 22:00</span></div>
+<div class="flex items-end gap-[3px] h-[120px]" data-od="b-hourly"></div>
+<div class="flex items-center gap-4 mt-3 font-label-sm text-[11px] text-muted"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gold"></span>高峰时段 ≥ ¥500</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-ink/30"></span>常规时段</span></div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);" data-od="b-heatmap"></section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 flex items-center justify-center overflow-hidden"><img src="assets/veno-head.png" alt="Veno" style="width:28px;height:28px;display:block;transform:scale(2.65);mix-blend-mode:multiply"/></div>
+<span class="font-title-md text-title-md font-semibold text-ink">Veno 判断</span>
+</div>
+<span class="px-2 py-0.5 rounded-[5px] bg-cream text-muted font-label-sm text-[11px] font-medium">经营诊断</span>
+</div>
+<p class="font-body-md text-[14px] text-ink leading-[1.8]" data-od="b-veno">—</p>
+</section></div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a aria-current="page" data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav><script src="assets/owner-data.js" defer></script></body></html>

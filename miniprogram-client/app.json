@@ -1,0 +1,81 @@
+{
+  "pages": [
+    "pages/lounge/lounge",
+    "pages/scan/scan",
+    "pages/login/login",
+    "pages/home/home",
+    "pages/menu/menu",
+    "pages/tabletab/tabletab",
+    "pages/detail/detail",
+    "pages/service/service",
+    "pages/orders/orders",
+    "pages/member/member",
+    "pages/cart/cart",
+    "pages/checkout/checkout",
+    "pages/order/order",
+    "pages/checkout-formal/checkout-formal",
+    "pages/agreement/agreement"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#141414",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "Tévo",
+    "backgroundColor": "#F1EBDE",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "subPackages": [
+    {
+      "root": "packages/language",
+      "name": "language",
+      "pages": []
+    },
+    {
+      "root": "packages/companions",
+      "name": "companions",
+      "pages": []
+    },
+    {
+      "root": "packages/membercards",
+      "name": "membercards",
+      "pages": []
+    },
+    {
+      "root": "packages/rewards",
+      "name": "rewards",
+      "pages": [
+        "pages/shop/index"
+      ]
+    },
+    {
+      "root": "packages/sheetcutouts",
+      "name": "sheetcutouts",
+      "pages": []
+    },
+    {
+      "root": "packages/sheetcutouts2",
+      "name": "sheetcutouts2",
+      "pages": []
+    },
+    {
+      "root": "packages/sheetcutouts3",
+      "name": "sheetcutouts3",
+      "pages": []
+    }
+  ],
+  "preloadRule": {
+    "pages/lounge/lounge": {
+      "network": "all",
+      "packages": [
+        "rewards"
+      ]
+    },
+    "pages/home/home": {
+      "network": "all",
+      "packages": [
+        "rewards"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+:host { display: block; width: 100%; height: 100%; }
+.cutout-img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 16rpx 26rpx rgba(42, 30, 20, .16)); }
+.cutout-img.is-zoom { filter: none; }

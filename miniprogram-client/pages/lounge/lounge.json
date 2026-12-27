@@ -1,0 +1,26 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "Tévo",
+  "navigationBarBackgroundColor": "#902826",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F1EBDE",
+  "disableScroll": true,
+  "usingComponents": {
+    "tab-home": "/components/tab-home/index",
+    "tab-menu": "/components/tab-menu/index",
+    "tab-shop": "/components/tab-shop/index",
+    "tab-member": "/components/tab-member/index",
+    "main-tabs": "/custom-tab-bar/index",
+    "login-popup": "/components/login-popup/index",
+    "language-parade": "/packages/language/parade/index",
+    "sheet-cutout-img": "/packages/sheetcutouts/hero/index",
+    "sheet-cutout-food": "/packages/sheetcutouts2/hero/index",
+    "sheet-cutout-coffee": "/packages/sheetcutouts3/hero/index"
+  },
+  "componentPlaceholder": {
+    "language-parade": "view",
+    "sheet-cutout-img": "view",
+    "sheet-cutout-food": "view",
+    "sheet-cutout-coffee": "view"
+  }
+}

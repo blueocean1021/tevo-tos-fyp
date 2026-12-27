@@ -1,0 +1,102 @@
+/* 全局 · Tévo「Quiet Luxury 茶吧」深色主题
+   底 #141414 | 文字 off-white | 纸感米卡 #E4DAD0 | 主色 Maroon #600000 | 高亮 Salmon #FFB4A8 */
+page {
+  background: #141414;
+  color: #ECE7E3;
+  --tevo-font-en: "Copperplate", "Copperplate Gothic", "Copperplate Gothic Bold", "Copperplate Gothic Light", "Cinzel";
+  /* 英文统一走 Copperplate（iOS/macOS 原生自带，Android 回落至 Cinzel/serif），
+     中文自动落到后面的宋体栈。 */
+  font-family: "Copperplate", "Copperplate Gothic", "Copperplate Gothic Bold", "Copperplate Gothic Light", "Cinzel", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", -apple-system, "PingFang SC", serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 文字 */
+.muted { color: #978D88; }
+.salmon { color: #FFB4A8; }
+.price { color: #C0392B; font-weight: 700; }
+
+/* 顶部栏（页面内自定义） */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 18rpx 32rpx 8rpx; }
+.brandword { font-size: 34rpx; font-weight: 700; letter-spacing: 3rpx; color: #F2F1EE; }
+.chip-table { border: 1rpx solid #5C4A46; color: #E2C8C2; font-size: 24rpx; padding: 8rpx 24rpx; border-radius: 12rpx; letter-spacing: 1rpx; }
+
+/* 纸感米色卡片（商品/会员） */
+.card-paper { background: #E4DAD0; border-radius: 28rpx; color: #2A2421; }
+
+/* 深色容器卡 */
+.card-dark { background: #1E1C1C; border-radius: 28rpx; }
+
+/* 按钮：14px(=28rpx) 圆角，不用胶囊 */
+.btn-maroon { background: #6E1212; color: #F6E9E6; border-radius: 28rpx; text-align: center; font-size: 32rpx; font-weight: 600; padding: 30rpx 0; border: none; line-height: 1.2; }
+.btn-maroon[disabled] { background: #3A2A2A; color: #8d7d7a; }
+.btn-outline { background: transparent; color: #E7DDD8; border: 1rpx solid #4A3F3C; border-radius: 28rpx; text-align: center; font-size: 30rpx; padding: 28rpx 0; line-height: 1.2; }
+
+/* 选择 chip（糖度/冰度/分类） */
+.chip { padding: 14rpx 34rpx; border-radius: 14rpx; font-size: 26rpx; border: 1rpx solid #4A3F3C; color: #C9BFBA; background: transparent; }
+.chip.on { background: #6E1212; border-color: #6E1212; color: #F6E9E6; }
+
+/* 工具 */
+.row { display: flex; align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.divider { height: 1rpx; background: rgba(242,241,238,.09); }
+.divider-beige { height: 1rpx; background: rgba(42,36,33,.12); }
+
+/* ===== 动效 ===== */
+/* 按压缩放回弹 */
+.press { transition: transform .14s ease, opacity .14s ease; }
+.press-hover { transform: scale(.97); opacity: .92; }
+
+/* 角标跳动 */
+@keyframes badgePop { 0%{transform:scale(1);} 40%{transform:scale(1.55);} 100%{transform:scale(1);} }
+.badge-pop { animation: badgePop .42s ease; }
+
+/* 卡片淡入上移 */
+@keyframes fadeUp { from{opacity:0; transform:translateY(14rpx);} to{opacity:1; transform:none;} }
+.fade-in { animation: fadeUp .42s ease both; }
+
+/* 骨架微光 */
+@keyframes shimmer { 0%{opacity:.45;} 50%{opacity:.85;} 100%{opacity:.45;} }
+.skeleton { background: #25201F; animation: shimmer 1.2s ease-in-out infinite; }
+
+/* 支付成功 · 勾弹入 */
+@keyframes checkPop { 0%{transform:scale(0); opacity:0;} 55%{transform:scale(1.18);} 100%{transform:scale(1); opacity:1;} }
+.check-pop { animation: checkPop .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ringPulse { 0%{box-shadow:0 0 0 0 rgba(110,18,18,.45);} 100%{box-shadow:0 0 0 40rpx rgba(110,18,18,0);} }
+.ring-pulse { animation: ringPulse 1s ease-out .3s; }
+
+/* ===== 线性图标（SVG，替代 emoji） ===== */
+.ic { display: inline-block; background-repeat: no-repeat; background-position: center; background-size: contain; }
+.ic-search { width: 40rpx; height: 40rpx; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1A17' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4.5-4.5'/%3E%3C/svg%3E"); }
+.ic-bag-w { width: 42rpx; height: 42rpx; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5F0E6' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M6 8h12l-1 12H7L6 8z'/%3E%3Cpath d='M9 8a3 3 0 0 1 6 0'/%3E%3C/svg%3E"); }
+.ic-bag-lg { width: 200rpx; height: 200rpx; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1A17' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12.5H6.2L5 8z'/%3E%3Cpath d='M8.5 8a3.5 3.5 0 0 1 7 0'/%3E%3C/svg%3E"); }
+
+/* 列表用线性图标（墨色 #5C5149） */
+.rowic { width: 40rpx; height: 40rpx; flex: none; }
+.ic-receipt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5149' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21z'/%3E%3Cpath d='M9.5 8h5M9.5 12h5'/%3E%3C/svg%3E"); }
+.ic-gem { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5149' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M6 9l6-5 6 5-6 11z'/%3E%3Cpath d='M6 9h12'/%3E%3C/svg%3E"); }
+.ic-link { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5149' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M9.5 14.5l5-5'/%3E%3Cpath d='M11 7l1.5-1.5a3.5 3.5 0 0 1 5 5L17 12'/%3E%3Cpath d='M13 17l-1.5 1.5a3.5 3.5 0 0 1-5-5L7 12'/%3E%3C/svg%3E"); }
+.ic-card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5149' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='3' y='6' width='18' height='12' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E"); }
+.ic-ticket { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A89F90' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='4' y='7' width='16' height='10' rx='2'/%3E%3Cpath d='M9 7v10' stroke-dasharray='2 2'/%3E%3C/svg%3E"); }
+.ic-crown { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A89F90' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M5 8l3.5 3L12 6l3.5 5L19 8l-1.5 9h-11z'/%3E%3C/svg%3E"); }
+.ic-chev { width: 32rpx; height: 32rpx; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B7AE9E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E"); }
+
+/* Content enters gently; fixed bars keep their own viewport coordinates. */
+.page-motion.page-enter-a { animation: tevo-page-a 280ms cubic-bezier(.22,.7,.2,1); }
+.page-motion.page-enter-b { animation: tevo-page-b 280ms cubic-bezier(.22,.7,.2,1); }
+@keyframes tevo-page-a { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tevo-page-b { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-motion.page-enter-a, .page-motion.page-enter-b { animation: none; }
+}
+
+/* Tabs keep an opaque page surface; never fade the whole WebView over its dark base. */
+.tab-page-motion { opacity: 1; }
+.tab-page-motion.page-enter-a > .tab-motion-content { animation: tevo-tab-a 200ms ease-out; }
+.tab-page-motion.page-enter-b > .tab-motion-content { animation: tevo-tab-b 200ms ease-out; }
+@keyframes tevo-tab-a { from { transform: translateY(6rpx); } to { transform: translateY(0); } }
+@keyframes tevo-tab-b { from { transform: translateY(6rpx); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .tab-page-motion.page-enter-a > .tab-motion-content,
+  .tab-page-motion.page-enter-b > .tab-motion-content { animation: none; }
+}

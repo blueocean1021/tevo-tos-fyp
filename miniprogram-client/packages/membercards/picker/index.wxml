@@ -1,0 +1,22 @@
+<view class="overlay {{stage === 'landing' ? 'landing' : ''}}" catchtouchmove="noop" role="dialog">
+  <view class="motion-preference"></view>
+  <view class="heading">{{stage === 'review' || stage === 'confirming' ? words.review : stage !== 'stack' && stage !== 'rise' ? words.browse : words.stackTitle}}</view>
+  <view class="arena phase-{{stage}}" style="--duration:{{duration}}ms" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd">
+    <view wx:for="{{cards}}" wx:key="theme" id="petal{{index}}" class="petal {{index === chosen ? 'chosen' : ''}}" bindanimationend="animationDone" style="width:{{width}}px;height:{{height}}px;{{item.style}}" data-index="{{index}}" bindtap="tapCard" role="button" aria-label="{{words.names[item.theme]}}">
+      <view class="art-board" style="width:{{artWidth}}px;height:{{artHeight}}px;transform:scale({{artScale}})">
+      <view class="turn {{index === chosen && back ? 'back' : ''}}">
+        <view class="face"><card-skin theme="{{item.theme}}" side="front" lang="{{lang}}" values="{{sample}}" unit="{{unit}}" paused="{{true}}"/></view>
+        <view wx:if="{{index === chosen}}" class="face reverse"><card-skin theme="{{item.theme}}" side="back" lang="{{lang}}" values="{{sample}}" unit="{{unit}}" paused="{{true}}"/></view>
+      </view>
+      </view>
+    </view>
+  </view>
+  <view class="footer">
+    <block wx:if="{{stage === 'stack'}}"><view role="button" class="action primary unfold" hover-class="pressed" bindtap="spread"><text>{{words.unfold}}</text></view><text class="hint">{{words.stackHint}}</text></block>
+    <text wx:if="{{stage === 'browse'}}">{{words.exchange}}</text>
+    <block wx:if="{{stage === 'review'}}"><text class="hint">{{back ? words.toFront : words.toBack}}</text>
+      <view class="actions"><view role="button" class="action secondary" hover-class="pressed" aria-disabled="{{saving}}" bindtap="again"><text>{{words.again}}</text></view>
+        <view role="button" class="action primary" hover-class="pressed" aria-disabled="{{saving}}" bindtap="confirm"><text>{{words.accept}}</text></view></view>
+    </block>
+  </view>
+</view>

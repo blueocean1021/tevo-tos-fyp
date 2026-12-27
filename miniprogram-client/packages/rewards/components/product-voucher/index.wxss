@@ -1,0 +1,259 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.voucher {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 43.47826%;
+  color: var(--ink);
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+
+.paper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--paper);
+  -webkit-mask-image: var(--shape);
+  mask-image: var(--shape);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* A 230 × 100 ticket is split into two independent silhouettes. Both share
+   a 5-unit notch radius and 7.5-unit outer radius, including when separated. */
+.paper--main {
+  left: 0;
+  width: 72%;
+  --shape: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20165.6%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M7.5%200H160.6A5%205%200%200%200%20165.6%205V95A5%205%200%200%200%20160.6%20100H7.5A7.5%207.5%200%200%201%200%2092.5V7.5A7.5%207.5%200%200%201%207.5%200Z'/%3E%3C/svg%3E");
+}
+
+.paper--stub {
+  color:var(--ink);
+  right: 0;
+  width: 28%;
+  --shape: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064.4%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M5%200H56.9A7.5%207.5%200%200%201%2064.4%207.5V92.5A7.5%207.5%200%200%201%2056.9%20100H5A5%205%200%200%200%200%2095V5A5%205%200%200%200%205%200Z'/%3E%3C/svg%3E");
+  transform-origin: 5% 90%;
+  transition: transform 240ms ease-out;
+}
+
+.voucher--torn .paper--stub {
+  transform: translate(8%, 3%) rotate(6deg);
+}
+
+.grain {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: .2;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Show the corresponding section of one continuous full-ticket texture. */
+.grain--main { left: 0; width: 138.8889%; }
+.grain--stub { right: 0; width: 357.1429%; }
+
+.printed-arc {
+  position: absolute;
+  right: -9%;
+  bottom: 20%;
+  width: 57%;
+  height: 43%;
+  border: 1px solid transparent;
+  border-bottom-color: var(--muted);
+  border-radius: 50%;
+  transform: rotate(-34deg);
+  opacity: .21;
+  pointer-events: none;
+}
+
+.imprint {
+  position: absolute;
+  left: 7%;
+  top: 10%;
+  display: flex;
+  align-items: center;
+}
+
+.crest {
+  display: block;
+  width: calc(var(--u) * 4.4);
+  height: calc(var(--u) * 5.6);
+  margin-right: calc(var(--u) * 1.2);
+}
+
+.brand-words { display: flex; flex-direction: column; }
+.brand-name {
+  font: 500 calc(var(--u) * 2.2)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: .08em;
+}
+.brand-name-zh {
+  margin-top: calc(var(--u) * .6);
+  color: var(--muted);
+  font-size: calc(var(--u) * 1.42);
+  line-height: 1.1;
+  letter-spacing: .26em;
+}
+
+.mascot {
+  position: absolute;
+  right: 7%;
+  bottom: 28%;
+  width: 21%;
+  height: 33%;
+}
+.titles {
+  position: absolute;
+  left: 7%;
+  bottom: 18%;
+  width: 76%;
+}
+.product-name {
+  display: block;
+  margin-bottom: calc(var(--u) * .65);
+  font-size: calc(var(--u) * 2.9);
+  line-height: 1.15;
+  letter-spacing: .11em;
+}
+.voucher-name-line {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1.08;
+}
+.voucher-name {
+  font-size: calc(var(--u) * 8.1);
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+.voucher-name-en {
+  margin-left: calc(var(--u) * 1.35);
+  font: italic calc(var(--u) * 3.25)/1.1 Baskerville, Georgia, serif;
+}
+.description {
+  display: block;
+  margin-top: calc(var(--u) * .7);
+  color: var(--muted);
+  font-size: calc(var(--u) * 1.9);
+  line-height: 1.2;
+}
+
+.caption {
+  position: absolute;
+  bottom: 7.5%;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.product-name-en {
+  max-width: 64%;
+  font: 500 calc(var(--u) * 1.65)/1.15 Georgia, serif;
+  letter-spacing: .04em;
+}
+.signature {
+  margin-left: calc(var(--u) * 1.2);
+  font: italic calc(var(--u) * 1.75)/1.15 Baskerville, Georgia, serif;
+  white-space: nowrap;
+}
+.signature-art {
+  width: 25%;
+  height: calc(var(--u) * 6);
+  mix-blend-mode: difference;
+  opacity: .78;
+}
+
+.perforation {
+  position: absolute;
+  left: 0;
+  top: 5%;
+  bottom: 5%;
+  border-left: 1px dashed var(--muted);
+  opacity: .64;
+}
+.quantity {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: calc(var(--u) * 3.1);
+  line-height: 1.2;
+}
+.product-image {
+  position: absolute;
+  top: 20%;
+  left: 7%;
+  width: 86%;
+  height: 70%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper--stub { transition: none; }
+}
+
+/* Fine concentric ink lines frame the companion like a small theatre engraving. */
+.engraving {
+  position:absolute; right:5.5%; bottom:24%;
+  width:30%; height:43%;
+  border-radius:49% 51% 46% 54%;
+  transform:rotate(-15deg);
+  background:repeating-radial-gradient(ellipse at 46% 52%,transparent 0 3px,var(--muted) 3.25px 3.85px,transparent 4px 5px);
+  opacity:.27;
+}
+.printed-arc {right:3%;bottom:25%;width:48%;height:28%;opacity:.57;transform:rotate(-19deg)}
+.mascot {right:6.4%;bottom:28.5%;width:28%;height:35%;filter:drop-shadow(1px 2px 1px rgba(40,30,20,.10))}
+.print-guide {position:absolute;left:7%;right:7%;bottom:18%;height:1px;background:var(--muted);opacity:.52}
+.titles {bottom:21.5%}
+.product-name {font-size:calc(var(--u)*2.6);margin-bottom:calc(var(--u)*1.1)}
+.caption {bottom:6.3%;align-items:center}
+.product-name-en {text-transform:uppercase;letter-spacing:.11em;font-size:calc(var(--u)*1.35)}
+.signature-art {width:22%;height:calc(var(--u)*4.6);opacity:.83}
+.product-image {filter:drop-shadow(1px 2px 2px rgba(35,27,23,.13))}
+.dark-paper .crest {filter:invert(1);opacity:.92}
+.dark-paper .signature-art {mix-blend-mode:normal;opacity:.80}
+.paper--stub::before {content:'';position:absolute;inset:0;background:var(--muted);opacity:.055;pointer-events:none}
+
+/* The original card finish has strong grain. Soften its contrast at ticket scale. */
+.grain {filter:contrast(.39) brightness(1.32)}
+
+@import './editions.wxss';
+@import './print-series.wxss';
+@import './tear.wxss';
+
+/* The receipt keeps its quantity at the top and the redemption price below the object. */
+.voucher .product-image {top:18%;height:65%}
+.design-passage .product-image {top:24%;height:59%}
+.voucher .points {position:absolute;left:0;right:0;bottom:5.6%;line-height:1.05;text-align:center;font-size:calc(var(--u)*1.9);letter-spacing:.06em}
+.point-number {font:600 calc(var(--u)*2.95)/1 Georgia,serif;letter-spacing:.015em;margin-right:calc(var(--u)*.15)}
+.design-passage .points {color:#204e6b}
+.design-manuscript .points {color:#f7efd9}
+.voucher[data-group="food"].design-atlas .product-name {font-size:calc(var(--u)*3.12);letter-spacing:0}
+.voucher[data-group="food"].design-atlas .print-guide {bottom:50%}
+.voucher[data-group="food"].design-showprint .product-name {font-size:calc(var(--u)*4.1)}
+.voucher[data-group="food"].design-theatre .product-name {font-size:calc(var(--u)*4.0);letter-spacing:.045em}
+.voucher[data-group="food"].design-bookplate .product-name {font-size:calc(var(--u)*3.7);letter-spacing:.09em}
+.voucher[data-group="food"].design-bookplate .name-part,.voucher[data-group="food"].design-passage .name-part {display:block}
+.voucher[data-group="food"].design-passage .product-name {font-size:calc(var(--u)*3);line-height:1.12;top:53%}
+.voucher[data-group="food"].design-manuscript .product-name {font-size:calc(var(--u)*3.42);letter-spacing:.02em}
+.voucher[data-group="food"] {--pass-stub:var(--paper);--show-stock:var(--paper)}
+
+/* A pale slip keeps the transparent pedestal and the dark bowl legible on the frost edition. */
+.voucher[data-product="xuanshuang"].design-atlas .paper--stub,
+.voucher[data-product="xuanshuang"].design-bookplate .paper--stub,
+.voucher[data-product="xuanshuang"].design-theatre .paper--stub {
+  background-color:#D7E3DA;color:#243E43;--muted:rgba(36,62,67,.58);
+}
+
+@import './english.wxss';
+@import './polish.wxss';

@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "reward-panel": "/packages/rewards/panel/index"
+  },
+  "componentPlaceholder": {
+    "reward-panel": "view"
+  }
+}

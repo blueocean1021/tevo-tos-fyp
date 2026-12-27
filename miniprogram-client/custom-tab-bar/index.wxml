@@ -1,0 +1,14 @@
+<view class="tabbar {{motionReady ? 'liquid-ready' : ''}} {{(hidden || hiddenBar) ? 'tabbar-hidden' : ''}} {{noSelection ? 'tabbar-empty' : ''}}" aria-hidden="{{hidden || hiddenBar}}" style="--tab-active-grow:{{activeWeight}}">
+  <view class="tabbar-track" role="navigation" aria-label="Tévo">
+    <!-- One persistent liquid pill; the original labelled capsule remains the static fallback. -->
+    <view class="tab-indicator-slot" aria-hidden="true" style="width:{{slotWidth * activeWeight}}%;transform:translate3d({{selectedSlot * 100 / activeWeight}}%,0,0)">
+      <view class="tab-indicator"></view>
+    </view>
+    <canvas type="2d" class="liquid-canvas" aria-hidden="true"></canvas>
+    <view class="motion-preference" aria-hidden="true"></view>
+    <button wx:if="{{!loginPilot || item.key !== 'shop'}}" class="tab {{selected === index ? 'tab-selected' : ''}}" hover-class="tab-pressed" hover-stay-time="90" aria-label="{{item.text}}" aria-selected="{{selected === index}}" wx:for="{{list}}" wx:key="key" data-i="{{index}}" bindtap="onTap">
+      <view class="tab-icon-seat"><view class="ti ti-{{item.key}}{{selected===index ? '-on' : ''}}"></view></view>
+      <text class="tt {{selected===index ? 'on' : ''}}" aria-hidden="{{selected !== index}}">{{item.text}}</text>
+    </button>
+  </view>
+</view>

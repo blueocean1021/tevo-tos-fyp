@@ -1,0 +1,305 @@
+<wxs src="../../utils/product-sheet.wxs" module="sheetMotion" />
+<view class="tab-page-motion {{pageMotion}} page">
+  <view class="top {{searchOpen ? 'searching' : ''}}">
+    <view class="brand">Tévo</view>
+    <view wx:if="{{!loginPilot && !paymentPilot && !takeawayMode}}" class="table-chip" bindtap="goPickTable">{{table ? table.label : (scannedTableLabel || t.menu_pick_table)}}</view>
+    <view wx:if="{{!loginPilot && !paymentPilot && takeawayMode && !searchOpen}}" class="table-chip takeaway-chip" aria-label="{{t.takeaway_mode}}">{{t.takeaway_mode}}</view>
+    <view wx:if="{{!loginPilot && !paymentPilot && !searchOpen}}" class="groupon-chip {{grouponCount ? 'has-coupon' : ''}}" bindtap="openGrouponPanel" role="button" aria-label="{{lang === 'en' ? 'Verify groupon coupon' : '团购验券'}}">{{lang === 'en' ? (grouponCount ? 'Groupon · ' + grouponCount : 'Groupon') : (grouponCount ? '团购验券 · ' + grouponCount : '团购验券')}}</view>
+    <view class="search-track"><input wx:if="{{searchOpen}}" class="search-input" value="{{searchQuery}}" placeholder="{{t.menu_search_placeholder}}" placeholder-class="search-placeholder" focus="{{searchFocus}}" maxlength="64" confirm-type="search" bindinput="onSearchInput" bindconfirm="onSearchConfirm" aria-label="{{t.menu_search}}"/><view wx:if="{{searchOpen && searchQuery}}" class="search-clear" bindtap="clearSearch" role="button" aria-label="{{t.menu_search_clear}}">×</view></view>
+    <view class="search-trigger" bindtap="openSearch" role="button" aria-label="{{t.menu_search}}"><view class="ic ic-search"></view></view>
+    <view class="search-cancel" bindtap="closeSearch" role="button" aria-hidden="{{!searchOpen}}">{{t.cancel}}</view>
+  </view>
+  <view wx:if="{{takeawayNotice}}" class="takeaway-notice">{{takeawayNotice}}</view>
+  <view wx:if="{{searchActive && !loading && !loadError}}" class="search-summary">{{lang === 'en' ? searchCount + ' results' : '找到 ' + searchCount + ' 道菜品'}}</view>
+
+  <view wx:if="{{!searchOpen && activeMenuNotice && !menuNoticeDismissed}}" class="menu-ann-bar press" hover-class="press-hover" hover-stay-time="70" bindtap="onMenuNoticeTap" role="button">
+    <text class="menu-ann-badge">{{activeMenuNotice.badge || (lang === 'en' ? 'Notice' : '公告')}}</text>
+    <text class="menu-ann-text">{{lang === 'en' && activeMenuNotice.title_en ? activeMenuNotice.title_en : activeMenuNotice.title}}</text>
+    <text wx:if="{{activeMenuNotice.body || activeMenuNotice.action === 'shop'}}" class="menu-ann-arrow">›</text>
+    <view class="menu-ann-dismiss" catchtap="dismissMenuNotice" role="button" aria-label="{{lang === 'en' ? 'Dismiss notice' : '关闭公告条'}}">×</view>
+  </view>
+
+  <view wx:if="{{!cartSyncing && fulfillmentNotice}}" class="{{draftPending ? 'menu-draft-note' : 'menu-preview-note'}}">
+    <view>{{displayCopy.fulfillmentNotice}}</view>
+    <view wx:if="{{draftPending}}">
+      <button size="mini" disabled="{{cartSyncing}}" data-action="retry" bindtap="onDraftAction">{{lang === 'en' ? 'Retry sync' : '重试同步'}}</button>
+      <button size="mini" disabled="{{cartSyncing}}" data-action="discard" bindtap="onDraftAction">{{lang === 'en' ? 'Remove unsynced selections' : '移除未同步预选'}}</button>
+    </view>
+  </view>
+  <!-- 同桌多人：本桌任何人都能看到这张桌点了什么、谁点的、付没付 -->
+  <view wx:if="{{!loginPilot && !singleOrderOnly && table && roundBar && !takeawayMode}}" class="round-bar press" hover-class="press-hover" hover-stay-time="80" bindtap="goTableTab">
+    <text class="rb-t">{{roundBar}}</text><text class="rb-go">{{t.tt_title}} ›</text>
+  </view>
+
+  <!-- 桌台服务入口暂时隐藏；保留扫码桌台及订单关联。 -->
+
+  <view wx:if="{{refreshError}}" class="menu-preview-note" bindtap="retryMenu" role="button">{{t.menu_refresh_failed}}</view>
+
+  <view wx:if="{{loading || loadError || !categories.length}}" class="menu-state">
+    <view class="menu-state-mark">Tévo</view>
+    <view class="menu-state-title">{{loading ? t.menu_loading : (loadError ? t.menu_load_fail : t.menu_empty)}}</view>
+    <view class="menu-state-desc">{{loading ? t.menu_loading_hint : (loadError ? t.menu_retry_hint : t.menu_empty_hint)}}</view>
+    <button wx:if="{{!loading}}" class="menu-retry" hover-class="press-hover" bindtap="onBrowseMenu">{{t.menu_retry}}</button>
+  </view>
+  <view wx:elif="{{searchActive && !searchCount}}" class="menu-state">
+    <view class="menu-state-title">{{t.menu_search_empty}}</view>
+    <view class="menu-state-desc">{{t.menu_search_hint}}</view>
+    <button class="menu-retry" bindtap="clearSearch">{{t.menu_search_all}}</button>
+  </view>
+  <view wx:else class="tab-motion-content body">
+    <scroll-view class="rail" scroll-y scroll-into-view="{{railTo}}" scroll-with-animation>
+      <view wx:for="{{searchActive ? searchCategories : categories}}" wx:key="id" id="rail-{{item.id}}"
+            class="rcat {{activeCat===item.id ? 'on' : ''}} {{lang==='en' ? 'rcat-en' : ''}}"
+            data-id="{{item.id}}" bindtap="onCatTap">
+        <text wx:if="{{item.isNew}}" class="newtag">NEW</text>
+        <text class="rcat-t">{{item.short}}</text>
+      </view>
+      <view class="rail-pad"></view>
+    </scroll-view>
+
+    <scroll-view class="prods" scroll-y scroll-into-view="{{scrollTo}}" scroll-with-animation bindscroll="onProdsScroll">
+      <view wx:for="{{searchActive ? searchCategories : categories}}" wx:key="id" wx:for-item="cat" id="cat-{{cat.id}}" class="catsec">
+        <view class="catsec-head">
+          <text class="catsec-cn">{{cat.name}}</text>
+          <text class="catsec-en">{{cat.en}}</text>
+        </view>
+        <view class="plist">
+          <block wx:for="{{cat.items}}" wx:key="id" wx:for-item="it">
+          <view wx:if="{{it.subcategoryTitle}}" class="menu-subcategory">
+            <text class="menu-subcategory-title">{{it.subcategoryTitle}}</text>
+            <text class="menu-subcategory-subtitle">{{it.subcategorySubtitle}}</text>
+          </view>
+          <view id="pc-{{it.id}}"
+                class="prow fade-in {{(!it.soldOut && (it.previewReadonly || it.is_available)) ? '' : 'sold'}}"
+                hover-class="prow-hover" hover-stay-time="80"
+                data-pid="{{it.id}}" bindtap="openSheet">
+            <image wx:if="{{it.img && !it.imageFailed}}" class="prow-img" src="{{it.img}}" data-pid="{{it.id}}" data-src="{{it.img}}" data-generation="{{it.imageGeneration}}" binderror="onImageError" mode="aspectFit" lazy-load></image>
+            <view wx:elif="{{it.imageFailed}}" class="prow-img menu-image-placeholder" data-pid="{{it.id}}" catchtap="retryImage" role="button">{{t.menu_image_retry}}</view>
+            <view wx:else class="prow-img menu-image-placeholder">{{t.menu_image_pending}}</view>
+            <view class="prow-main">
+              <view class="prow-name">{{it.name}}</view>
+              <view wx:if="{{it.en}}" class="prow-en">{{it.en}}</view>
+              <view wx:if="{{it.tags.length}}" class="prow-tags">
+                <text wx:for="{{it.tags}}" wx:key="t" wx:for-item="tg" class="ptag {{tg.k}}">{{tg.t}}</text>
+              </view>
+              <view wx:if="{{it.servingVolumeMl}}" class="prow-desc">{{it.servingVolumeMl}} ml</view>
+              <view wx:if="{{it.desc}}" class="prow-desc">{{it.desc}}</view>
+              <view class="prow-bot">
+                <view class="prow-prices">
+                  <view wx:if="{{it.portionOptions.length}}" class="portion-prices">
+                    <text wx:for="{{it.portionOptions}}" wx:key="id" wx:for-item="portion" class="portion-price">{{portion.label}} <text class="currency-symbol">¥</text>{{portion.price}}</text>
+                  </view>
+                  <view wx:else class="prow-price-row">
+                    <text class="prow-price"><text class="currency-symbol">¥</text>{{it.price}}<text wx:if="{{it.unitLabel}}" class="price-unit"> / {{it.unitLabel}}</text></text>
+                    <text wx:if="{{it.origPrice}}" class="prow-orig"><text class="currency-symbol">¥</text>{{it.origPrice}}</text>
+                  </view>
+                  <text wx:if="{{it.mprice}}" class="prow-mprice">{{t.member_price_tag}} <text class="currency-symbol">¥</text>{{it.mprice}}</text>
+                </view>
+                <view wx:if="{{it.is_available && !it.soldOut && (it.orderable !== false || it.draftSelectable)}}" class="prow-add {{it.modifiers.length ? 'spec' : 'plus'}}">{{it.modifiers.length ? t.menu_spec : '+'}}</view>
+                <text wx:else class="prow-sold">{{it.soldOut ? t.menu_soldout_today : (it.previewReadonly ? t.menu_preview_readonly : t.menu_unpublished)}}</text>
+              </view>
+            </view>
+          </view>
+          </block>
+        </view>
+      </view>
+      <view class="pad"></view>
+    </scroll-view>
+  </view>
+
+  <!-- One anchored cart grows upward into selection and downward into checkout. -->
+  <view wx:if="{{cartPanelOpen || cartWalletOpen || grouponPanelOpen}}" class="cart-backdrop" catchtap="dismissCartDock" catchtouchmove="noop"></view>
+  <view wx:if="{{!loginPilot && voucherBubble.mounted && !cartPanelOpen && !cartWalletOpen && !grouponPanelOpen && !showSheet && !searchOpen && !cartHidden}}" class="voucher-cart-bubble {{voucherBubble.visible ? 'is-visible' : ''}}" hover-class="voucher-cart-bubble--pressed" hover-stay-time="70" bindtap="onVoucherBubbleTap" role="button" aria-label="{{voucherBubble.alt}}">
+    <image class="voucher-cart-bubble-img" src="{{voucherBubble.src}}" mode="aspectFit" />
+  </view>
+  <view wx:if="{{!loginPilot}}" class="cartdock {{cartHidden && !cartPanelOpen && !cartWalletOpen && !grouponPanelOpen ? 'collapsed' : ''}} {{cartPanelOpen ? 'expanded' : ''}} {{cartWalletOpen || grouponPanelOpen ? 'wallet-expanded' : ''}} {{inlineCheckout || takeawayCheckout ? 'checkout-mode' : ''}} {{cartCount || grouponCount ? 'filled' : ''}}">
+    <takeaway-checkout wx:if="{{takeawayCheckout}}" collapsed="{{!cartPanelOpen}}" bind:busy="onInlineBusy" bind:back="onTakeawayBack" bind:close="closeCartPanel" bind:reselectgroupon="onReselectGrouponFromCheckout" bind:addgroupon="openGrouponPanel"/>
+    <cart-checkout wx:elif="{{inlineCheckout}}" query="{{checkoutQuery}}" collapsed="{{!cartPanelOpen}}" foreground="{{active && foreground}}" bind:busy="onInlineBusy" bind:back="onInlineBack" bind:close="closeCartPanel" bind:reselectgroupon="onReselectGrouponFromCheckout" bind:addgroupon="openGrouponPanel"/>
+    <block wx:else>
+      <view class="cart-upper-slot {{grouponPanelMounted ? 'is-groupon-slot' : (cartWalletMounted ? 'is-wallet-slot' : '')}}">
+      <view class="cart-panel-upper {{cartWalletMounted || grouponPanelMounted ? 'is-wallet-upper' : ''}}" aria-hidden="{{!cartPanelOpen && !cartWalletOpen && !grouponPanelOpen}}">
+        <block wx:if="{{grouponPanelMounted}}">
+          <groupon-panel id="menu-groupon-panel" class="cart-groupon-panel" lang="{{lang}}" takeawayMode="{{takeawayMode}}" tableLabel="{{takeawayMode ? t.takeaway_mode : (table ? table.label : (scannedTableLabel || ''))}}" attachedCoupons="{{grouponCoupons}}" editCode="{{grouponEditCode}}" origin="{{grouponOrigin}}" bind:attached="onGrouponAttached" bind:close="closeGrouponPanel"/>
+        </block>
+        <block wx:else>
+        <view class="panel-handle-row"><button class="panel-dismiss" disabled="{{checkoutNavigating}}" bindtap="dismissCartDock" aria-label="{{cartWalletMounted ? (lang === 'en' ? 'Collapse vouchers' : '收起券包') : (lang === 'en' ? 'Collapse cart' : '收起购物车')}}"><view class="panel-grip"></view></button></view>
+        <block wx:if="{{cartWalletMounted}}">
+          <view class="cart-wallet-body"><reward-panel id="menu-cart-wallet" class="cart-wallet-panel" embedded="{{true}}" lang="{{lang}}" bindusevoucher="onCartVoucherUse" bindclose="closeCartWallet"/></view>
+        </block>
+        <block wx:else>
+          <view class="panel-heading panel-heading-cart"><text>{{takeawayMode ? t.takeaway_items_title : (lang === 'en' ? 'Your selection' : '这一餐，慢慢选。')}}</text><button class="panel-clear {{cartSyncing || checkoutNavigating || (!cartCount && !grouponCount) ? 'is-disabled' : ''}}" disabled="{{cartSyncing || checkoutNavigating || (!cartCount && !grouponCount)}}" bindtap="onPanelClear">{{lang === 'en' ? 'Clear' : '清空'}}</button></view>
+          <scroll-view scroll-y class="panel-list">
+            <view wx:for="{{grouponCoupons}}" wx:key="coupon_code" class="panel-product panel-groupon-card {{item.editable ? 'is-editable' : ''}}" data-code="{{item.coupon_code}}" bindtap="{{item.editable ? 'onReselectGroupon' : ''}}">
+              <view class="panel-image panel-groupon-badge">团购</view>
+              <view class="panel-copy">
+                <view class="panel-name">{{item.title}}</view>
+                <view class="panel-mod">{{item.summary}}</view>
+                <view class="panel-product-bottom">
+                  <text class="panel-price panel-groupon-pts">{{lang === 'en' ? ('Est. +' + item.estimated_points + ' pts') : ('预计得 ' + item.estimated_points + ' 积分')}}</text>
+                  <view class="panel-groupon-remove {{cartSyncing || checkoutNavigating ? 'is-disabled' : ''}}" data-code="{{item.coupon_code}}" catchtap="onDetachGroupon" role="button" aria-label="{{lang === 'en' ? 'Remove coupon' : '移除团购券'}}"><view class="panel-step-symbol"></view></view>
+                </view>
+              </view>
+            </view>
+            <view wx:for="{{panelItems}}" wx:key="key" class="panel-product">
+              <image wx:if="{{item.img}}" class="panel-image" src="{{item.img}}" mode="aspectFit"/><view wx:else class="panel-image panel-placeholder">TÉVO</view>
+              <view class="panel-copy"><view class="panel-name">{{item.name}}</view><view wx:if="{{item.modText}}" class="panel-mod">{{item.modText}}</view><view class="panel-product-bottom"><text class="panel-price">{{item.priceText}}<text wx:if="{{item.unitText}}" class="panel-unit"> / {{item.unitText}}</text></text><view class="panel-stepper"><button class="panel-step-button {{cartSyncing || checkoutNavigating ? 'is-disabled' : ''}}" disabled="{{cartSyncing || checkoutNavigating}}" data-key="{{item.key}}" data-delta="-1" bindtap="onPanelQuantity" aria-label="{{lang === 'en' ? 'Decrease ' + item.name : '减少' + item.name}}"><view class="panel-step-symbol"></view></button><text class="panel-quantity">{{item.qty}}</text><button class="panel-step-button panel-step-plus {{cartSyncing || checkoutNavigating ? 'is-disabled' : ''}}" disabled="{{cartSyncing || checkoutNavigating}}" data-key="{{item.key}}" data-delta="1" bindtap="onPanelQuantity" aria-label="{{lang === 'en' ? 'Increase ' + item.name : '增加' + item.name}}"><view class="panel-step-symbol panel-step-symbol-plus"></view></button></view></view></view>
+            </view>
+            <view wx:if="{{!panelItems.length && !grouponCoupons.length}}" class="panel-empty">{{t.menu_cart_empty_hint}}</view>
+          </scroll-view>
+        </block>
+        </block>
+      </view>
+      </view>
+      <view class="cartbar {{cartCount || grouponCount ? '' : 'empty'}} {{cartPulse ? 'pulse' : ''}}" bindtap="toggleCartPanel" role="button" aria-label="{{cartCount || grouponCount ? t.menu_go_cart : t.menu_cart_empty_hint}}">
+        <view class="cb-ic ic ic-bag-w" id="cartIcon"></view><text wx:if="{{cartCount || grouponCount}}" class="cb-badge">{{cartCount + grouponCount}}</text>
+        <text wx:if="{{cartCount || grouponCount}}" class="cb-total">{{cartCount + grouponCount}} {{t.menu_items_unit}} · {{cartTotal}}</text><text wx:else class="cb-hint">{{cartWalletOpen ? (lang === 'en' ? 'My vouchers' : '我的券包') : (grouponPanelOpen ? (lang === 'en' ? 'Groupon verify' : '团购验券') : (loading ? t.menu_loading : ((loadError || !categories.length) ? t.menu_retry : t.menu_cart_empty_hint)))}}</text><text class="cb-arrow">{{(cartPanelOpen || cartWalletOpen || grouponPanelOpen) ? '⌄' : '↑'}}</text>
+      </view>
+      <view class="cart-footer-slot">
+      <view class="cart-panel-footer" aria-hidden="{{!cartPanelOpen}}"><view class="panel-footer-row"><view><view class="panel-estimate">{{takeawayMode ? t.takeaway_payable : (lang === 'en' ? 'Estimated total' : '预估合计')}}</view><view class="panel-total">{{cartTotal}}</view></view>
+        <button class="panel-primary {{cartSyncing || checkoutNavigating || (!cartCount && !grouponCount) ? 'is-disabled' : ''}}" disabled="{{cartSyncing || checkoutNavigating || (!cartCount && !grouponCount)}}" bindtap="panelCheckout">{{cartSyncing ? (lang === 'en' ? 'Syncing…' : '同步中…') : (lang === 'en' ? 'Check out' : '去结算')}} ↗</button>
+      </view><view class="panel-fine">{{lang === 'en' ? 'Final prices and discounts confirmed at checkout' : '实际金额与优惠，以结算核对结果为准'}}</view></view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加入购物车：商品弧线飞入 -->
+  <view wx:if="{{fly.show}}" class="fly-wrap" style="left:{{fly.x0}}px; top:{{fly.y0}}px; transform:translateX({{fly.dx}}px); transition:{{fly.move ? 'transform .62s linear' : 'none'}}">
+    <image class="fly-img" src="{{fly.img}}" mode="aspectFill"
+      style="transform:translateY({{fly.dy}}px) scale({{fly.move ? '0.2' : (fly.pop ? '1' : '0.3')}}); opacity:{{fly.move ? '0' : '1'}}; transition:{{fly.move ? 'transform .62s cubic-bezier(.55,0,.9,.45), opacity .62s ease-in' : 'transform .26s cubic-bezier(.2,1.5,.4,1)'}}"></image>
+  </view>
+
+  <!-- 规格弹层 -->
+  <view wx:if="{{showSheet}}" class="mask {{sheetIn ? 'maskon' : ''}}" bindtap="closeSheet">
+    <view class="sheet {{sheetMorphEnabled ? 'sheet--morph' : 'sheet--static'}} {{sheetIn ? 'sheeton' : ''}}" catchtap="noop">
+      <view class="sheet-top-actions">
+        <view class="sheet-action-btn sheet-close" catchtap="closeSheet" role="button" aria-label="{{t.recommend_close}}"><view class="sheet-ic-down"></view></view>
+      </view>
+      <view class="sheet-morph-header js-sheet-header">
+        <view class="sheet-header-clip">
+          <view class="sheet-header-bg js-sheet-header-bg"><view class="sheet-header-line js-sheet-header-line"></view></view>
+        </view>
+        <view class="sheet-hero js-sheet-hero {{sheetImageFailed || !sheetMorphEnabled ? 'is-interactive' : ''}} {{!sheetMorphEnabled && (sheetStaticUnframed || sheetImageFailed || !sheetImage) ? 'is-unframed' : ''}}" catchtap="{{!sheetMorphEnabled ? 'previewImg' : ''}}">
+          <sheet-cutout-img wx:if="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 1 && !sheetCutoutFailed}}" class="sheet-img" sku-id="{{sheetCutoutId}}" bind:cutoutload="onSheetCutoutLoad" bind:cutouterror="onSheetCutoutError"></sheet-cutout-img>
+          <sheet-cutout-food wx:elif="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 2 && !sheetCutoutFailed}}" class="sheet-img" sku-id="{{sheetCutoutId}}" bind:cutoutload="onSheetCutoutLoad" bind:cutouterror="onSheetCutoutError"></sheet-cutout-food>
+          <sheet-cutout-coffee wx:elif="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 3 && !sheetCutoutFailed}}" class="sheet-img" sku-id="{{sheetCutoutId}}" bind:cutoutload="onSheetCutoutLoad" bind:cutouterror="onSheetCutoutError"></sheet-cutout-coffee>
+          <image wx:elif="{{sheetImage && !sheetImageFailed}}" class="sheet-img" src="{{sheetImage}}" data-src="{{sheetImage}}" data-attempt="{{sheetImageAttempt}}" binderror="onCardImageError" mode="{{sheetImageMode || 'aspectFit'}}"></image>
+          <view wx:elif="{{sheetImageFailed}}" class="sheet-img menu-image-placeholder" catchtap="retryCardImage" role="button">{{t.menu_image_retry}}</view>
+          <view wx:else class="sheet-img menu-image-placeholder">{{t.menu_image_pending}}</view>
+          <view wx:if="{{(sheetMorphEnabled && sheetCutoutId && !sheetCutoutFailed) || (sheetImage && !sheetImageFailed)}}" class="sheet-zoom js-sheet-zoom">{{t.sheet_zoom}}</view>
+        </view>
+        <view class="sheet-title-block js-sheet-title">
+          <view class="sname">{{sheetItem.name}}</view>
+          <view wx:if="{{sheetItem.en}}" class="sen">{{sheetItem.en}}</view>
+        </view>
+      </view>
+      <scroll-view class="sheet-body" scroll-y enhanced="{{true}}" bounces="{{true}}" show-scrollbar="{{false}}" scroll-top="{{sheetScrollTop}}" scroll-with-animation="{{sheetScrollAnim}}" data-win-width="{{sheetWinWidth}}" data-open-gen="{{sheetOpenGen}}" data-morph-enabled="{{sheetMorphEnabled ? '1' : '0'}}" change:data-open-gen="{{sheetMotion.resetOnGen}}" bindscroll="{{sheetMotion.onScroll}}" bindtouchstart="onSheetTouchStart">
+        <view class="sheet-first-fold">
+          <view class="sheet-scroll-spacer"><view wx:if="{{sheetMorphEnabled}}" class="sheet-hero-hit" bindtap="previewImg"></view></view>
+          <view wx:if="{{sheetItem.cardImages.length > 1}}" class="card-image-tabs js-sheet-card-tabs">
+            <view wx:for="{{sheetItem.cardImages}}" wx:key="url" class="card-image-tab {{sheetImageIndex === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectCardImage">{{item.kind === 'menu_card_front' ? t.menu_card_front : t.menu_card_back}}</view>
+          </view>
+          <view wx:if="{{sheetHasIngBlock}}" class="sheet-ing-block">
+            <view class="sheet-ing-label">{{t.sheet_ingredients_label}}</view>
+            <view wx:if="{{!sheetDescExpanded}}" class="sheet-ing-summary">{{sheetSummaryText}}</view>
+            <view wx:else class="sheet-ing-expanded">
+              <view wx:if="{{sheetItem.flavorFamily}}" class="product-family">{{sheetItem.flavorFamily}}</view>
+              <view wx:if="{{sheetItem.tastingNotes.length}}" class="product-tasting-notes">
+                <view wx:for="{{sheetItem.tastingNotes}}" wx:key="label" class="product-note-row"><text class="product-note-label">{{item.label}}：</text><text class="product-note-value">{{item.value}}</text></view>
+              </view>
+              <view wx:elif="{{sheetItem.desc}}" class="product-flavor">
+                <view class="product-flavor-text">{{sheetItem.desc}}</view>
+              </view>
+              <view wx:if="{{sheetItem.story}}" class="sstory">{{sheetItem.story}}</view>
+            </view>
+            <view wx:if="{{sheetDescCollapsible}}" class="sheet-ing-toggle" catchtap="toggleSheetDesc" role="button">
+              <text>{{sheetDescExpanded ? t.sheet_collapse : t.sheet_expand}}</text>
+              <view class="sheet-ic-chev {{sheetDescExpanded ? 'is-up' : ''}}"></view>
+            </view>
+          </view>
+        </view>
+        <view class="sheet-options-stage">
+          <view class="sheet-qty-row">
+            <view class="sheet-qty-label">{{t.sheet_qty}}</view>
+            <view class="sstepper">
+              <view class="ssbtn ssbtn-minus {{adding || qty <= 1 ? 'is-disabled' : ''}}" catchtap="minus" role="button">－</view>
+              <view class="ssnum">{{qty}}</view>
+              <view class="ssbtn ssbtn-plus {{adding || paymentPilot ? 'is-disabled' : ''}}" catchtap="plus" role="button">＋</view>
+            </view>
+          </view>
+          <block wx:if="{{sheetMorphEnabled}}">
+            <view wx:for="{{sheetItem.modifiers}}" wx:key="id" wx:for-item="g" class="sgroup">
+              <view class="sglabel">{{g.name}}<text wx:if="{{g.required || g.type==='single'}}" class="sgreq"><text class="sgreq-star">*</text>{{t.sheet_required}}</text><text wx:elif="{{g.type==='multi'}}" class="sgm">{{t.sheet_multi}}</text></view>
+              <view class="schips">
+                <view wx:for="{{g.options}}" wx:key="id" wx:for-item="o"
+                      class="schip {{selectedMap[o.id] ? 'on' : ''}}"
+                      data-group="{{g.id}}" data-option="{{o.id}}" data-type="{{g.type}}" bindtap="onOptionTap">
+                  {{o.name}}<text wx:if="{{o.price>0}}"> +¥{{o.price}}</text>
+                </view>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{sheetItem.takeawayNotice || sheetItem.servingVolumeMl}}" class="sheet-notes-grid">
+            <view wx:if="{{sheetItem.takeawayNotice}}" class="sheet-note-card {{sheetItem.takeawayNotice === 'unavailable' ? 'is-restricted' : ''}}">{{sheetItem.takeawayNotice === 'unavailable' ? t.sheet_takeaway_unavailable : t.sheet_takeaway_discouraged}}</view>
+            <view wx:if="{{sheetItem.servingVolumeMl}}" class="sheet-note-card">{{t.sheet_serving_tip}}{{sheetItem.servingVolumeMl}} ml</view>
+          </view>
+          <view style="height:40rpx"></view>
+        </view>
+      </scroll-view>
+      <view wx:if="{{sheetHasMoreBelow}}" class="sheet-swipe-float js-sheet-swipe-hint" catchtap="scrollSheetToSpecs" role="button">
+        <text>{{t.sheet_swipe_more}}</text>
+        <view class="sheet-ic-chev is-up"></view>
+      </view>
+      <view class="sheet-foot">
+        <view class="sheet-foot-price">
+          <view class="sprice"><text class="currency-symbol">¥</text>{{sheetPrice}}<text wx:if="{{sheetItem.unitLabel && qty === 1}}" class="price-unit"> / {{sheetItem.unitLabel}}</text></view>
+          <view wx:if="{{sheetSelectedSummary}}" class="sselected-sub">{{sheetSelectedSummary}}</view>
+          <view wx:if="{{sheetItem.mprice}}" class="smprice">{{t.member_price_tag}} <text class="currency-symbol">¥</text>{{sheetItem.mprice}}</view>
+        </view>
+        <view wx:if="{{(sheetItem.orderable !== false || sheetItem.draftSelectable) && sheetItem.is_available && !sheetItem.soldOut}}" class="saddbtn press" aria-disabled="{{adding}}" hover-class="press-hover" catchtap="confirmAdd"><view class="ic ic-bag-w sheet-bag-ic"></view><text>{{adding ? t.recommend_adding : t.sheet_add}}</text></view>
+        <view wx:else class="saddbtn menu-preview-disabled">{{t.menu_preview_readonly}}</view>
+      </view>
+    </view>
+  </view>
+
+  <login-popup show="{{showLogin}}" title="{{t.login_popup_title || ''}}" subtitle="{{t.login_popup_sub || ''}}"
+    bind:success="onLoginOk" bind:close="onLoginClose"></login-popup>
+
+  <!-- 全屏大图（自建，支持本地图 + 双指缩放） -->
+  <view wx:if="{{showBig}}" class="bigmask">
+    <movable-area class="big-area" scale-area>
+      <movable-view class="big-mv" direction="all" scale scale-min="1" scale-max="4" scale-value="1" out-of-bounds damping="50">
+        <sheet-cutout-img wx:if="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 1 && !sheetCutoutFailed}}" class="big-img" sku-id="{{sheetCutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig"></sheet-cutout-img>
+        <sheet-cutout-food wx:elif="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 2 && !sheetCutoutFailed}}" class="big-img" sku-id="{{sheetCutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig"></sheet-cutout-food>
+        <sheet-cutout-coffee wx:elif="{{sheetMorphEnabled && sheetCutoutId && sheetCutoutPkg === 3 && !sheetCutoutFailed}}" class="big-img" sku-id="{{sheetCutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig"></sheet-cutout-coffee>
+        <image wx:else class="big-img" src="{{bigImg}}" mode="aspectFit" catchtap="closeBig"></image>
+      </movable-view>
+    </movable-area>
+    <view class="big-close" catchtap="closeBig">✕</view>
+    <view class="big-tip">{{t.big_tip}}</view>
+  </view>
+
+  <view wx:if="{{menuNoticeDetail}}" class="menu-ann-mask" catchtap="closeMenuNoticeDetail">
+    <view class="menu-ann-dialog" catchtap="noop">
+      <view class="menu-ann-dialog-head">
+        <text class="menu-ann-dialog-brand">TÉVO LOUNGE</text>
+        <text wx:if="{{menuNoticeDetail.badge}}" class="menu-ann-badge">{{menuNoticeDetail.badge}}</text>
+      </view>
+      <view class="menu-ann-dialog-title">{{lang === 'en' && menuNoticeDetail.title_en ? menuNoticeDetail.title_en : menuNoticeDetail.title}}</view>
+      <scroll-view wx:if="{{menuNoticeDetail.body || menuNoticeDetail.body_en}}" class="menu-ann-dialog-scroll" scroll-y>
+        <text class="menu-ann-dialog-body">{{lang === 'en' && menuNoticeDetail.body_en ? menuNoticeDetail.body_en : menuNoticeDetail.body}}</text>
+        <text wx:if="{{lang !== 'en' && menuNoticeDetail.body_en}}" class="menu-ann-dialog-body-en">{{menuNoticeDetail.body_en}}</text>
+      </scroll-view>
+      <view class="menu-ann-dialog-foot">
+        <button wx:if="{{menuNoticeDetail.action === 'shop'}}" size="mini" class="menu-ann-dialog-cta" hover-class="press-hover" bindtap="onMenuNoticeAction">{{menuNoticeDetail.action_label || (lang === 'en' ? 'Go to Points Shop' : '前往积分商城')}}</button>
+        <button size="mini" class="menu-ann-dialog-close" hover-class="press-hover" bindtap="closeMenuNoticeDetail">{{lang === 'en' ? 'Got it' : '知道了'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <enter-intro show="{{showIntro}}" label="{{introLabel}}" bind:done="onIntroDone"></enter-intro>
+  <view class="sheet-cutout-warmup" aria-hidden="true">
+    <sheet-cutout-img></sheet-cutout-img>
+    <sheet-cutout-food></sheet-cutout-food>
+    <sheet-cutout-coffee></sheet-cutout-coffee>
+  </view>
+</view>

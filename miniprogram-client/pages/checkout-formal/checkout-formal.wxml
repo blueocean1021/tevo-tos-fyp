@@ -1,0 +1,107 @@
+<view class="page-motion {{pageMotion}} page {{receiptView ? 'receipt-page' : ''}} {{receiptView && receipt ? 'receipt-joined' : ''}}">
+  <view wx:if="{{!receiptView || !receipt}}" class="order-header">
+    <view class="order-eyebrow">TÉVO</view>
+    <view class="title">{{receiptView ? (lang === 'en' ? 'Order details' : '订单详情') : pending ? (displayCopy.customerTitle || (lang === 'en' ? 'Confirming your order' : '正在确认订单')) : (lang === 'en' ? 'Order confirmation' : '确认订单')}}</view>
+    <view wx:if="{{customerHint && pending}}" class="subtitle">{{displayCopy.customerHint}}</view>
+    <view wx:elif="{{!pending && fulfillmentChosen}}" class="subtitle">{{takeaway ? (lang === 'en' ? 'Takeaway' : '打包带走') : ((lang === 'en' ? 'Dine in · ' : '堂食 · ') + (table.label || (lang === 'en' ? 'Checking your table' : '正在核对桌号')))}}</view>
+  </view>
+  <view wx:if="{{receiptView && !receipt && !error}}" class="receipt-loading" aria-role="status">{{lang === 'en' ? 'Loading order details' : '正在加载订单详情'}}</view>
+  <view wx:elif="{{!enabled && !pending}}" class="notice">{{lang === 'en' ? 'Ordering is currently unavailable. Please return to the menu.' : '暂未开放下单，请返回菜单。'}}</view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="error {{quoteBlocked ? 'gate-notice' : ''}}" aria-role="alert">{{displayCopy.error}}</view>
+    <view wx:if="{{basketNotice}}" class="notice">{{displayCopy.basketNotice}}</view>
+    <view wx:if="{{notice && ((!pending && !ready && !quoteBlocked) || (pending && !busy && paymentBlocked))}}" class="notice">{{displayCopy.notice}}</view>
+    <view wx:if="{{!pending && !fulfillmentChosen}}" class="dine">
+      <button class="{{!takeaway ? 'selected' : ''}}" disabled="{{true}}">{{lang === 'en' ? 'Dine in' : '堂食'}} {{table.label || ''}}</button>
+      <button class="{{takeaway ? 'selected' : ''}}" disabled="{{busy || controlled}}" data-mode="takeaway" bindtap="onDine">{{lang === 'en' ? 'Takeaway' : '外带'}}</button>
+    </view>
+    <view wx:if="{{receiptView && receipt}}" class="history-receipt">
+      <order-receipt receipt="{{receipt}}" detail="{{true}}" joined-footer="{{true}}"/>
+      <view wx:if="{{customerPoints || (!customerRefunded && !customerClosed && !(pending && (!orderId || (error && !canPay))))}}" class="receipt-service">
+        <view wx:if="{{customerPoints}}" class="receipt-points">{{displayCopy.customerPoints}}</view>
+        <button wx:if="{{!customerRefunded && !customerClosed && !(pending && (!orderId || (error && !canPay)))}}" class="text-action" loading="{{busy}}" disabled="{{busy}}" bindtap="recover">{{lang === 'en' ? 'Refresh order status' : '刷新订单状态'}}</button>
+      </view>
+    </view>
+    <payment-loading wx:if="{{busy && !customerPaid && (!receiptView ? !(items.length && paymentStage) : !!paymentStage)}}" lang="{{lang}}" title="{{displayCopy.paymentStage || (pending ? (lang === 'en' ? 'Checking your order' : '正在核对订单') : (lang === 'en' ? 'Checking prices' : '正在核对价格'))}}"/>
+    <view wx:if="{{items.length && (!receiptView || !receipt) && (!busy || customerPaid || (!receiptView && paymentStage))}}" class="order-card">
+      <view class="card-heading"><text>{{lang === 'en' ? 'Your selection' : '本次菜品'}}</text><text wx:if="{{!quoteDraft && membershipApplied}}" class="member-badge">{{lang === 'en' ? 'Member price' : '会员价'}}</text></view>
+      <view wx:for="{{items}}" wx:key="key" class="item item-with-image">
+        <image wx:if="{{item.img}}" class="item-image" src="{{item.img}}" mode="aspectFit" lazy-load></image>
+        <view wx:else class="item-image image-placeholder">TÉVO</view>
+        <view class="item-content">
+        <view class="item-top"><view class="name">{{item.name}}<text class="item-quantity"> × {{item.quantity}} {{item.unit}}</text></view><text class="item-total">{{quoteDraft ? item.referenceLineTotal : item.lineTotal}}</text></view>
+        <view wx:if="{{item.options}}" class="options">{{item.options}}</view>
+        <view wx:if="{{!quoteDraft && item.memberPriceUsed}}" class="member-line"><text>{{lang === 'en' ? 'Member price' : '会员单价'}} {{item.unitPrice}}</text><text class="original-price">{{item.regularUnitPrice}}</text></view>
+        </view>
+      </view>
+      <view wx:if="{{!pending && !quoteDraft && voucherOptions.length}}" class="voucher-picker">
+        <view class="voucher-picker-head">
+          <text class="voucher-picker-title">{{lang === 'en' ? 'Product vouchers' : '商品券抵扣'}}</text>
+          <text class="voucher-picker-summary">{{voucherApplied ? (lang === 'en' ? (voucherCount + ' selected') : ('已选 ' + voucherCount + ' 张')) : (lang === 'en' ? 'Select to apply' : '可勾选使用')}}</text>
+        </view>
+        <view wx:for="{{voucherOptions}}" wx:key="redemptionNo" class="voucher-option {{item.checked ? 'is-checked' : ''}} {{!item.eligible ? 'is-disabled' : ''}}" data-no="{{item.redemptionNo}}" bindtap="onToggleVoucherItem">
+          <view class="voucher-check">{{item.checked ? '✓' : ''}}</view>
+          <view class="voucher-body">
+            <view class="voucher-title">{{lang === 'en' ? item.en : item.zh}}{{item.codeHint ? ' · ' + item.codeHint : ''}}</view>
+            <view class="voucher-sub">{{item.eligible ? (item.checked ? (lang === 'en' ? 'Applied to 1 item · Tap to remove' : '已抵扣 1 份 · 点击取消') : (lang === 'en' ? 'Available · Tap to apply' : '可用 · 点击勾选抵扣')) : (lang === 'en' ? item.reasonEn : item.reasonZh)}}</view>
+          </view>
+          <text class="voucher-amount">{{item.eligible ? (item.checked ? ('− ' + item.discountText) : item.discountText) : (lang === 'en' ? 'N/A' : '不可用')}}</text>
+        </view>
+      </view>
+      <view wx:if="{{quoteDraft}}" class="totals"><view><text>{{lang === 'en' ? 'Estimated total' : '参考合计'}}</text><text>{{draftTotal}}</text></view><view class="estimate-note">{{lang === 'en' ? 'Checking prices and member discounts' : '正在核对实际价格与会员优惠'}}</view></view>
+      <view wx:else class="totals">
+        <view wx:if="{{membershipApplied || voucherApplied}}"><text>{{lang === 'en' ? 'Regular total' : '原价'}}</text><text>{{regular}}</text></view>
+        <view wx:if="{{membershipApplied}}"><text>{{lang === 'en' ? 'Member discount' : '会员优惠'}}</text><text>− {{discount}}</text></view>
+        <view wx:if="{{voucherApplied}}"><text>{{lang === 'en' ? ('Voucher (' + voucherCount + ')') : ('商品券抵扣（' + voucherCount + '张）')}}</text><text>− {{voucherDiscount}}</text></view>
+        <view class="payable"><text>{{pending ? (displayCopy.customerAmountLabel || (lang === 'en' ? 'Total due' : '应付金额')) : (lang === 'en' ? 'Total due' : '应付金额')}}</text><text>{{total}}</text></view>
+      </view>
+      <view wx:if="{{customerPoints && pending}}" class="points-line">{{displayCopy.customerPoints}}</view>
+    </view>
+    <view wx:if="{{pending && partialRefund && (!receiptView || !receipt)}}" class="order-card">
+      <view class="card-heading">{{lang === 'en' ? 'Refund details' : '退款明细'}}</view>
+      <view wx:for="{{partialRefund.lines}}" wx:key="id" class="item">
+        <view class="item-top"><text>{{item.name}} × {{item.quantity}} {{item.unit}}</text><text>{{item.amount}}</text></view>
+        <view wx:if="{{item.options}}" class="options">{{item.options}}</view>
+      </view>
+      <view class="totals">
+        <view class="payable"><text>{{lang === 'en' ? 'Refunded' : '已退金额'}}</text><text>{{partialRefund.refunded}}</text></view>
+        <view><text>{{lang === 'en' ? 'Net amount paid' : '退款后实付'}}</text><text>{{partialRefund.remaining}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{!pending && !busy && !takeoverAvailable}}" class="note-card compact-note">
+      <view class="card-heading"><text>{{lang === 'en' ? 'Notes' : '备注'}}</text><text class="optional">{{lang === 'en' ? (takeaway ? 'Optional · up to 19 characters' : 'Optional · up to 22 characters') : (takeaway ? '选填 · 最多19字' : '选填 · 最多22字')}}</text></view>
+      <textarea value="{{note}}" maxlength="{{takeaway ? 19 : 22}}" disabled="{{busy}}" bindinput="onNote" placeholder="{{lang === 'en' ? 'Preferences or other requests' : '口味偏好或其他需求'}}" placeholder-class="note-placeholder" />
+      <button wx:if="{{fulfillmentChosen && !controlled}}" class="text-action" disabled="{{busy}}" bindtap="onChangeFulfillment">{{lang === 'en' ? 'Edit your selection' : '返回购物车调整'}}</button>
+    </view>
+    <view wx:if="{{pending && orderId && (!receiptView || !receipt) && (!busy || customerPaid)}}" class="details-section">
+      <view class="status-card">
+        <view class="metadata-label">{{lang === 'en' ? 'Order number' : '订单号'}}</view>
+        <text class="order-number" selectable="{{true}}">{{displayOrderNumber || orderId}}</text>
+        <view class="metadata-time"><text>{{lang === 'en' ? 'Ordered at' : '下单时间'}}</text><text>{{createdTime || (lang === 'en' ? 'Awaiting update' : '待同步')}}</text></view>
+        <view wx:if="{{customerPaid}}" class="metadata-time"><text>{{lang === 'en' ? 'Paid at' : '支付时间'}}</text><text>{{paidTime || (lang === 'en' ? 'Awaiting update' : '待同步')}}</text></view>
+        <button wx:if="{{!customerRefunded && !customerClosed && !(pending && (!orderId || (error && !canPay)))}}" class="text-action" loading="{{busy}}" disabled="{{busy}}" bindtap="recover">{{lang === 'en' ? 'Refresh order status' : '刷新订单状态'}}</button>
+      </view>
+    </view>
+    <view class="order-actions">
+      <button wx:if="{{paymentStage && busy}}" class="primary" loading="{{true}}" disabled="{{true}}">{{displayCopy.paymentStage}}</button>
+      <button wx:elif="{{canPay}}" class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="pay">{{displayCopy.paymentAction}} {{total}}</button>
+      <block wx:if="{{pending}}">
+        <view wx:if="{{!orderId || (error && !canPay)}}" class="recovery-panel">
+          <view class="recovery-title">{{busy ? (lang === 'en' ? 'Confirming your order' : '正在确认订单') : (lang === 'en' ? 'Order confirmation pending' : '订单结果待确认')}}</view>
+          <view class="recovery-hint">{{lang === 'en' ? 'Your order is saved. Refresh its status before continuing.' : '保留本次订单，请刷新结果后继续。'}}</view>
+          <button class="recovery-refresh" loading="{{busy}}" disabled="{{busy}}" bindtap="recover">{{lang === 'en' ? 'Refresh order status' : '刷新订单结果'}}</button>
+          <button wx:if="{{canRetryOriginal}}" class="recovery-refresh" disabled="{{busy}}" bindtap="retryOriginal">{{lang === 'en' ? 'Retry this order' : '继续提交本次订单'}}</button>
+        </view>
+      </block>
+      <button wx:elif="{{takeoverAvailable}}" class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="takeOverCheckout">{{lang === 'en' ? 'I’ll pay' : '由我付款'}}</button>
+      <button wx:elif="{{ready}}" class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="confirmAndPay">{{confirmOnly ? (lang === 'en' ? 'Confirm order' : '确认订单') : zeroVoucherQuote ? (lang === 'en' ? 'Redeem & order' : '确认兑换下单') : (lang === 'en' ? 'WeChat Pay' : '微信支付')}} {{total}}</button>
+      <button wx:elif="{{quoteBlocked}}" class="primary" disabled="{{true}}">{{lang === 'en' ? 'Ordering unavailable' : '暂不可下单'}}</button>
+      <button wx:else class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="loadQuote">{{busy ? (lang === 'en' ? 'Checking prices' : '正在核对价格') : (lang === 'en' ? 'Check prices again' : '重新核对价格')}}</button>
+      <button wx:if="{{canResumeCheckout}}" class="primary" disabled="{{busy}}" bindtap="resumeCheckout">{{lang === 'en' ? 'Return to cart and continue' : '返回购物车继续结算'}}</button>
+      <button wx:if="{{canCancel}}" class="text-action" disabled="{{busy}}" bindtap="cancelOrder">{{lang === 'en' ? 'Cancel unpaid order' : '取消未付款订单'}}</button>
+      <button wx:if="{{canFinish}}" class="menu-action" disabled="{{busy}}" bindtap="finishOrder"><text class="menu-action-label">{{displayCopy.finishLabel}}</text><text class="menu-action-arrow" aria-hidden="true">↗</text></button>
+      <button wx:elif="{{customerPaid && pending}}" class="menu-action" disabled="{{busy}}" bindtap="viewMenu"><text class="menu-action-label">{{lang === 'en' ? 'Back to menu' : '返回菜单'}}</text><text class="menu-action-arrow" aria-hidden="true">↗</text></button>
+      <view wx:if="{{!pending || (customerPaid && !customerRefunded && !customerClosed)}}" class="footnote">{{lang === 'en' ? 'For a refund, please contact a team member.' : '如需退款，请联系店员'}}</view>
+    </view>
+  </block>
+</view>

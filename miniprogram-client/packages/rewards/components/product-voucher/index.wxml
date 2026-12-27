@@ -1,0 +1,56 @@
+<view wx:if="{{face}}" class="voucher {{language === 'en' ? 'voucher--en' : ''}} {{!face.specification ? 'voucher--no-qty' : ''}} {{stubOnly ? 'voucher--stub-only' : ''}} {{stubHidden ? 'voucher--stub-detached' : ''}} {{stubFocused ? 'voucher--stub-focused' : ''}} {{tear.progress ? 'tear-active' : ''}} {{tear.state === 'opening' ? 'tear-opening' : ''}} {{tear.torn ? 'tear-separated' : ''}} design-{{design}} {{darkPaper ? 'dark-paper' : ''}} {{torn ? 'voucher--torn' : ''}}"
+  data-lang="{{language}}" data-product="{{productId}}" data-group="{{group}}" style="{{tear.css}}--u:{{unitPx}}px;--paper:{{theme.paperBg || '#f4efe5'}};--ink:{{theme.inkPrimary || '#29251f'}};--muted:{{theme.inkMuted || '#776e64'}}">
+  <view wx:if="{{!stubOnly}}" class="paper paper--main">
+    <image class="grain grain--main" src="/packages/rewards/assets/paper-grain.png" mode="scaleToFill" aria-hidden="true" />
+    <view class="edition-frame" aria-hidden="true"></view>
+    <view class="engraving" aria-hidden="true"></view>
+    <view class="printed-arc" aria-hidden="true"></view>
+    <view class="print-guide" aria-hidden="true"></view>
+    <view class="imprint">
+      <image class="crest" src="/packages/rewards/assets/brand.png" mode="aspectFit" aria-hidden="true" />
+      <view class="brand-words">
+        <text class="brand-name">{{face.brandName || 'TÉVO LOUNGE'}}</text>
+        <text wx:if="{{face.brandNameZh}}" class="brand-name-zh">{{face.brandNameZh}}</text>
+      </view>
+    </view>
+    <image class="edition-art" src="{{designArt || (design === 'showprint' ? face.pressImage : face.artImage)}}" mode="{{design === 'showprint' ? 'aspectFill' : 'aspectFit'}}" aria-hidden="true" />
+    <view class="press-foil" aria-hidden="true"></view>
+    <view class="titles">
+      <view class="product-name"><text class="name-part" wx:for="{{face.nameParts}}" wx:key="*this">{{language === 'en' && index ? ' ' : ''}}{{item}}</text></view>
+      <view class="voucher-name-line">
+        <text class="voucher-name">{{face.title}}</text>
+        <text wx:if="{{face.titleEn}}" class="voucher-name-en">{{face.titleEn}}</text>
+      </view>
+      <text wx:if="{{face.description}}" class="description">{{face.description}}</text>
+    </view>
+    <view class="caption">
+      <text wx:if="{{face.caption}}" class="product-name-en">{{face.caption}}</text>
+      <text wx:if="{{face.signature}}" class="signature">{{face.signature}}</text>
+      <image wx:else class="signature-art" src="/packages/rewards/assets/home-signature.svg" mode="aspectFit" aria-label="Tévo Lounge · Tea Time Together" />
+    </view>
+    <view wx:if="{{torn}}" class="redeemed-stamp" aria-hidden="true">{{language === 'en' ? 'USED' : '已核销'}}</view>
+    <view class="tear-edge" aria-hidden="true"></view>
+  </view>
+  <view wx:for="{{!stubOnly && tear && tear.state === 'opening' ? [0,1] : [0]}}" wx:key="*this" wx:for-item="copy" class="paper paper--stub {{copy ? 'tear-anchor' : ''}}" aria-hidden="{{!!copy}}">
+    <image class="grain grain--stub" src="/packages/rewards/assets/paper-grain.png" mode="scaleToFill" aria-hidden="true" />
+    <view class="perforation" aria-hidden="true"></view>
+    <view wx:if="{{stubOnly}}" class="stub-focus-head" aria-hidden="{{!stubFocused}}">
+      <text class="stub-focus-title">{{face.productName}}</text>
+      <text wx:if="{{face.specification}}" class="stub-focus-spec">{{face.specification}}</text>
+    </view>
+    <text wx:if="{{face.specification}}" class="quantity">{{face.specification}}</text>
+    <image class="product-image" src="{{theme.productImage}}" mode="aspectFit" bindload="onArtReady" binderror="onArtReady" aria-hidden="true" />
+    <view wx:if="{{!stubOnly}}" class="points"><text class="point-number">{{face.points}}</text> {{face.pointsLabel}}</view>
+    <view wx:else class="stub-bottom-dock">
+      <view class="points stub-points-rest"><text class="point-number">{{face.points}}</text> {{face.pointsLabel}}</view>
+      <view class="stub-action-bar" aria-hidden="{{!stubFocused}}">
+        <view class="stub-btn stub-btn--cancel" hover-class="stub-btn--pressed" hover-stay-time="70" catchtap="onStubCancel" role="button" aria-label="{{language === 'en' ? 'Cancel' : '取消'}}">{{language === 'en' ? 'Cancel' : '取消'}}</view>
+        <view class="stub-points-center"><text class="stub-points-num">{{face.points}}</text><text class="stub-points-unit">{{face.pointsLabel}}</text></view>
+        <view class="stub-btn stub-btn--confirm {{!canRedeem ? 'is-disabled' : ''}}" hover-class="{{canRedeem ? 'stub-btn--pressed' : ''}}" hover-stay-time="70" catchtap="onStubConfirm" role="button" aria-disabled="{{!canRedeem}}">{{canRedeem ? (language === 'en' ? 'Redeem' : '确认兑换') : (language === 'en' ? 'Low pts' : '积分不足')}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!copy && !stubOnly}}" class="tear-curl" aria-hidden="true"></view>
+  </view>
+  <view wx:if="{{!artLoaded && !stubOnly}}" class="voucher-shimmer" aria-hidden="true"><view class="voucher-shimmer-sweep"></view></view>
+  <view wx:if="{{!stubOnly}}" class="tear-fibres" aria-hidden="true"><view class="fibre"></view></view>
+</view>

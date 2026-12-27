@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- 03a 经营日历：运营 tab 下的全店日历。营销活动 + 全店任务 + Veno 待确认卡片；数据由 assets/owner-calendar.js 从本机工作台链路读取。 -->
+
+<html class="h-full" lang="zh-CN"><head><script src="assets/sandbox-demo.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>TÉVO · 经营日历</title><meta content="mobile_tab" name="shell-type"/>
+<link rel="stylesheet" href="assets/owner-ui.css?v=1"/><style>@layer base{body{margin:0;padding:0;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}/*press-kit*/main{animation:pkPageIn .3s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.row-press{transition:background-color .15s ease}.row-press:active{background-color:rgba(26,34,56,.055)}.tap{transition:transform .18s cubic-bezier(.2,.7,.3,1)!important}.tap:active{transform:scale(.94)}#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:pkPanelIn .24s cubic-bezier(.2,.7,.3,1) both}@keyframes pkPanelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){main,#view-day,#view-month,[id^="m-"],[id^="s-"],[id^="c-"]{animation:none}}</style><style>
+    body {
+      min-height: 100dvh;
+    }
+  </style>
+  <link href="assets/fonts/material-symbols.css" rel="stylesheet"/>
+<script src="assets/chart-tap.js" defer></script>
+<script src="assets/owner-calendar.js"></script>
+<script src="assets/activity-create.js" defer></script>
+<style>
+.cal-nav{width:30px;height:30px;border:0;background:transparent;color:#1a2238;font-size:19px;line-height:1;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.cal-nav-wide{width:auto;padding:0 8px;font-size:11.5px;color:#626777}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;color:#626777;margin-top:14px;padding:0 6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:6px;padding:0 6px}
+.cal-cell{position:relative;height:56px;border:0;background:none;border-radius:12px;color:#1a2238;font-family:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+.cal-cell .n{display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;font-variant-numeric:tabular-nums}
+.cal-cell.out{color:#bfbeb8}
+.cal-cell.today .n{background:#1a2238;color:#fff}
+.cal-cell.sel{background:#eee7da;box-shadow:inset 0 0 0 1px #ad925f}
+.cal-dots{display:flex;gap:3px;height:4px}
+.cal-dots i{width:4px;height:4px;border-radius:50%;display:block}
+.cal-dots i.campaign{background:#a8874a}
+.cal-dots i.operations{background:#708578}
+.cal-empty{font-size:12px;color:#626777;padding:10px 0 4px}
+.cal-sec{font-size:11px;color:#626777;letter-spacing:.04em}
+.cal-owners{display:flex;gap:6px;overflow-x:auto;padding:10px 6px 0;margin:0 -2px;scrollbar-width:none}
+.cal-owners::-webkit-scrollbar{display:none}
+.cal-owner{flex:0 0 auto;border:0;background:rgba(238,232,219,.75);color:#45464d;font-family:inherit;font-size:11.5px;line-height:1;padding:7px 12px;border-radius:999px}
+.cal-owner[aria-pressed="true"]{background:#1a2238;color:#fcfbf8}
+</style><script src="assets/i18n.js"></script><link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/png" href="assets/icons/icon-192-20261202.png"/><meta name="theme-color" content="#f2efe8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="TOS 老板端"/><link rel="apple-touch-icon" href="assets/icons/icon-180-20261202.png"/><!-- static showcase: pwa sw disabled --></head><body class="bg-cream text-ink font-body antialiased min-h-full flex flex-col selection:bg-gold/20"><header class="fixed top-0 w-full z-50 pt-safe bg-cream/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(26,34,56,0.03)]">
+<div class="h-16 px-space-md flex items-center gap-1.5">
+<a href="03-运营-手机.html" aria-label="返回运营" class="w-11 h-11 -ml-2.5 rounded-full flex items-center justify-center active:bg-cream/80 active:scale-90 transition shrink-0"><span class="material-symbols-outlined text-ink text-[21px]">arrow_back_ios_new</span></a>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-semibold text-ink leading-tight truncate">经营日历</span>
+</div>
+<div class="ml-auto flex items-center gap-1.5 shrink-0"><a href="#calPendingSection" id="calPendingLink" data-cal-badge="pill" class="shrink-0 cal-badge" hidden></a><span data-lang-slot class="inline-flex items-center"></span></div>
+</div>
+</header><main class="flex-1 w-full bg-cream pt-16 pb-[116px] min-h-screen"><div class="flex flex-col w-full px-space-md space-y-space-md pb-2">
+<section id="calPendingSection" class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px rgba(168,135,74,.35), 0 8px 24px -6px rgba(26,34,56,0.05);" hidden>
+<div class="flex items-center justify-between mb-1"><h2 id="calPendingTitle" class="font-title-md text-title-md font-semibold text-ink">待我确认</h2><span id="calPendingCount" class="font-label-sm text-[11px] text-muted"></span></div>
+<p id="calPendingDesc" class="font-label-sm text-[11px] text-muted mb-3">Veno 整理好的安排，点确认后才会写入日历、任务表并通知群里；不点就不会发生任何事。</p>
+<div id="calPending" class="flex flex-col gap-3"></div>
+</section>
+<section class="rounded-[24px] p-5 bg-white/65 backdrop-blur-xl" style="box-shadow: inset 0 1px 1.5px rgba(255,255,255,0.9), 0 0 0 1px rgba(255,255,255,0.8), 0 8px 24px -4px rgba(26,34,56,0.05);" data-cal-page>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-2"><h2 id="calTitle" class="font-title-md text-[16px] font-semibold text-ink">经营日历</h2><span id="calMonthCount" class="font-label-sm text-[11px] text-muted"></span></div>
+<div class="flex items-center gap-1">
+<button type="button" id="calPrev" class="cal-nav" aria-label="上个月">‹</button>
+<button type="button" id="calTodayBtn" class="cal-nav cal-nav-wide">今天</button>
+<button type="button" id="calNext" class="cal-nav" aria-label="下个月">›</button>
+</div>
+</div>
+<div id="calOwnerBar" class="cal-owners" hidden></div>
+<div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<div id="calGrid" class="cal-grid"></div>
+<div class="flex items-center gap-4 mt-2 px-1" style="border-top:1px solid rgba(221,220,213,.0)">
+<span class="flex items-center gap-1.5 font-label-sm text-[10.5px] text-muted"><span class="w-1.5 h-1.5 rounded-full inline-block" style="background:#a8874a"></span>营销活动</span>
+<span class="flex items-center gap-1.5 font-label-sm text-[10.5px] text-muted"><span class="w-1.5 h-1.5 rounded-full inline-block" style="background:#708578"></span>全店任务</span>
+</div>
+</section>
+<section class="rounded-[24px] p-5 bg-paper" style="box-shadow: 0 0 0 1px #dddcd5, 0 8px 24px -6px rgba(26,34,56,0.04);">
+<div class="flex items-center justify-between gap-2 mb-2"><div class="flex items-baseline gap-2 min-w-0"><h2 id="calDayHead" class="font-title-md text-title-md font-semibold text-ink">—</h2><span id="calDayCount" class="font-label-sm text-[11px] text-muted truncate"></span></div><button type="button" id="calNewAct" class="shrink-0 px-2.5 py-1 rounded-full bg-ink text-paper font-label-sm text-[11px] font-medium active:opacity-70">＋ 新建活动</button></div>
+<div class="cal-sec font-medium">当天排班</div>
+<div id="calShifts"></div>
+<div class="cal-sec font-medium mt-4">营销活动</div>
+<div id="calActs"></div>
+<div class="cal-sec font-medium mt-4">全店任务</div>
+<div id="calTasks"></div>
+</section>
+<p id="calSync" class="font-label-sm text-[10.5px] text-muted px-1">读取中…</p>
+</div></main><nav class="fixed inset-x-0 bottom-0 z-50" style="background:rgba(252,251,248,.92);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:.5px solid rgba(26,34,56,.14);padding-bottom:env(safe-area-inset-bottom,0px)"><div class="flex items-stretch h-[52px]"><a data-path="business-data" href="01-经营数据-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">monitoring</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">经营数据</span></a><a data-path="veno-workspace" href="02-Veno工作台-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">neurology</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">Veno 总结</span></a><a data-path="store-management" href="02-店铺管理-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#8b8d98;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none">storefront</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">店铺管理</span></a><a aria-current="page" data-path="operations-management" href="03-运营-手机.html" class="flex-1 flex flex-col items-center justify-center gap-[3px] active:opacity-60 transition-opacity" style="color:#1a2238;text-decoration:none"><span class="material-symbols-outlined text-[23px] leading-none" style="font-variation-settings:'FILL' 1">dashboard</span><span class="text-[10px] font-medium leading-none tracking-[0.01em]">运营</span></a></div></nav>
+</body></html>

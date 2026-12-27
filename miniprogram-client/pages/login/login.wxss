@@ -1,0 +1,28 @@
+.page { min-height: 100vh; padding: 0 56rpx; box-sizing: border-box; display: flex; flex-direction: column; background: #F1EBDE; }
+
+.brand { padding-top: 200rpx; text-align: center; }
+.logo-img { width: 360rpx; }
+.slogan { margin-top: 30rpx; color: #9A9184; font-size: 26rpx; letter-spacing: 6rpx; }
+
+.panel { margin-top: auto; padding-bottom: 90rpx; display: flex; flex-direction: column; }
+.primary { background: #6E1212; color: #F6E9E6; border-radius: 18rpx; font-size: 32rpx; font-weight: 600; padding: 28rpx 0; line-height: 1.2; margin-bottom: 26rpx; }
+.primary::after { border: none; }
+.ghost { background: transparent; color: #6E655A; border: 1rpx solid #D4C8B8; border-radius: 18rpx; font-size: 30rpx; padding: 26rpx 0; line-height: 1.2; margin-bottom: 26rpx; }
+.ghost::after { border: none; }
+
+.field { background: #FBF7EF; border: 1rpx solid #E6DCCC; border-radius: 18rpx; padding: 0 30rpx; height: 100rpx; display: flex; align-items: center; margin-bottom: 24rpx; }
+.input { flex: 1; font-size: 30rpx; color: #1C1A17; }
+.ph { color: #B0A695; }
+.code-field { justify-content: space-between; }
+.code-btn { color: #6E1212; font-size: 28rpx; padding-left: 26rpx; border-left: 1rpx solid #E0D4C4; }
+.code-btn.off { color: #B0A695; }
+.back { text-align: center; margin-top: 30rpx; font-size: 28rpx; color: #9A9184; }
+
+/* 「先不登录」下面那行小字入口 */
+.guest-hint { text-align: center; color: #A89F90; font-size: 24rpx; margin-top: 24rpx; }
+
+.account-title { font-size: 42rpx; font-weight: 600; color: #1C1A17; margin: 28rpx 0 16rpx; }
+.account-copy { font-size: 25rpx; line-height: 1.8; color: #6E655A; margin-bottom: 30rpx; }
+.account-status { padding: 24rpx; border-radius: 16rpx; background: #E8E0D2; color: #61594E; font-size: 24rpx; line-height: 1.7; margin-bottom: 26rpx; }
+.account-error { color: #8C3028; font-size: 24rpx; line-height: 1.7; margin-bottom: 20rpx; }
+.primary[disabled] { background: #DCD2C3; color: #716658; }

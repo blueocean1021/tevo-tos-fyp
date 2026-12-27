@@ -1,0 +1,48 @@
+.voucher.tear-active .paper--main {
+  -webkit-clip-path:var(--tear-main); clip-path:var(--tear-main);
+}
+.tear-edge,.tear-anchor,.tear-fibres,.tear-curl {display:none;pointer-events:none}
+.voucher.tear-active .tear-edge {
+  display:block;position:absolute;inset:0;z-index:6;background:#e1ccaa;
+  opacity:.90;-webkit-clip-path:var(--tear-core);clip-path:var(--tear-core);
+}
+.voucher.tear-active .paper--stub:not(.tear-anchor) {
+  transform-origin:0 var(--front);
+  -webkit-clip-path:var(--tear-upper);clip-path:var(--tear-upper);
+  transform:skewX(var(--slant)); transition:none;
+}
+.voucher.tear-opening .tear-anchor {
+  display:block;pointer-events:none;transform:none;transition:none;
+  -webkit-clip-path:inset(var(--front) 0 0 0);clip-path:inset(var(--front) 0 0 0);
+}
+.voucher.tear-opening .tear-curl {
+  display:block;position:absolute;z-index:5;left:0;top:4.7%;bottom:0;width:var(--fold-width);
+  background:linear-gradient(92deg,rgba(255,244,217,.93),rgba(255,242,226,.6) 17%,rgba(49,29,13,.18) 47%,rgba(49,29,13,0) 88%);
+  -webkit-clip-path:polygon(0 0,85% 0,0 var(--front));clip-path:polygon(0 0,85% 0,0 var(--front));
+}
+.voucher.tear-opening .tear-fibres {
+  display:block;position:absolute;z-index:9;left:71.84%;top:var(--front);
+  width:calc(var(--u)*var(--gap));height:8%;transform:translateY(-100%);opacity:var(--tension);
+}
+.tear-fibres::before,.tear-fibres::after,.tear-fibres .fibre {
+  content:'';display:block;position:absolute;left:0;height:1px;transform-origin:0 50%;
+  background:linear-gradient(90deg,#b09b79,#fff4d8 45%,#aa9372);border-radius:99px;
+}
+.tear-fibres::before {width:78%;top:1%;transform:rotate(16deg)}
+.tear-fibres .fibre {width:54%;top:39%;transform:rotate(-14deg)}
+.tear-fibres::after {width:39%;top:73%;transform:rotate(21deg)}
+.voucher.tear-separated .paper--stub:not(.tear-anchor) {
+  transform-origin:5% 80%;transform:translate(9%,3%) rotate(5deg);
+  transition:transform 210ms cubic-bezier(.14,.81,.26,1.07)
+}
+.voucher.tear-separated .perforation {opacity:.20}
+@media (prefers-reduced-motion:reduce){
+  .voucher.tear-separated .paper--stub:not(.tear-anchor){transition:none;transform:translateX(6%)}
+  .voucher.tear-opening .paper--stub:not(.tear-anchor){transform:skewX(-2deg)}
+}
+/* A subpixel overlap avoids a horizontal raster seam where the two prints meet. */
+.voucher.tear-opening .tear-anchor {
+  z-index:1;
+  -webkit-clip-path:inset(calc(var(--front) - .65px) 0 0 0);clip-path:inset(calc(var(--front) - .65px) 0 0 0)
+}
+.voucher.tear-opening .paper--stub:not(.tear-anchor) {z-index:2}

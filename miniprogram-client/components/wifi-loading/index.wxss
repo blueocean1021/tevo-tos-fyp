@@ -1,0 +1,31 @@
+:host { display: block; width: 100%; }
+.wifi-loading {
+  box-sizing: border-box;
+  min-height: 108rpx;
+  color: #5C5149;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.icon-slot {
+  height: 56rpx;
+  margin-bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loading-ring {
+  width: 28rpx;
+  height: 28rpx;
+  box-sizing: border-box;
+  border: 2rpx solid rgba(92, 81, 73, .18);
+  border-top-color: #5C5149;
+  border-radius: 50%;
+}
+.title {
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 400;
+  white-space: nowrap;
+  text-align: center;
+}

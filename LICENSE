@@ -1,0 +1,17 @@
+Academic Showcase & Review Notice
+
+Copyright (c) 2026 梁智生 (Zeason, Student ID: D23090125048), City University of Macau.
+
+This repository is published exclusively as the open academic showcase for the
+undergraduate Final-Year Project thesis:
+"基于前后端分离的茶饮门店数字化管理系统的设计与实现——以汀梵茶集为例"
+(Design and Implementation of a Front-End and Back-End Separated Digital Management
+System for Tea-Shop Stores: A Case Study of Tévo Lounge).
+
+All production secrets, WeChat Pay V3 certificates, live store credentials, real
+customer records, and proprietary POS bridge connectors are intentionally excluded
+or replaced with deterministic offline sandbox fixtures.
+
+Permission is granted for academic review, teaching inspection, and non-commercial
+evaluation. All brand marks, visual assets, and commercial product designs remain
+the property of their respective owners.

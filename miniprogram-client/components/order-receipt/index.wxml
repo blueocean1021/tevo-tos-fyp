@@ -1,0 +1,72 @@
+<view wx:if="{{receipt}}" class="receipt {{detail ? 'receipt-detail' : 'receipt-compact'}} {{joinedFooter ? 'receipt-joined-footer' : ''}}">
+  <view class="masthead"><text class="wordmark">TÉVO</text><view class="edition"><view>LOUNGE</view><view>ORDER RECEIPT</view></view></view>
+  <view class="issue"><text class="issue-date">{{receipt.date}}</text><text class="status">{{receipt.status}}</text></view>
+  <block wx:if="{{detail}}">
+  <view class="hero">
+    <view class="headline">{{receipt.title}}</view>
+    <block wx:if="{{receipt.blessing}}">
+      <view class="blessing">{{receipt.blessing}}</view>
+      <view wx:if="{{receipt.blessingLabel}}" class="blessing-caption">{{receipt.blessingLabel}}</view>
+    </block>
+    <view wx:elif="{{receipt.dining}}" class="dining">{{receipt.dining}}</view>
+    <view wx:if="{{photos.length}}" class="gallery {{photos.length === 1 ? 'gallery-single' : ''}}">
+      <view wx:for="{{photos}}" wx:key="key" class="photo">
+        <image class="product-photo" src="{{item.src}}" mode="aspectFit" lazy-load binderror="imageError" data-src="{{item.src}}" aria-label="{{item.name}}"/>
+        <text wx:if="{{photos.length > 1}}" class="photo-caption">{{item.name}}</text>
+      </view>
+    </view>
+    <view wx:else class="brand-space"><text>T</text><view>TEA · TASTE · TOGETHER</view></view>
+  </view>
+  </block>
+  <block wx:else>
+    <view class="compact-heading"><text class="headline">{{receipt.title}}</text><text class="dining">{{receipt.dining}}</text></view>
+    <view class="compact-items {{lines.length === 1 ? 'compact-single' : ''}}">
+      <view wx:for="{{lines}}" wx:key="key" class="compact-item">
+        <image wx:if="{{item.src}}" class="compact-photo" src="{{item.src}}" mode="aspectFit" lazy-load binderror="imageError" data-src="{{item.src}}" aria-label="{{item.name}}"/>
+        <view wx:else class="compact-photo compact-placeholder">T</view>
+        <view class="compact-copy"><view class="compact-name">{{item.name}}</view><view wx:if="{{item.options}}" class="options">{{item.options}}</view><view class="compact-item-bottom"><text class="compact-quantity">× {{item.quantity}} {{item.unit}}</text><text wx:if="{{item.lineTotal}}" class="compact-price">{{item.lineTotal}}</text></view></view>
+      </view>
+    </view>
+  </block>
+  <block wx:if="{{detail}}">
+  <view class="line-head"><text>{{receipt.labels.item}}</text><text>{{receipt.labels.qty}}</text></view>
+  <view wx:for="{{lines}}" wx:key="key" class="line-item">
+    <view class="item-main"><text class="item-name">{{item.name}}</text><text class="quantity">{{item.quantity}}<text class="unit"> {{item.unit}}</text></text></view>
+    <view wx:if="{{item.options}}" class="options">{{item.options}}</view>
+    <view wx:if="{{item.unitPrice || item.lineTotal}}" class="item-prices"><text>{{item.unitPrice ? receipt.labels.unit + ' ' + item.unitPrice : ''}}</text><text class="line-total">{{item.lineTotal}}</text></view>
+  </view>
+  </block>
+  <view wx:if="{{receipt.summary}}" class="summary">{{receipt.summary}}</view>
+  <view class="totals">
+    <view wx:if="{{receipt.subtotal && (detail || receipt.discount || receipt.voucherDiscount)}}" class="pair"><text>{{receipt.labels.subtotal}}</text><text>{{receipt.subtotal}}</text></view>
+    <view wx:if="{{receipt.discount}}" class="pair"><text>{{receipt.labels.discount}}</text><text>{{receipt.discount}}</text></view>
+    <view wx:if="{{receipt.voucherDiscount}}" class="pair"><text>{{receipt.labels.voucherDiscount}}</text><text>{{receipt.voucherDiscount}}</text></view>
+    <view class="total"><text>{{receipt.labels.total}}</text><text class="total-value">{{receipt.total}}</text></view>
+  </view>
+  <view wx:if="{{detail}}" class="metadata">
+    <view wx:for="{{receipt.metadata}}" wx:key="label" class="meta-row"><text class="meta-label">{{item.label}}</text><text class="meta-value" selectable="{{detail}}">{{item.value}}</text></view>
+  </view>
+  <view wx:if="{{receipt.states.length}}" class="state-section">
+    <view wx:for="{{receipt.states}}" wx:key="label" class="meta-row"><text class="meta-label">{{item.label}}</text><text class="meta-value">{{item.value}}</text></view>
+    <view wx:if="{{receipt.hint}}" class="receipt-hint">{{receipt.hint}}</view>
+    <block wx:if="{{detail && receipt.stateDetails.length}}">
+      <view class="state-toggle" role="button" aria-expanded="{{statesExpanded}}" catchtap="toggleStates"><text>{{receipt.stateDetailsLabel}}</text><text aria-hidden="true">{{statesExpanded ? '−' : '+'}}</text></view>
+      <view wx:if="{{statesExpanded}}" class="state-details">
+        <view wx:for="{{receipt.stateDetails}}" wx:key="label" class="meta-row"><text class="meta-label">{{item.label}}</text><text class="meta-value">{{item.value}}</text></view>
+      </view>
+    </block>
+  </view>
+  <view wx:if="{{receipt.refund}}" class="refund-section">
+    <view class="section-caption">{{receipt.labels.refundDetails || receipt.labels.refund}}</view>
+    <view wx:if="{{detail}}" wx:for="{{refundLines}}" wx:key="key" class="refund-line">
+      <view class="pair"><text>{{item.name}} × {{item.quantity}} {{item.unit}}</text><text>{{item.amount}}</text></view>
+      <view wx:if="{{item.options}}" class="options">{{item.options}}</view>
+    </view>
+    <view class="pair"><text>{{receipt.labels.refunded}}</text><text>{{receipt.refund.refunded}}</text></view>
+    <view class="pair"><text>{{receipt.labels.remaining}}</text><text>{{receipt.refund.remaining}}</text></view>
+  </view>
+  <view wx:if="{{detail && receipt.note}}" class="note"><text class="section-caption">{{receipt.labels.note}}</text><view>{{receipt.note}}</view></view>
+  <view wx:if="{{detail && receipt.poem}}" class="receipt-poem">{{receipt.poem}}</view>
+  <view wx:if="{{detail}}" class="receipt-end"><text class="signature">Tévo Lounge</text><text class="thanks">THANK YOU FOR CHOOSING TÉVO.</text></view>
+  <view wx:if="{{!detail}}" class="open-receipt"><text>ORDER RECEIPT</text><text>{{receipt.labels.details}} ↗</text></view>
+</view>

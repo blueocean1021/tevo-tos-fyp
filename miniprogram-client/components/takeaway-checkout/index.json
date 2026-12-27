@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"payment-loading":"../payment-loading/index","order-receipt":"../order-receipt/index"}}

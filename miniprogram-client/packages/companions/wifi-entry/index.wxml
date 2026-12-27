@@ -1,0 +1,75 @@
+<view class="wifi-entry" hover-class="{{state === 'connecting' ? 'none' : 'wifi-pressed'}}" hover-stay-time="80" bindtap="connect" role="button" aria-role="button" aria-label="{{label}}" aria-disabled="{{state === 'connecting'}}">
+  <view class="wifi-stage" aria-hidden="true">
+    <view class="symbol state-{{state}} {{paused ? 'is-paused' : ''}}">
+      <block wx:if="{{assetRoot}}">
+        <image class="layer cat-base" src="{{assetRoot}}cat-base.png" mode="aspectFit" />
+        <image class="layer signal signal-heart" src="{{assetRoot}}signal-heart.png" mode="aspectFit" />
+        <image class="layer signal signal-inner" src="{{assetRoot}}signal-inner.png" mode="aspectFit" />
+        <image class="layer signal signal-outer" src="{{assetRoot}}signal-outer.png" mode="aspectFit" />
+        <image class="layer signal-ok" src="{{assetRoot}}signal-ok.png" mode="aspectFit" />
+      </block>
+      <view wx:if="{{showMark}}" class="mark" />
+    </view>
+  </view>
+  <text class="name" aria-hidden="true">Wi-Fi</text>
+</view>
+
+<view wx:if="{{showSheet}}" class="wifi-sheet-mask" catchtouchmove="stop" catchtap="closeSheet">
+  <view class="wifi-sheet-wrap" catchtap="stop">
+    <view class="wifi-sheet" role="dialog" aria-modal="true" aria-label="{{sheetCopy.title}}">
+      <view class="wifi-sheet-head">
+        <text class="wifi-sheet-kicker">TÉVO LOUNGE</text>
+        <text class="wifi-sheet-title">{{sheetCopy.title}}</text>
+        <text class="wifi-sheet-hint">{{sheetCopy.hint}}</text>
+      </view>
+
+      <view class="wifi-sheet-section">
+        <text class="wifi-field-label">{{sheetCopy.ssidLabel}}</text>
+        <view class="wifi-network-list">
+          <view
+            wx:for="{{networks}}"
+            wx:key="ssid"
+            class="wifi-network-item {{index === selectedIndex ? 'is-selected' : ''}}"
+            hover-class="wifi-item-pressed"
+            data-index="{{index}}"
+            bindtap="selectNetwork"
+            role="button"
+          >
+            <view class="wifi-network-main">
+              <text class="wifi-network-ssid">{{item.ssid}}</text>
+              <text class="wifi-network-band">{{item.band === 'primary' ? sheetCopy.bandPrimary : sheetCopy.band24g}}</text>
+            </view>
+            <text class="wifi-copy-tag">{{sheetCopy.copyName}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="wifi-sheet-section wifi-pass-row">
+        <view class="wifi-pass-info">
+          <text class="wifi-field-label">{{sheetCopy.passLabel}}</text>
+          <text class="wifi-pass-value" selectable="{{true}}">{{activePassword}}</text>
+        </view>
+        <view class="wifi-copy-btn {{passwordCopied ? 'is-copied' : ''}}" hover-class="wifi-item-pressed" hover-stay-time="80" bindtap="copyPassword" role="button">
+          {{passwordCopied ? sheetCopy.copied : sheetCopy.copyPass}}
+        </view>
+      </view>
+
+      <view class="wifi-sheet-actions">
+        <view wx:if="{{isAndroid}}" class="wifi-btn-primary" hover-class="wifi-btn-pressed" hover-stay-time="80" bindtap="openSettings" role="button">
+          {{sheetCopy.openSettings}}
+        </view>
+        <view wx:else class="wifi-btn-primary" hover-class="wifi-btn-pressed" hover-stay-time="80" bindtap="copyPassword" role="button">
+          {{passwordCopied ? sheetCopy.copiedHintBtn : sheetCopy.copyPass}}
+        </view>
+        <view class="wifi-btn-secondary" hover-class="wifi-item-pressed" hover-stay-time="80" bindtap="retryFromSheet" role="button">
+          {{sheetCopy.retry}}
+        </view>
+      </view>
+    </view>
+
+    <button size="mini" class="wifi-sheet-close" catchtap="closeSheet" aria-label="{{sheetCopy.close}}">
+      <view class="cross a" />
+      <view class="cross b" />
+    </button>
+  </view>
+</view>

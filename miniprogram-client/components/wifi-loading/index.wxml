@@ -1,0 +1,4 @@
+<view class="wifi-loading" bindtap="retry" aria-role="button" aria-label="{{lang === 'en' ? (retrying ? 'Loading Wi-Fi' : 'Load Wi-Fi. Tap to retry') : (retrying ? '正在加载 Wi-Fi' : '加载 Wi-Fi，轻触重试')}}">
+  <view class="icon-slot" aria-hidden="true"><view class="loading-ring"></view></view>
+  <text class="title">Wi-Fi</text>
+</view>

@@ -1,0 +1,41 @@
+.tab-page-motion { background: #EEEDE7; }
+.page { min-height: 100vh; background: #EEEDE7; padding: 24rpx 28rpx calc(184rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.head { display: flex; align-items: baseline; gap: 16rpx; padding: 14rpx 4rpx 28rpx; }
+.head-cn { font-family:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif; font-size:40rpx; font-weight:600; letter-spacing:4rpx; color:#25251F; }
+.head-en { font-family:"Copperplate","Copperplate Gothic","Cinzel","SFMono-Regular",Menlo,Consolas,monospace; font-size:20rpx; color:#6E1212; letter-spacing:3rpx; }
+.tip { text-align: center; padding-top: 120rpx; color: #9A9184; }
+.guest-card { margin-top: 64rpx; padding: 56rpx 28rpx; border-radius: 28rpx; background: #FBF7EF; text-align: center; }
+.guest-symbol { width: 104rpx; height: 104rpx; margin: 0 auto 28rpx; border-radius: 50%; background: #EEEDE7; display: flex; align-items: center; justify-content: center; }
+.guest-symbol .rowic { margin: 0; width: 48rpx; height: 48rpx; }
+.guest-title { font-size: 34rpx; font-weight: 700; color: #1C1A17; }
+.guest-copy { margin-top: 16rpx; font-size: 25rpx; color: #82786B; }
+.browse-link { margin-top: 28rpx; color: #6E1212; font-size: 25rpx; padding: 12rpx; }
+.go::after { border: none; }
+
+.empty { padding-top: 200rpx; text-align: center; }
+.empty-t { color: #9A9184; font-size: 28rpx; }
+.go { width: 320rpx; margin: 44rpx auto 0; background: #6E1212; color: #F6E9E6; padding: 26rpx 0; border-radius: 16rpx; font-size: 30rpx; font-weight: 600; }
+
+.order { margin:0 16rpx 48rpx; }
+.order-search { width:100%; margin:0 0 28rpx; box-sizing:border-box; }
+.order-search-field { display:flex; align-items:center; width:100%; min-width:0; height:80rpx; box-sizing:border-box; padding:0 12rpx 0 24rpx; background:transparent; border:0; border-bottom:1rpx solid #B7B7AB; border-radius:4rpx; }
+.order-search-icon { flex:none; position:relative; box-sizing:border-box; width:25rpx; height:25rpx; margin-right:20rpx; border:3rpx solid #9A9184; border-radius:50%; }
+.order-search-icon::after { content:""; position:absolute; right:-8rpx; bottom:-5rpx; width:12rpx; height:3rpx; background:#9A9184; transform:rotate(45deg); border-radius:2rpx; }
+.order-search-input { flex:1; width:0; min-width:0; height:78rpx; padding-right:12rpx; font-size:26rpx; color:#1C1A17; }
+.order-search-placeholder { color:#9A9184; }
+.order-search button { flex-shrink:0; box-sizing:border-box; margin:0; height:64rpx; padding:0; line-height:64rpx; border-radius:14rpx; }
+.order-search button::after { border:0; }
+.order-search .order-search-clear { flex:0 0 56rpx; width:56rpx; min-width:56rpx; color:#9A9184; background:transparent; font-size:36rpx; font-weight:400; }
+.order-search .order-search-submit { flex:0 0 96rpx; width:96rpx; min-width:96rpx; padding:0; color:#6E1212; background:transparent; font-size:26rpx; font-weight:600; }
+.o-total { font-size: 34rpx; font-weight: 800; color: #1C1A17; }
+
+/* 外带订单凭证详情：沿用 checkout-formal 的连续纸面风格 */
+.tk-detail-mask { position: fixed; inset: 0; z-index: 90; background: #EEEDE7; }
+.tk-detail-scroll { width: 100%; height: 100%; box-sizing: border-box; }
+.tk-detail-sheet { max-width: 600px; margin: 0 auto; padding: 28rpx 28rpx calc(64rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.tk-detail-actions { padding: 0 32rpx 26rpx; background: #FCFBF7; border-bottom: 2rpx solid #34352E; }
+.tk-detail-back { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; width: 100%; min-height: 104rpx; margin: 0; padding: 22rpx 0; border-radius: 0; background: transparent; color: #34352E; border: 0; border-top: 1rpx solid #D1D1C6; border-bottom: 1rpx solid #D1D1C6; text-align: left; line-height: 1.5; }
+.tk-detail-back::after { border: 0; }
+.tk-detail-back-label { font-family: "Copperplate", "Copperplate Gothic", "Noto Serif SC", "Songti SC", STSong, Georgia, serif; font-size: 27rpx; font-weight: 500; letter-spacing: 2rpx; line-height: 1.6; }
+.tk-detail-back-arrow { flex: none; color: #600000; font-size: 30rpx; font-weight: 400; }
+.tk-detail-foot { margin-top: 18rpx; text-align: center; font-size: 21rpx; line-height: 1.6; color: #8A897E; }

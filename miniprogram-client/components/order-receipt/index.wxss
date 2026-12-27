@@ -1,0 +1,96 @@
+:host { display:block; }
+.receipt { color:#25251F; background:#FCFBF7; padding:0 32rpx; border-top:2rpx solid #34352E; border-bottom:2rpx solid #34352E; font-family:"Copperplate","Copperplate Gothic",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; overflow:hidden; }
+.masthead { display:flex; justify-content:space-between; align-items:center; padding:24rpx 0 20rpx; border-bottom:1rpx solid #B7B7AB; }
+.wordmark { font-family:"Copperplate","Copperplate Gothic Bold","Cinzel",Didot,"Bodoni 72",Georgia,serif; font-size:42rpx; font-weight:500; letter-spacing:7rpx; line-height:1; color:#600000; }
+.edition { text-align:right; font-family:"Copperplate","Copperplate Gothic","SFMono-Regular",Menlo,Consolas,monospace; font-size:22rpx; letter-spacing:1.4rpx; line-height:1.55; white-space:pre-line; }
+.issue { display:flex; gap:18rpx; justify-content:space-between; align-items:baseline; padding:17rpx 0; font-size:21rpx; color:#73766B; line-height:1.5; }
+.issue-date { font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.4rpx; }
+.status { text-align:right; font-weight:500; letter-spacing:1rpx; color:#4D5548; max-width:65%; }
+.hero { padding-top:20rpx; }
+.headline { text-align:center; font-family:"Copperplate","Copperplate Gothic","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif; font-style:normal; font-size:66rpx; font-weight:400; letter-spacing:1rpx; line-height:1.15; }
+.dining { text-align:center; margin-top:15rpx; color:#73766B; font-size:21rpx; letter-spacing:2rpx; }
+.blessing { text-align:center; margin-top:18rpx; color:#600000; font-family:"Copperplate","Copperplate Gothic","Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif; font-size:56rpx; font-weight:600; letter-spacing:10rpx; text-indent:10rpx; line-height:1.25; }
+.blessing-caption { text-align:center; margin-top:10rpx; color:#73766B; font-family:"Copperplate","Copperplate Gothic",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; font-size:21rpx; letter-spacing:4rpx; text-indent:4rpx; line-height:1.4; }
+.gallery { display:flex; flex-wrap:wrap; margin:30rpx -8rpx 24rpx; }
+.photo { width:50%; padding:0 8rpx 16rpx; box-sizing:border-box; text-align:center; }
+.product-photo { display:block; width:100%; height:260rpx; }
+.gallery-single .photo { width:100%; padding-bottom:0; }
+.gallery-single .product-photo { height:350rpx; }
+.photo-caption { display:block; margin-top:10rpx; color:#73766B; font-size:22rpx; line-height:1.5; }
+.brand-space { text-align:center; padding:30rpx 0; color:#B2B3A6; }
+.brand-space text { font-family:"Copperplate","Copperplate Gothic",Georgia,serif; font-style:normal; font-size:80rpx; }
+.brand-space view { margin-top:10rpx; font-size:22rpx; letter-spacing:3rpx; }
+.line-head { display:flex; justify-content:space-between; padding:17rpx 0; border-top:2rpx solid #34352E; border-bottom:1rpx solid #B7B7AB; font-size:22rpx; letter-spacing:1rpx; color:#73766B; }
+.line-item { padding:23rpx 0; border-bottom:1rpx solid #DDDCD2; }
+.item-main,.item-prices,.pair,.total { display:flex; justify-content:space-between; gap:20rpx; align-items:baseline; }
+.item-name { min-width:0; flex:1; font-family:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif; font-size:30rpx; font-weight:600; letter-spacing:1rpx; line-height:1.6; overflow-wrap:anywhere; }
+.quantity { flex:none; font-size:27rpx; font-variant-numeric:tabular-nums; }
+.unit { font-size:21rpx; color:#73766B; }
+.options { color:#73766B; font-size:22rpx; line-height:1.6; margin-top:6rpx; overflow-wrap:anywhere; }
+.item-prices { margin-top:14rpx; font-size:22rpx; color:#73766B; font-variant-numeric:tabular-nums; }
+.line-total { color:#25251F; font-size:25rpx; }
+.summary { padding:24rpx 0; font-size:26rpx; line-height:1.7; }
+.totals { padding:22rpx 0 26rpx; border-bottom:2rpx solid #34352E; }
+.pair { margin:10rpx 0; font-size:23rpx; line-height:1.6; color:#73766B; font-variant-numeric:tabular-nums; }
+.pair text:first-child { min-width:0; flex:1; }
+.pair text:last-child { flex:none; }
+.total { margin-top:20rpx; font-size:25rpx; font-weight:500; letter-spacing:1rpx; }
+.total-value { font-family:Didot,"Bodoni 72","Times New Roman",serif; font-size:48rpx; font-weight:400; line-height:1.15; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.8rpx; color:#25251F; }
+.metadata,.state-section,.refund-section,.note { padding:18rpx 0; border-bottom:1rpx solid #D1D1C6; }
+.meta-row { display:flex; justify-content:space-between; align-items:baseline; gap:20rpx; margin:13rpx 0; font-size:21rpx; line-height:1.7; }
+.meta-label { color:#73766B; flex:none; max-width:35%; }
+.meta-value { text-align:right; min-width:0; overflow-wrap:anywhere; word-break:break-all; font-variant-numeric:tabular-nums; }
+.metadata .meta-value { font-family:"SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace; letter-spacing:-.3rpx; }
+.meta-label,.section-caption,.line-head { letter-spacing:1rpx; }
+.line-total,.item-prices,.quantity { font-family:"SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace; letter-spacing:-.5rpx; }
+.section-caption { display:block; font-size:22rpx; color:#73766B; margin-bottom:12rpx; }
+.receipt-hint { margin-top:18rpx; font-size:24rpx; line-height:1.7; color:#4D5548; }
+.state-toggle { display:flex; align-items:center; justify-content:space-between; min-height:44px; margin-top:8rpx; color:#73766B; font-size:22rpx; }
+.state-toggle text:last-child { font-size:30rpx; }
+.state-details { padding-top:4rpx; border-top:1rpx solid #DDDCD2; }
+.refund-line { padding-bottom:12rpx; }
+.note { font-size:24rpx; line-height:1.7; overflow-wrap:anywhere; }
+.receipt-poem { padding:26rpx 0 8rpx; text-align:center; font-family:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif; font-size:25rpx; line-height:1.95; letter-spacing:2rpx; color:#4D5548; white-space:pre-line; }
+.receipt-end { padding:34rpx 0 30rpx; text-align:center; }
+.signature { display:block; font-family:"Copperplate","Copperplate Gothic",Baskerville,"Palatino Linotype",Georgia,serif; font-style:normal; font-size:37rpx; letter-spacing:2rpx; color:#600000; }
+.thanks { display:block; margin-top:12rpx; font-family:"Copperplate","Copperplate Gothic",serif; font-size:22rpx; letter-spacing:1.6rpx; color:#73766B; }
+.open-receipt { display:flex; justify-content:space-between; align-items:center; gap:16rpx; border-top:1rpx solid #B7B7AB; padding:22rpx 0; font-size:22rpx; min-height:44px; box-sizing:border-box; }
+.open-receipt text:first-child { font-family:"Copperplate","Copperplate Gothic","SFMono-Regular",Menlo,Consolas,monospace; font-size:22rpx; letter-spacing:1rpx; color:#73766B; }
+.open-receipt text:last-child { font-weight:500; letter-spacing:1rpx; color:#600000; }
+.receipt-detail .gallery-single .product-photo { height:270rpx; }
+.receipt-detail .headline { font-size:60rpx; }
+.receipt-detail .blessing { font-size:52rpx; }
+.receipt-detail .product-photo { height:190rpx; }
+.receipt-compact { padding:0 32rpx; }
+.receipt-compact .masthead { padding:24rpx 0 20rpx; }
+.receipt-compact .wordmark { font-size:35rpx; }
+.receipt-compact .edition view:first-child { display:none; }
+.receipt-compact .issue { padding:12rpx 0 8rpx; font-size:22rpx; }
+.compact-heading { display:flex; align-items:center; justify-content:space-between; gap:16rpx; padding:14rpx 0 22rpx; }
+.compact-heading .headline { font-size:44rpx; letter-spacing:-1rpx; text-align:left; }
+.compact-heading .dining { margin:0; font-size:22rpx; letter-spacing:0; }
+.compact-items { display:flex; flex-wrap:wrap; margin:0 -12rpx; }
+.compact-item { display:flex; align-items:center; gap:14rpx; width:50%; box-sizing:border-box; padding:12rpx 12rpx; border-top:1rpx solid #DDDCD2; }
+.compact-photo { flex:none; display:block; width:82rpx; height:90rpx; }
+.compact-placeholder { display:flex; align-items:center; justify-content:center; color:#B2B3A6; font:40rpx "Copperplate","Copperplate Gothic",Georgia,serif; background:#F1F0E9; }
+.compact-copy { min-width:0; flex:1; }
+.compact-name { font-family:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif; font-size:28rpx; font-weight:600; letter-spacing:1rpx; line-height:1.35; overflow-wrap:anywhere; }
+.compact-item-bottom { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4rpx 8rpx; margin-top:7rpx; }
+.compact-quantity { font-family:"SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace; color:#73766B; font-size:22rpx; letter-spacing:-.6rpx; line-height:1.4; }
+.compact-price { font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:24rpx; letter-spacing:-.8rpx; line-height:1.4; font-variant-numeric:tabular-nums; }
+.compact-item .options { font-size:22rpx; line-height:1.4; }
+.compact-single .compact-item { width:100%; }
+.compact-single .compact-photo { width:120rpx; height:116rpx; }
+.receipt-compact .totals { padding:18rpx 0; border-top:1rpx solid #B7B7AB; border-bottom:1rpx solid #B7B7AB; }
+.receipt-compact .total { margin-top:0; }
+.receipt-compact .total-value { font-size:43rpx; }
+.receipt-compact .state-section,.receipt-compact .refund-section { padding:8rpx 0; border-bottom:0; }
+.receipt-compact .meta-row { margin:4rpx 0; font-size:22rpx; }
+.receipt-compact .receipt-hint { margin-top:8rpx; font-size:23rpx; }
+.receipt-compact .open-receipt { padding:14rpx 0; }
+@media (max-width:350px) { .receipt { padding:0 26rpx; } .meta-row,.issue,.options,.unit,.pair,.item-prices,.section-caption { font-size:26rpx; } .photo-caption { font-size:24rpx; } .headline { font-size:70rpx; } .edition,.thanks,.line-head,.open-receipt text:first-child { font-size:26rpx; } }
+
+/* Continue the paper surface into the checkout page's existing controls. */
+.receipt-joined-footer { border-bottom:0; }
+.receipt-joined-footer .state-section { padding:14rpx 0; }
+.receipt-joined-footer .receipt-hint { margin-top:12rpx; font-size:23rpx; }

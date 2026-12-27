@@ -1,0 +1,9 @@
+<view class="name {{align === 'left' ? 'align-left' : ''}} {{compact ? 'compact' : ''}}" role="text" aria-label="{{text}}">
+  <view wx:if="{{bitmap}}" class="bitmap" style="{{background}}" aria-hidden="true"></view>
+  <view wx:else class="mixed" style="{{mixedStyle}}" aria-hidden="true">
+    <block wx:for="{{runs}}" wx:key="key">
+      <view wx:if="{{item.bitmap}}" class="pixel-run" style="{{item.background}}"></view>
+      <text wx:else class="fallback {{index === runs.length - 1 ? 'fallback-tail' : 'fallback-mid'}}">{{item.text}}</text>
+    </block>
+  </view>
+</view>

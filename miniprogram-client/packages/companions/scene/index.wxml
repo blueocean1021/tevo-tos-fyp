@@ -1,0 +1,8 @@
+<view class="companions" aria-hidden="true">
+  <view class="scene {{ready ? 'ready' : ''}}">
+    <view class="actor veno"><image class="sheet" src="/packages/companions/assets/veno.png" mode="scaleToFill" style="left:{{-(veno % 2) * 100}}%;top:{{veno > 1 ? -100 : 0}}%;" data-name="veno" bindload="onAssetLoad" binderror="onAssetError" /></view>
+    <view class="actor nono"><image class="sheet" src="/packages/companions/assets/nono.png" mode="scaleToFill" style="left:{{-(nono % 2) * 100}}%;top:{{nono > 1 ? -100 : 0}}%;" data-name="nono" bindload="onAssetLoad" binderror="onAssetError" /></view>
+    <image class="plate" src="/packages/companions/assets/plate.png" mode="scaleToFill" data-name="plate" bindload="onAssetLoad" binderror="onAssetError" />
+    <image class="cake" src="/packages/companions/assets/cake.png" mode="scaleToFill" data-name="cake" bindload="onAssetLoad" binderror="onAssetError" />
+  </view>
+</view>

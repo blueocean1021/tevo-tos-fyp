@@ -1,0 +1,72 @@
+/* The English face is set as a separate print layout. Sizes use the measured
+   ticket width, so web and WeChat wrap the same copy at the same proportions. */
+.voucher.voucher--en .product-name {
+  font-family: "Copperplate", "Copperplate Gothic", Baskerville, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  text-indent: 0;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  white-space: normal;
+  text-wrap: balance;
+}
+.voucher.voucher--en .voucher-name {
+  font: 400 calc(var(--u)*2.35)/1.12 "Copperplate", "Copperplate Gothic", Baskerville, Georgia, serif;
+  font-size:max(9px,calc(var(--u)*2.35));
+  letter-spacing: 0;
+}
+.voucher.voucher--en[data-group="food"] .name-part {display:inline}
+.voucher--en .quantity {font:500 calc(var(--u)*2.65)/1.15 "Copperplate","Copperplate Gothic",Georgia,serif;font-size:max(10px,calc(var(--u)*2.65));letter-spacing:0}
+.voucher--en .points {font:400 calc(var(--u)*2.4)/1.1 "Copperplate","Copperplate Gothic",Georgia,serif;font-size:max(9px,calc(var(--u)*2.4));letter-spacing:0}
+.voucher--en .point-number {font-size:max(10px,calc(var(--u)*3.15))}
+
+/* Engraved plate and facing legend. */
+.voucher--en.design-atlas .edition-frame {width:40%}
+.voucher--en.design-atlas .edition-art {width:38%}
+.voucher--en.design-atlas .imprint {left:49%}
+.voucher--en.design-atlas .titles {left:49%;width:47%;top:53%;bottom:auto;transform:translateY(-50%)}
+.voucher.voucher--en.design-atlas .product-name {
+  font-size:calc(var(--u)*4.55);line-height:1.03;letter-spacing:-.035em;margin:0 0 calc(var(--u)*1.25)
+}
+.voucher--en.design-atlas .print-guide {display:none}
+.voucher--en.design-atlas .caption {justify-content:flex-end}
+
+/* The photographic strip leaves a two-line title field underneath. */
+.voucher--en.design-showprint .edition-art,.voucher--en.design-showprint .press-foil {height:37%}
+.voucher--en.design-showprint .edition-frame {bottom:37.5%}
+.voucher.voucher--en.design-showprint .product-name {
+  top:80%;right:5.5%;transform:translateY(-50%);
+  font-size:calc(var(--u)*5.25);line-height:.99;letter-spacing:-.035em
+}
+
+/* Carry the same typography across the ship's manifest and the full-width stage bill. */
+.voucher--en.design-passage .edition-art {width:48%;height:56%;top:29%}
+.voucher--en.design-passage .voucher-name-line {left:53.5%;top:29%}
+.voucher.voucher--en.design-passage .product-name {
+  left:53.5%;right:4.5%;top:62%;transform:translateY(-50%);
+  font-size:calc(var(--u)*4.05);line-height:1.04;letter-spacing:-.035em
+}
+.voucher--en.design-theatre .edition-art {top:10%;height:30%}
+.voucher--en.design-theatre .titles {bottom:19%;left:9%;right:9%}
+.voucher.voucher--en.design-theatre .product-name {
+  font-size:calc(var(--u)*5.3);line-height:1.02;letter-spacing:-.03em;
+  margin:0 0 calc(var(--u)*1.05)
+}
+.voucher--en.design-theatre .print-guide {bottom:13.5%}
+
+/* Left-hand title leaf, right-hand illustration and colophon. */
+.voucher--en.design-bookplate .imprint {left:13%;top:10%}
+.voucher--en.design-bookplate .edition-art {left:57%;width:37%;top:23%;height:48%}
+.voucher--en.design-bookplate .printed-arc {left:56%;width:38%;top:20%;height:54%}
+.voucher--en.design-bookplate .titles {left:13%;top:50%;width:43%;height:auto;bottom:auto;transform:translateY(-50%)}
+.voucher.voucher--en.design-bookplate .product-name {
+  font-size:calc(var(--u)*4.25);line-height:1.04;letter-spacing:-.035em
+}
+.voucher--en.design-bookplate .voucher-name-line {position:static;margin-top:calc(var(--u)*1.5)}
+.voucher--en.design-bookplate .print-guide {left:13%}
+
+/* The lower cloth band belongs to the title; the voucher type joins the upper imprint. */
+.voucher--en.design-manuscript .voucher-name-line {top:6%;right:5.2%;color:#263d75}
+.voucher.voucher--en.design-manuscript .product-name {
+  left:5.2%;right:5.2%;top:83%;transform:translateY(-50%);
+  font-size:calc(var(--u)*4.9);line-height:1.02;letter-spacing:-.025em
+}

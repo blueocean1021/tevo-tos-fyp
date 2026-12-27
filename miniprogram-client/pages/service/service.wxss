@@ -1,0 +1,27 @@
+.page { min-height: 100vh; background: #F1EBDE; padding: 24rpx 32rpx 60rpx; box-sizing: border-box; }
+
+.head { display: flex; align-items: center; justify-content: space-between; padding: 12rpx 8rpx 28rpx; }
+.h-cn { font-size: 40rpx; font-weight: 800; color: #1C1A17; }
+.h-en { font-size: 20rpx; color: #ADA496; letter-spacing: 3rpx; margin-top: 4rpx; }
+.h-table { font-size: 24rpx; color: #6E655A; background: #E6DCCC; padding: 8rpx 24rpx; border-radius: 999rpx; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.svc { width: 48.5%; box-sizing: border-box; background: #FBF7EF; border: 1rpx solid #FBF7EF; border-radius: 24rpx; padding: 36rpx 24rpx 30rpx; margin-bottom: 22rpx; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.svc.read { border-color: #6E1212; background: #F6ECEA; }
+.svc-ic { width: 64rpx; height: 64rpx; background-repeat: no-repeat; background-position: center; background-size: contain; margin-bottom: 18rpx; }
+.svc-name { font-size: 29rpx; font-weight: 700; color: #1C1A17; }
+.svc-en { font-size: 19rpx; color: #ADA496; letter-spacing: 1rpx; margin-top: 8rpx; }
+.svc-badge { font-size: 21rpx; color: #9A7B3C; margin-top: 8rpx; }
+.svc-badge.read { color: #6E1212; font-weight: 600; }
+
+.tip { margin-top: 14rpx; padding: 0 12rpx; font-size: 23rpx; color: #9A9184; line-height: 1.7; text-align: center; }
+
+/* —— 服务图标（酒红线性） —— */
+.ic-fire { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c1.4 3 4 4.6 4 8a4 4 0 0 1-8 0c0-1.6.7-2.7 1.6-3.6C9.4 9 11 7.2 12 3z'/%3E%3C/svg%3E"); }
+.ic-water { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 4c2.6 3.8 4.3 5.8 4.3 8.6a4.3 4.3 0 0 1-8.6 0C7.7 9.8 9.4 7.8 12 4z'/%3E%3C/svg%3E"); }
+.ic-hose { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 9c2.2 0 2.5 8 5.3 8s3-8 5.2-8'/%3E%3Ccircle cx='19' cy='9' r='1.6'/%3E%3C/svg%3E"); }
+.ic-tissue { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='9' rx='2'/%3E%3Cpath d='M9.3 10c0-2.6 5.4-2.6 5.4 0'/%3E%3C/svg%3E"); }
+.ic-cup { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M7 8h9v6a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4z'/%3E%3Cpath d='M16 9h2a2 2 0 0 1 0 4h-2'/%3E%3C/svg%3E"); }
+.ic-ice { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='4.5' y='4.5' width='9' height='9' rx='1.6'/%3E%3Crect x='10.5' y='10.5' width='9' height='9' rx='1.6'/%3E%3C/svg%3E"); }
+.ic-tray { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13h17'/%3E%3Cpath d='M6 13a6 6 0 0 1 12 0'/%3E%3Cpath d='M12 7v0.2'/%3E%3C/svg%3E"); }
+.ic-bell { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E1212' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h14'/%3E%3Cpath d='M7 17v-3a5 5 0 0 1 10 0v3'/%3E%3Cpath d='M12 6V5'/%3E%3C/svg%3E"); }

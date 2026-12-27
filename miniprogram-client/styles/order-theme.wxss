@@ -1,0 +1,10 @@
+/* Local order-flow theme: company neutrals + existing Tévo Lounge maroon. */
+.page {
+  --tevo-cjk:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --tevo-order-red:#600000;
+  --tevo-order-red-soft:#f4e7e2;
+  --tevo-order-ink:#1a2238;
+  --tevo-order-muted:#3c465e;
+  --tevo-order-paper:#f2efe8;
+  --tevo-order-card:#fffdf8;
+}

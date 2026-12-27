@@ -1,0 +1,97 @@
+<view class="tab-page-motion {{pageMotion}} page">
+  <image class="member-background" src="/images/member/member-background.jpg" mode="aspectFill" aria-hidden="true"></image>
+  <view class="member-heading">
+    <view class="member-name"><pixel-name text="{{!loggedIn ? t.me_login : (loading ? t.loading : (loadError ? t.me_load_fail : (profile.card_name || t.me_set_name)))}}" color="#30372C" /></view>
+    <image class="member-title" src="/images/member/manage-your-card.svg" mode="aspectFit" aria-label="Manage Your Card"></image>
+  </view>
+  <view class="card-stage">
+    <member-card id="memberCard" style="{{pickerTarget ? 'visibility:hidden' : ''}}" active="{{cardActive}}" suspended="{{pickerTarget || showProfile || showAccountServices || showMemberJoin || showPoints || showPointsShop}}" theme="{{cardTheme}}" lang="{{lang}}"
+      nickname="{{loggedIn && !loading && !loadError ? (profile.card_name || '—') : '—'}}" member-id="{{loggedIn ? memberNumber : ''}}"
+      phone-masked="{{loggedIn && !loading && !loadError && profile.phone_verified && profile.phone_bound ? (profile.phone_masked || '—') : '—'}}"
+      birthday="{{loggedIn && !loading && !loadError ? (profile.birthday || '') : ''}}"
+      points-text="{{loggedIn && !loading && !pointsErrorText && (!limitedAccount || pointsPreview) ? pointsBalance : '—'}}"
+      loading="{{loading}}"
+      owned-themes="{{ownedThemes}}" bindthemechange="onCardThemeChange" bindflipchange="onCardFlipChange" bindcopymemberid="copyMemberId" />
+  </view>
+  <view class="member-actions">
+    <button class="member-action" bindtap="openOrders"><view class="action-disc"><view class="ic ic-orders"></view></view><text>{{lang === 'en' ? 'Orders' : '订单'}}</text></button>
+    <button class="member-action" bindtap="goPointsHistory" aria-label="{{t.me_points_detail}}"><view class="action-disc"><view class="ic ic-gem"></view></view><text>{{t.me_points_detail}}</text></button>
+    <button class="member-action" bindtap="openProfile" aria-label="{{t.me_personal_info}}"><view class="action-disc"><view class="ic ic-person"></view></view><text>{{t.me_personal_info}}</text></button>
+  </view>
+</view>
+
+<view wx:if="{{showAccountServices}}" class="profile-backdrop" bindtap="closeAccountServices">
+  <view class="profile-mask" catchtouchmove="stopProfileEvent"></view>
+  <view class="profile-sheet {{!loggedIn ? 'profile-sheet-guest' : ''}}" catchtap="stopProfileEvent" role="dialog" aria-label="{{t.me_personal_info}}">
+    <view class="profile-heading"><text>{{lang === 'en' ? 'Account & services' : '账户与服务'}}</text><button class="profile-close" bindtap="closeAccountServices" aria-label="{{t.me_close_profile}}">×</button></view>
+    <scroll-view class="profile-body" scroll-y>
+      <block wx:if="{{loggedIn}}">
+      <view class="profile-field"><text>{{t.me_member_id}}</text><button class="profile-value" bindtap="copyMemberId" disabled="{{!memberNumber || refreshing || loadError}}">{{memberNumber || '—'}} <text wx:if="{{memberNumber}}">{{t.me_copy_id}}</text></button></view>
+      <view class="profile-field">
+        <text>{{t.phone_account_label}}</text>
+        <button wx:if="{{profile.phone_verified && profile.phone_bound}}" class="profile-value" bindtap="managePhone">{{profile.phone_masked}} ›</button>
+        <button wx:else class="profile-bind-btn" open-type="getPhoneNumber" bindgetphonenumber="onBindPhone" loading="{{bindingPhone}}" disabled="{{bindingPhone || loading}}">{{bindingPhone ? t.phone_binding : t.phone_bind_action}}</button>
+      </view>
+      <view wx:if="{{phoneBindError}}" class="member-feedback" aria-role="alert"><text>{{phoneBindError}}</text></view>
+      </block>
+      <view wx:if="{{loggedIn && (!limitedAccount || pointsPreview)}}" class="member-points-strip" bindtap="goPoints" role="button"><text>{{t.me_points}}</text><text class="points-value">{{!pointsErrorText ? pointsBalance : '—'}}<text class="points-arrow"> ↗</text></text></view>
+      <view wx:if="{{loading || loadError || pointsErrorText}}" class="member-feedback" aria-role="alert"><text>{{loading ? t.loading : (loadErrorText || pointsErrorText)}}</text><button wx:if="{{!loading}}" class="text-link" bindtap="_load">{{t.retry}} ↻</button></view>
+      <block wx:if="{{!loggedIn}}"><button class="login-btn" bindtap="goLogin">{{t.me_login}} →</button><view class="guest-hint">{{sessionErrorText || t.me_guest_hint}}</view></block>
+      <view wx:if="{{loggedIn}}" class="membership-card">
+        <view wx:if="{{membershipState === 'loading'}}" class="membership-state-copy">{{t.join_loading}}</view>
+        <block wx:elif="{{membershipState === 'not_enrolled'}}">
+          <view class="membership-entry-head">
+            <view><view class="membership-entry-title">{{t.member_not_joined_title}}</view><view class="membership-entry-copy">{{t.member_not_joined_copy}}</view></view>
+            <button class="membership-action" bindtap="openMembership">{{membershipNeedsPhone ? t.member_bind_join : t.member_join_action}}</button>
+          </view>
+        </block>
+        <block wx:elif="{{membershipState === 'phone_required'}}">
+          <view class="membership-entry-head">
+            <view><view class="membership-entry-title">{{t.member_phone_required_title}}</view><view class="membership-entry-copy">{{t.member_phone_required_copy}}</view></view>
+            <button class="membership-action" bindtap="openMembership">{{t.member_bind_activate}}</button>
+          </view>
+        </block>
+        <block wx:elif="{{membershipState === 'enrolled'}}">
+          <view class="membership-entry-head">
+            <view><view class="membership-entry-title">{{t.member_profile_title}}</view><view class="membership-entry-copy">{{t.member_active_copy}}</view></view>
+            <text class="membership-active">{{t.member_active_badge}}</text>
+          </view>
+        </block>
+        <view wx:elif="{{membershipState === 'revoked'}}" class="membership-state-copy">{{t.member_revoked_copy}}</view>
+        <view wx:else class="membership-entry-head">
+          <text class="membership-state-copy">{{membershipErrorText || t.join_unavailable}}</text>
+          <text class="text-link" bindtap="_load">{{t.retry}} ↻</text>
+        </view>
+        <view wx:if="{{!loading && !loadError && membershipState === 'enrolled' && profile.phone_verified && profile.phone_bound}}" class="membership-phone-row">
+          <view><view class="membership-phone-label">{{t.phone_account_label}}</view>
+            <view class="membership-phone-value">{{profile.phone_masked}}</view>
+          </view>
+          <text class="text-link" bindtap="managePhone">{{t.phone_manage}}</text>
+        </view>
+      </view>
+      <view wx:if="{{loginPilot}}" class="guest-hint">{{t.login_pilot_hint}}</view>
+      <view wx:if="{{limitedAccount && loggedIn && (loadError || pointsErrorText)}}" class="text-link" bindtap="_load">{{t.retry}} ↻</view>
+      <button wx:if="{{loggedIn && !limitedAccount}}" class="records-link" bindtap="goRecords">{{t.me_records}} <text>↗</text></button>
+      <view class="section-label">{{t.me_settings}}</view>
+      <view class="rows">
+        <view class="rowi" bindtap="onSwitchLang"><view class="language-icon">{{lang === 'en' ? 'A' : '文'}}</view><text class="ri-t">{{t.me_lang}}</text><text class="ri-soon">{{langLabel}}</text><view class="ic ic-chev"></view></view>
+        <block wx:if="{{loggedIn}}"><view class="divider-beige"></view><view class="rowi" bindtap="onLogout"><text class="ri-t logout-t">{{t.me_logout}}</text><view class="ic ic-chev"></view></view></block>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<member-join show="{{showMemberJoin}}" skip-profile="{{joinSkipProfile}}" binddone="onMembershipDone" />
+
+<member-profile-sheet show="{{showProfile}}" nickname="{{profile.nickname}}" gender="{{profile.gender || 0}}" birthday="{{profile.birthday || ''}}" phone-masked="{{profile.phone_verified && profile.phone_bound ? profile.phone_masked : ''}}" binding-phone="{{bindingPhone}}" phone-error="{{phoneBindError}}" can-join-membership="{{membershipState === 'not_enrolled' || membershipState === 'phone_required'}}" can-logout="{{loggedIn}}" member-id="{{memberNumber}}" busy="{{savingProfile}}" lang="{{lang}}" bindsave="onProfileSave" bindbindphone="onBindPhone" bindjoinmembership="openMembership" bindclose="closeProfile" bindservices="openAccountServices" bindlogout="onLogout" />
+<member-points-sheet show="{{showPoints}}" lang="{{lang}}" bindclose="closePoints" />
+
+<view wx:if="{{showPointsShop}}" class="profile-backdrop" bindtap="closePointsShop">
+  <view class="profile-mask" catchtouchmove="stopProfileEvent"></view>
+  <view class="profile-sheet shop-sheet" catchtap="stopProfileEvent" role="dialog" aria-label="{{lang === 'en' ? 'Points shop' : '积分商城'}}">
+    <view class="profile-heading"><text>{{lang === 'en' ? 'Points shop' : '积分商城'}}</text><button class="profile-close" bindtap="closePointsShop" aria-label="{{t.me_close_profile}}">×</button></view>
+    <view class="shop-message">{{lang === 'en' ? 'The points shop is in development.' : '积分商城开发中'}}</view>
+  </view>
+</view>
+
+<starter-picker points-text="{{pointsBalance}}" wx:if="{{pickerTarget}}" id="starterPicker" lang="{{lang}}" target="{{pickerTarget}}" saving="{{savingStarter}}" bindpick="onStarterPick" bindlanded="onStarterLanded" />

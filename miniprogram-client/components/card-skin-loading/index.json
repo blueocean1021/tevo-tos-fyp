@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "card-skeleton": "/components/card-skeleton/index"
+  }
+}

@@ -1,0 +1,5 @@
+.agreement { margin: 12rpx 0 24rpx; color: #6E655A; font-size: 24rpx; line-height: 1.9; text-align: center; }
+.agreement-choice, .agreement-label { display: inline; }
+.agreement-label { padding: 16rpx 0; }
+checkbox { vertical-align: middle; transform: scale(.8); }
+.agreement-link { color: #6E1212; text-decoration: underline; padding: 12rpx 0; }

@@ -1,0 +1,8 @@
+<view class="agreement">
+  <checkbox-group bindchange="onChange" class="agreement-choice">
+    <label class="agreement-label"><checkbox value="agree" checked="{{checked}}" color="#6E1212" /><text>{{lang === 'en' ? 'I have read and agree to' : '我已阅读并同意'}}</text></label>
+  </checkbox-group>
+  <text class="agreement-link" catchtap="openService" aria-role="link">{{lang === 'en' ? 'Terms of Service' : '《用户服务协议》'}}</text>
+  <text>{{lang === 'en' ? ' and ' : '及'}}</text>
+  <text class="agreement-link" catchtap="openPrivacy" aria-role="link">{{lang === 'en' ? 'Privacy Policy' : '《隐私政策》'}}</text>
+</view>

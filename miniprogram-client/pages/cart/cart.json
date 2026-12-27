@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "购物车",
+  "navigationBarBackgroundColor": "#f2efe8",
+  "navigationBarTextStyle": "black",
+  "usingComponents": { "login-popup": "/components/login-popup/index" }
+}

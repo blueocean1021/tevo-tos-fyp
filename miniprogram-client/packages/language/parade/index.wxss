@@ -1,0 +1,20 @@
+:host{display:block}
+.preload,.motion-preference{position:absolute;left:-10px;top:-10px;width:1px;height:1px;pointer-events:none;opacity:.01}
+.parade,.turtle-overlay{position:fixed;inset:0;z-index:11000;overflow:hidden}
+.paper-veil{position:absolute;inset:0;background:#f6f2e8;animation:paper-pass 2440ms linear both}
+.pet-runner{position:absolute;left:0;top:0;animation-name:pet-cross;animation-timing-function:cubic-bezier(.35,0,.35,1);animation-fill-mode:both}
+.pet-bounce{width:100%;height:100%;animation:pet-bound 440ms ease-in-out infinite}
+.pet-frame{width:100%;height:100%;position:relative;overflow:hidden}
+.mirrored{transform:scaleX(-1)}
+.atlas{position:absolute;width:400%;height:400%;max-width:none}
+.turtle-overlay{pointer-events:none}
+.late-turtle{position:absolute;left:0;bottom:calc(104px + env(safe-area-inset-bottom));width:80px;height:80px;pointer-events:none;animation:turtle-cross 5800ms 120ms linear both}
+.late-turtle.returning{animation-name:turtle-return}
+.turtle-steps{animation:turtle-steps 1000ms steps(1,end) infinite}
+@keyframes paper-pass{0%,12%,100%{opacity:0}39%{opacity:.92}48%{opacity:1}58%{opacity:.96}87%{opacity:0}}
+@keyframes pet-cross{0%{transform:translate3d(var(--sx),var(--sy),0)}39%{transform:translate3d(var(--ax),var(--ay),0)}49%{transform:translate3d(var(--mx),var(--my),0)}59%{transform:translate3d(var(--bx),var(--by),0)}100%{transform:translate3d(var(--ex),var(--ey),0)}}
+@keyframes pet-bound{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6%) rotate(2deg)}}
+@keyframes turtle-cross{from{transform:translateX(-84px)}to{transform:translateX(calc(var(--window) + 4px))}}
+@keyframes turtle-return{from{transform:translateX(calc(var(--window) + 4px))}to{transform:translateX(-84px)}}
+@keyframes turtle-steps{0%{left:0;top:-100%}12.5%{left:-100%;top:-100%}25%{left:-200%;top:-100%}37.5%{left:-300%;top:-100%}50%{left:0;top:-200%}62.5%{left:-100%;top:-200%}75%{left:-200%;top:-200%}87.5%{left:-300%;top:-200%}}
+@media(prefers-reduced-motion:reduce){.motion-preference{opacity:0}.parade,.turtle-overlay{display:none}}

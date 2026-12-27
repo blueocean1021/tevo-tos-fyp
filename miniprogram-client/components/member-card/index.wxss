@@ -1,0 +1,44 @@
+:host { display:block; width:100%; height:100%; }
+.deck { position:relative; width:100%; height:100%; perspective:1600rpx; touch-action:none; user-select:none; }
+.card-slot { position:absolute; inset:0; color:#354039; border-radius:24rpx; perspective:1600rpx; transform-origin:50% 50%; transition-property:transform; transition-timing-function:cubic-bezier(.22,.68,.25,1); }
+.primary { z-index:2; }
+.incoming { z-index:1; pointer-events:none; }
+
+.card-body { position:absolute; inset:0; border-radius:24rpx; transform-style:preserve-3d; }
+.turner { position:absolute; inset:0; transform-style:preserve-3d; transition:transform 600ms cubic-bezier(.22,.72,.18,1); }
+.flipped .turner { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; border-radius:24rpx; overflow:hidden; border:1rpx solid #FFFFFBD0; box-sizing:border-box; -webkit-backface-visibility:hidden; backface-visibility:hidden; background:linear-gradient(112deg,#c6cdc7,#f4f5ee 19%,#b9c2bb 42%,#ebeee7 61%,#cdd3cb 80%,#f5f5ea); box-shadow:inset 0 2rpx 2rpx #FFFFFFE0,inset -2rpx -2rpx 2rpx #535D5838; }
+.front { transform:translateZ(1px); }
+.back { transform:rotateY(180deg) translateZ(1px); }
+
+/* One shared floating layer keeps both swipe slots on the same phase.
+   Shadow stays on the page plane; flip and swipe own separate transforms. */
+.ambient-float { position:absolute; inset:0; transform-style:preserve-3d; animation:card-float 5.6s ease-in-out infinite; }
+.ambient-shadow { position:absolute; inset:14rpx 6rpx 0; border-radius:28rpx; background:#7C857D; filter:blur(24rpx); opacity:.15; pointer-events:none; transform:translate3d(0,9px,0) scale(.99); animation:card-shadow 5.6s ease-in-out infinite; }
+.surface-glare { animation:card-sheen 5.6s ease-in-out infinite; }
+@keyframes card-float {
+  0%,50%,100% { transform:translate3d(0,0,0) rotate(0deg); }
+  22%,28% { transform:translate3d(0,-3px,0) rotate(-.35deg); }
+  72%,78% { transform:translate3d(0,3px,0) rotate(.35deg); }
+}
+@keyframes card-shadow {
+  0%,50%,100% { opacity:.15; transform:translate3d(0,9px,0) scale(.99); }
+  22%,28% { opacity:.12; transform:translate3d(0,10px,0) scale(1.015); }
+  72%,78% { opacity:.18; transform:translate3d(0,8px,0) scale(.975); }
+}
+@keyframes card-sheen {
+  0%,50%,100% { opacity:.62; }
+  22%,28% { opacity:.66; }
+  72%,78% { opacity:.58; }
+}
+.ambient-paused .ambient-float,.ambient-paused .ambient-shadow,.ambient-paused .surface-glare { animation-play-state:paused; }
+.motion-reduced .ambient-float,.motion-reduced .ambient-shadow,.motion-reduced .surface-glare { animation:none; }
+.motion-reduced .turner,.motion-reduced .card-slot { transition:none!important; }
+@media(prefers-reduced-motion:reduce) {
+  .ambient-float,.ambient-shadow,.surface-glare { animation:none; }
+  .turner,.card-slot { transition:none!important; }
+}
+
+.face {border:0;background:transparent;box-shadow:none;}
+.member-card-skin {position:absolute;inset:0;}
+

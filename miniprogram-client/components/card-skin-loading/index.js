@@ -1,0 +1,12 @@
+Component({
+  properties:{lang:String,paused:Boolean,reducedMotion:Boolean},data:{retrying:false,failed:false},
+  lifetimes:{
+    attached(){this._attached=true;this._retryTimer=setTimeout(()=>{if(this._attached)this.setData({failed:true});},8000);},
+    detached(){this._attached=false;clearTimeout(this._retryTimer);}
+  },
+  methods:{retry(){
+    if(this.data.retrying)return;
+    this.setData({retrying:true});
+    this.triggerEvent('skinretry');
+  }}
+});

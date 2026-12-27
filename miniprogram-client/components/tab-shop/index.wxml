@@ -1,0 +1,1 @@
+<reward-panel id="shop-reward-panel" wx:if="{{lang}}" lang="{{lang}}" initial-scene="shop" pane="{{true}}" />

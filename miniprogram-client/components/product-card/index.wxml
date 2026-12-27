@@ -1,0 +1,104 @@
+<wxs src="../../utils/product-sheet.wxs" module="sheetMotion" />
+<view class="mask maskon" catchtap="close" catchtouchmove="noop">
+  <view class="sheet sheeton {{morphEnabled ? 'sheet--morph' : 'sheet--static'}}" catchtap="noop" aria-role="dialog" aria-label="{{item.name}}">
+    <view class="sheet-top-actions">
+      <view class="sheet-action-btn sheet-close {{adding ? 'is-disabled' : ''}}" catchtap="close" aria-role="button" aria-disabled="{{adding}}" aria-label="{{t.recommend_close}}">
+        <view class="sheet-ic-down"></view>
+      </view>
+    </view>
+    <view class="sheet-morph-header js-sheet-header">
+      <view class="sheet-header-clip">
+        <view class="sheet-header-bg js-sheet-header-bg"><view class="sheet-header-line js-sheet-header-line"></view></view>
+      </view>
+      <view class="sheet-hero js-sheet-hero {{imageError || !morphEnabled ? 'is-interactive' : ''}} {{!morphEnabled && (staticUnframed || imageError || !imageUrl) ? 'is-unframed' : ''}}" catchtap="{{!morphEnabled ? 'previewImg' : ''}}">
+        <sheet-cutout-img wx:if="{{morphEnabled && cutoutId && cutoutPkg === 1 && !cutoutFailed}}" class="sheet-img" sku-id="{{cutoutId}}" bind:cutoutload="onCutoutLoad" bind:cutouterror="onCutoutError" />
+        <sheet-cutout-food wx:elif="{{morphEnabled && cutoutId && cutoutPkg === 2 && !cutoutFailed}}" class="sheet-img" sku-id="{{cutoutId}}" bind:cutoutload="onCutoutLoad" bind:cutouterror="onCutoutError" />
+        <sheet-cutout-coffee wx:elif="{{morphEnabled && cutoutId && cutoutPkg === 3 && !cutoutFailed}}" class="sheet-img" sku-id="{{cutoutId}}" bind:cutoutload="onCutoutLoad" bind:cutouterror="onCutoutError" />
+        <image wx:elif="{{imageUrl && !imageError}}" class="sheet-img" src="{{imageUrl}}" data-src="{{imageUrl}}" data-attempt="{{imageAttempt}}" binderror="onImageError" mode="{{imageMode || 'aspectFit'}}" />
+        <view wx:elif="{{imageError}}" class="sheet-img menu-image-placeholder" catchtap="retryImage" aria-role="button">{{t.menu_image_retry}}</view>
+        <view wx:else class="sheet-img menu-image-placeholder">{{t.menu_image_pending}}</view>
+        <view wx:if="{{(morphEnabled && cutoutId && !cutoutFailed) || (imageUrl && !imageError)}}" class="sheet-zoom js-sheet-zoom">{{t.sheet_zoom}}</view>
+      </view>
+      <view class="sheet-title-block js-sheet-title">
+        <view class="sname">{{item.name}}</view>
+        <view wx:if="{{item.en && item.en !== item.name}}" class="sen">{{item.en}}</view>
+      </view>
+    </view>
+    <scroll-view class="sheet-body" scroll-y enhanced="{{true}}" bounces="{{true}}" show-scrollbar="{{false}}" scroll-top="{{sheetScrollTop}}" scroll-with-animation="{{sheetScrollAnim}}" data-win-width="{{sheetWinWidth}}" data-open-gen="{{sheetOpenGen}}" data-morph-enabled="{{morphEnabled ? '1' : '0'}}" change:data-open-gen="{{sheetMotion.resetOnGen}}" bindscroll="{{sheetMotion.onScroll}}" bindtouchstart="onSheetTouchStart">
+      <view class="sheet-first-fold">
+        <view class="sheet-scroll-spacer"><view wx:if="{{morphEnabled}}" class="sheet-hero-hit" bindtap="previewImg"></view></view>
+        <view wx:if="{{item.cardImages.length > 1}}" class="card-image-tabs js-sheet-card-tabs">
+          <view wx:for="{{item.cardImages}}" wx:key="url" class="card-image-tab {{imageIndex === index ? 'selected' : ''}}" data-index="{{index}}" bindtap="selectCardImage" aria-role="button">{{item.kind === 'menu_card_front' ? t.menu_card_front : t.menu_card_back}}</view>
+        </view>
+        <view wx:if="{{hasIngBlock}}" class="sheet-ing-block">
+          <view class="sheet-ing-label">{{t.sheet_ingredients_label}}</view>
+          <view wx:if="{{!descExpanded}}" class="sheet-ing-summary">{{summaryText}}</view>
+          <view wx:else class="sheet-ing-expanded">
+            <view wx:if="{{item.flavorFamily}}" class="sheet-ing-family">{{item.flavorFamily}}</view>
+            <view wx:if="{{item.tastingNotes && item.tastingNotes.length}}">
+              <view wx:for="{{item.tastingNotes}}" wx:key="label" class="sheet-ing-note"><text class="sheet-ing-note-k">{{item.label}}：</text><text class="sheet-ing-note-v">{{item.value}}</text></view>
+            </view>
+            <view wx:elif="{{item.desc}}" class="sheet-ing-note">{{item.desc}}</view>
+            <view wx:if="{{item.story}}" class="sstory">{{item.story}}</view>
+          </view>
+          <view wx:if="{{descCollapsible}}" class="sheet-ing-toggle" catchtap="toggleDesc" aria-role="button">
+            <text>{{descExpanded ? t.sheet_collapse : t.sheet_expand}}</text>
+            <view class="sheet-ic-chev {{descExpanded ? 'is-up' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+      <view class="sheet-options-stage">
+        <view wx:if="{{!readOnly}}" class="sheet-qty-row">
+          <view class="sheet-qty-label">{{t.sheet_qty}}</view>
+          <view class="sstepper">
+            <view class="ssbtn ssbtn-minus {{adding || qty <= 1 ? 'is-disabled' : ''}}" catchtap="minus" aria-role="button" aria-disabled="{{adding || qty <= 1}}" aria-label="{{t.recommend_decrease}}">－</view>
+            <view class="ssnum">{{qty}}</view>
+            <view class="ssbtn ssbtn-plus {{adding || paymentPilot ? 'is-disabled' : ''}}" catchtap="plus" aria-role="button" aria-disabled="{{adding || paymentPilot}}" aria-label="{{t.recommend_increase}}">＋</view>
+          </view>
+        </view>
+        <block wx:if="{{morphEnabled}}">
+          <view wx:for="{{item.modifiers}}" wx:key="id" wx:for-item="group" class="sgroup">
+            <view class="sglabel">{{group.name}}<text wx:if="{{group.required || group.type === 'single'}}" class="sgreq"><text class="sgreq-star">*</text>{{t.sheet_required}}</text><text wx:elif="{{group.type === 'multi'}}" class="sgm">{{t.sheet_multi}}</text></view>
+            <view class="schips">
+              <view wx:for="{{group.options}}" wx:key="id" wx:for-item="option" class="schip {{selectedMap[group.id + ':' + option.id] ? 'on' : ''}} {{adding ? 'is-disabled' : ''}}" aria-disabled="{{adding}}" data-group="{{group.id}}" data-option="{{option.id}}" bindtap="onOptionTap" aria-role="button" aria-pressed="{{!!selectedMap[group.id + ':' + option.id]}}">{{option.name}}<text wx:if="{{option.price}}"> {{option.price > 0 ? '+' : ''}}<text class="currency-symbol">¥</text>{{option.price}}</text></view>
+            </view>
+          </view>
+        </block>
+        <view wx:if="{{item.takeawayNotice || item.servingVolumeMl}}" class="sheet-notes-grid">
+          <view wx:if="{{item.takeawayNotice}}" class="sheet-note-card {{item.takeawayNotice === 'unavailable' ? 'is-restricted' : ''}}">{{item.takeawayNotice === 'unavailable' ? t.sheet_takeaway_unavailable : t.sheet_takeaway_discouraged}}</view>
+          <view wx:if="{{item.servingVolumeMl}}" class="sheet-note-card">{{t.sheet_serving_tip}}{{item.servingVolumeMl}} ml</view>
+        </view>
+        <view wx:if="{{addError}}" class="add-error" aria-role="alert">{{addError}}</view>
+        <view style="height:40rpx"></view>
+      </view>
+    </scroll-view>
+    <view wx:if="{{hasMoreBelow}}" class="sheet-swipe-float js-sheet-swipe-hint" catchtap="scrollToSpecs" aria-role="button">
+      <text>{{t.sheet_swipe_more}}</text>
+      <view class="sheet-ic-chev is-up"></view>
+    </view>
+    <view class="sheet-foot">
+      <view class="sheet-foot-price">
+        <view class="sprice"><text class="currency-symbol">¥</text>{{totalPrice}}<text wx:if="{{unitText && qty === 1}}" class="price-unit"> / {{unitText}}</text></view>
+        <view wx:if="{{selectedSummary}}" class="sselected-sub">{{selectedSummary}}</view>
+        <view wx:if="{{item.mprice}}" class="smprice">{{t.member_price_tag}} <text class="currency-symbol">¥</text>{{item.mprice}}</view>
+      </view>
+      <view wx:if="{{!readOnly}}" class="saddbtn {{adding ? 'is-disabled' : ''}}" catchtap="addCart" aria-role="button" aria-disabled="{{adding}}">
+        <view class="ic ic-bag-w sheet-bag-ic"></view>
+        <text>{{adding ? t.recommend_adding : t.sheet_add}}</text>
+      </view>
+      <view wx:else class="saddbtn menu-preview-disabled">{{item.soldOut ? t.menu_soldout_today : t.menu_preview_readonly}}</view>
+    </view>
+  </view>
+</view>
+<view wx:if="{{showBig}}" class="bigmask" catchtouchmove="noop">
+  <movable-area class="big-area" scale-area>
+    <movable-view class="big-mv" direction="all" scale scale-min="1" scale-max="4" scale-value="1" out-of-bounds damping="50">
+      <sheet-cutout-img wx:if="{{morphEnabled && cutoutId && cutoutPkg === 1 && !cutoutFailed}}" class="big-img" sku-id="{{cutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig" />
+      <sheet-cutout-food wx:elif="{{morphEnabled && cutoutId && cutoutPkg === 2 && !cutoutFailed}}" class="big-img" sku-id="{{cutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig" />
+      <sheet-cutout-coffee wx:elif="{{morphEnabled && cutoutId && cutoutPkg === 3 && !cutoutFailed}}" class="big-img" sku-id="{{cutoutId}}" zoom="{{true}}" bind:cutouttap="closeBig" />
+      <image wx:else class="big-img" src="{{imageUrl}}" mode="aspectFit" catchtap="closeBig" />
+    </movable-view>
+  </movable-area>
+  <view class="big-close" catchtap="closeBig" aria-role="button" aria-label="{{t.recommend_close}}">✕</view>
+  <view class="big-tip">{{t.big_tip}}</view>
+</view>

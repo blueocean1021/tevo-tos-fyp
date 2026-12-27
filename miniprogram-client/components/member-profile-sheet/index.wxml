@@ -1,0 +1,34 @@
+<view wx:if="{{mounted}}" class="ms-overlay {{entered ? 'ms-entered' : ''}}">
+  <view class="ms-scrim" bindtap="close" catchtouchmove="stop"></view>
+  <view class="ms-sheet" role="dialog" aria-label="{{copy.title}}" catchtouchmove="stop">
+    <view class="ms-handle"></view>
+    <view class="ms-heading"><view><text class="ms-kicker">TÉVO · MEMBER</text><view class="ms-title">{{copy.title}}</view></view><button size="mini" class="ms-close" bindtap="close" disabled="{{busy || submitting}}" aria-label="{{copy.close}}"><view class="ms-close-icon" aria-hidden="true"></view></button></view>
+    <scroll-view class="ms-profile-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="ms-field-heading"><text>{{copy.nickname}}</text><text class="ms-name-count">{{count}} / 20</text></view>
+      <input class="ms-nickname" type="nickname" value="{{draft}}" maxlength="40" placeholder="{{copy.placeholder}}" placeholder-class="ms-placeholder" disabled="{{busy || submitting}}" bindinput="input" confirm-type="done" aria-label="{{copy.nickname}}" />
+      <view class="ms-field-heading ms-section"><text>{{copy.gender}} <text class="ms-optional">{{copy.optional}}</text></text></view>
+      <view class="ms-gender-options">
+        <button size="mini" class="{{genderDraft === 1 ? 'ms-selected' : ''}}" data-gender="1" bindtap="chooseGender" disabled="{{busy || submitting}}" aria-pressed="{{genderDraft === 1}}">{{copy.male}}</button>
+        <button size="mini" class="{{genderDraft === 2 ? 'ms-selected' : ''}}" data-gender="2" bindtap="chooseGender" disabled="{{busy || submitting}}" aria-pressed="{{genderDraft === 2}}">{{copy.female}}</button>
+        <button size="mini" class="{{genderDraft === 0 ? 'ms-selected' : ''}}" data-gender="0" bindtap="chooseGender" disabled="{{busy || submitting}}" aria-pressed="{{genderDraft === 0}}">{{copy.private}}</button>
+      </view>
+      <view class="ms-field-heading ms-section"><text>{{copy.birthday}} <text class="ms-optional">{{copy.optional}}</text></text></view>
+      <picker mode="date" value="{{birthdayDraft || '2000-01-01'}}" start="1900-01-01" end="{{today}}" bindchange="chooseBirthday" disabled="{{busy || submitting}}" aria-label="{{copy.birthday}}">
+        <view class="ms-birthday {{birthdayDraft ? 'ms-filled' : ''}}"><text>{{birthdayDraft || copy.birthdayPlaceholder}}</text><view class="ms-calendar" aria-hidden="true"></view></view>
+      </picker>
+      <button wx:if="{{birthdayDraft}}" size="mini" class="ms-clear-birthday" bindtap="clearBirthday" disabled="{{busy || submitting}}">{{copy.clearBirthday}}</button>
+      <view class="ms-info-row">
+        <text>{{copy.phone}}</text>
+        <view wx:if="{{phoneMasked}}" class="ms-phone-bound">
+          <text class="ms-phone-value">{{phoneMasked}}</text>
+          <button wx:if="{{canJoinMembership}}" size="mini" class="ms-join-inline" bindtap="joinMembership" disabled="{{busy || submitting || bindingPhone}}">{{copy.joinMembership}}</button>
+        </view>
+        <button wx:else size="mini" class="ms-bind-phone" open-type="getPhoneNumber" bindgetphonenumber="bindPhone" loading="{{bindingPhone}}" disabled="{{busy || submitting || bindingPhone}}">{{bindingPhone ? copy.bindingPhone : copy.bindPhone}}</button>
+      </view>
+      <view wx:if="{{phoneError}}" class="ms-error" role="alert">{{phoneError}}</view>
+      <view wx:if="{{memberId}}" class="ms-info-row"><text>{{copy.member}}</text><text>{{memberId}}</text></view>
+      <view wx:if="{{validation}}" class="ms-error" role="alert">{{validation}}</view>
+    </scroll-view>
+    <view class="ms-profile-footer"><button size="mini" class="ms-save" bindtap="submit" disabled="{{!valid || !changed || busy || submitting}}" loading="{{busy || submitting}}"><text>{{busy || submitting ? copy.saving : copy.save}}</text><text wx:if="{{!busy && !submitting}}" aria-hidden="true">↗</text></button><button size="mini" class="ms-services" bindtap="services" disabled="{{busy || submitting}}">{{copy.services}} ↗</button><view wx:if="{{canLogout}}" class="ms-logout {{busy || submitting || bindingPhone ? 'ms-disabled' : ''}}" bindtap="logout" aria-role="button">{{copy.logout}}</view></view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+{
+  "navigationBarTitleText": "我的",
+  "navigationBarBackgroundColor": "#F1EBDE",
+  "navigationBarTextStyle": "black",
+  "navigationStyle": "default",
+  "backgroundColor": "#F1EBDE",
+  "usingComponents": {
+    "member-join": "/components/member-join/index",
+    "member-card": "/components/member-card/index",
+    "member-profile-sheet": "/components/member-profile-sheet/index",
+    "member-points-sheet": "/components/member-points-sheet/index",
+    "pixel-name": "/components/pixel-name/index",
+    "starter-picker": "/packages/membercards/picker/index"
+  },
+  "componentPlaceholder": {
+    "starter-picker": "view"
+  }
+}

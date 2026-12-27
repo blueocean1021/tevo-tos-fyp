@@ -1,0 +1,5 @@
+@import "../../pages/member/member.wxss";
+:host { display: block; height: 100%; }
+
+/* The shell draws behind system controls; interactive content stays below them. */
+.page { padding-top: calc(var(--system-content-top, 0px) + 12rpx); }

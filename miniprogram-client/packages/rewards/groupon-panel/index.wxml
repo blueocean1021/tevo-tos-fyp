@@ -1,0 +1,156 @@
+<view class="gv-root">
+  <view class="gv-handle-row">
+    <view class="gv-grip-btn" bindtap="onClose" role="button" aria-label="{{lang === 'en' ? 'Close groupon panel' : '收起团购验券'}}">
+      <view class="gv-grip"></view>
+    </view>
+  </view>
+
+  <view class="gv-header">
+    <view class="gv-header-copy">
+      <text class="gv-kicker">{{takeawayMode ? (lang === 'en' ? 'Takeaway' : '外带自提') : ((lang === 'en' ? 'Dine in' : '堂食') + (tableLabel ? ' · ' + tableLabel : ''))}}</text>
+      <text class="gv-title">{{mode === 'detail' ? (editing ? (lang === 'en' ? 'Reselect combo' : '重新选择套餐') : (lang === 'en' ? 'Select items' : '选择团购内容')) : (mode === 'paste' ? (lang === 'en' ? 'Paste share text' : '粘贴分享文案') : (lang === 'en' ? 'Groupon verify' : '团购验券'))}}</text>
+    </view>
+    <view class="gv-close-btn {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="{{mode === 'home' ? 'onClose' : 'onBack'}}" role="button" aria-label="{{mode === 'home' ? '关闭' : '返回'}}">{{mode === 'home' ? '×' : '‹'}}</view>
+  </view>
+
+  <scroll-view scroll-y enhanced="{{true}}" show-scrollbar="{{false}}" class="gv-scroll">
+    <!-- HOME VIEW -->
+    <block wx:if="{{mode === 'home'}}">
+      <view wx:if="{{attachedCoupons.length}}" class="gv-attached">
+        <view class="gv-attached-head">{{takeawayMode ? (lang === 'en' ? 'Attached to takeaway' : '外带已加团购券') : (lang === 'en' ? 'Attached to this table' : '本桌已加团购券')}}</view>
+        <block wx:for="{{attachedCoupons}}" wx:key="coupon_code">
+          <view wx:if="{{item.editable}}" class="gv-attached-row is-editable" data-code="{{item.coupon_code}}" bindtap="onReselectRow" role="button">
+            <view class="gv-attached-copy">
+              <text class="gv-attached-title">{{item.title}} · 尾号 {{item.coupon_code.length > 4 ? item.coupon_code.slice(-4) : item.coupon_code}}</text>
+              <text class="gv-attached-sub">{{item.summary}}</text>
+            </view>
+            <text class="gv-attached-chev">›</text>
+          </view>
+          <view wx:else class="gv-attached-row">
+            <view class="gv-attached-copy">
+              <text class="gv-attached-title">{{item.title}} · 尾号 {{item.coupon_code.length > 4 ? item.coupon_code.slice(-4) : item.coupon_code}}</text>
+              <text class="gv-attached-sub">{{item.summary}}</text>
+            </view>
+            <text class="gv-attached-tag">{{lang === 'en' ? 'Added' : '已加入'}}</text>
+          </view>
+        </block>
+      </view>
+
+      <view class="gv-lead">{{lang === 'en' ? 'Enter or scan your Meituan / Dianping coupon code, choose items, then check out.' : '输入券码或扫描团购码，读到券后选择套餐内容，再去下单。'}}</view>
+
+      <view class="gv-slip">
+        <text class="gv-slip-label">{{lang === 'en' ? 'COUPON CODE' : '团购券码'}}</text>
+        <view class="gv-entry">
+          <input class="gv-input" type="text" value="{{codeInput}}" maxlength="220" placeholder="{{lang === 'en' ? '12-digit coupon code' : '12 位数字券码'}}" placeholder-class="gv-placeholder" confirm-type="search" bindinput="onCodeInput" bindconfirm="onSubmitCode"/>
+          <view class="gv-verify-btn {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="onSubmitCode" role="button">{{busy ? (lang === 'en' ? 'Checking' : '查询中') : (lang === 'en' ? 'Verify' : '查券')}}</view>
+        </view>
+      </view>
+
+      <view class="gv-or"><view class="gv-or-line"></view><text>{{lang === 'en' ? 'or' : '或'}}</text><view class="gv-or-line"></view></view>
+
+      <view class="gv-tiles">
+        <view class="gv-tile {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="onScanTap" role="button">
+          <view class="gv-tile-ic gv-ic-scan"></view>
+          <text class="gv-tile-b">{{lang === 'en' ? 'Scan coupon' : '扫码验券'}}</text>
+          <text class="gv-tile-s">{{lang === 'en' ? 'Scan QR or pick screenshot' : '对准团购码或选相册截图'}}</text>
+        </view>
+        <view class="gv-tile {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="onQuickClipboard" role="button">
+          <view class="gv-tile-ic gv-ic-paste"></view>
+          <text class="gv-tile-b">{{lang === 'en' ? 'Paste code' : '粘贴文案'}}</text>
+          <text class="gv-tile-s">{{lang === 'en' ? 'Extract code from clipboard' : '从分享消息里提取券码'}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{errorMsg}}" class="gv-msg" aria-role="alert">{{errorMsg}}</view>
+      <view class="gv-fine">{{lang === 'en' ? 'Supports Meituan & Dianping. Read-only check before checkout.' : '支持美团、大众点评。查券不会提前核销，下单确认后才会核销。'}}</view>
+    </block>
+
+    <!-- PASTE VIEW -->
+    <block wx:elif="{{mode === 'paste'}}">
+      <view class="gv-lead">{{lang === 'en' ? 'Paste the shared groupon text and we will extract the coupon code.' : '粘贴团购分享文案，系统会自动提取数字券码。'}}</view>
+      <textarea class="gv-textarea" value="{{pasteInput}}" maxlength="500" placeholder="{{lang === 'en' ? 'Paste coupon code or share message' : '粘贴券码或分享文案'}}" placeholder-class="gv-placeholder" bindinput="onPasteInput"/>
+      <view class="gv-methods">
+        <view class="gv-btn-secondary {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="onBack" role="button">{{lang === 'en' ? 'Back' : '返回'}}</view>
+        <view class="gv-btn-primary {{busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" bindtap="onSubmitPaste" role="button">{{busy ? (lang === 'en' ? 'Checking…' : '查询中…') : (lang === 'en' ? 'Extract & verify' : '提取并查券')}}</view>
+      </view>
+      <view wx:if="{{errorMsg}}" class="gv-msg" aria-role="alert">{{errorMsg}}</view>
+    </block>
+
+    <!-- DETAIL / N-CHOOSE-M SELECTION VIEW -->
+    <block wx:elif="{{mode === 'detail' && activeCoupon}}">
+      <view class="gv-ticket">
+        <view class="gv-ticket-spine">
+          <text class="gv-ticket-brand">TÉVO</text>
+        </view>
+        <view class="gv-ticket-body">
+          <view class="gv-ticket-top">
+            <text class="gv-ticket-en">{{activeCoupon.coupon_type === 1 ? 'VOUCHER' : 'GROUPON'}}</text>
+            <text class="gv-ticket-pts">{{lang === 'en' ? ('+' + activePoints + ' pts') : ('核销得 ' + activePoints + ' 积分')}}</text>
+          </view>
+          <view class="gv-ticket-rule"></view>
+          <text class="gv-ticket-title">{{activeCoupon.title}}</text>
+          <view class="gv-ticket-rule gv-ticket-rule-thin"></view>
+          <view class="gv-ticket-meta">
+            <text class="gv-ticket-orig">{{activeCoupon.coupon_type === 1 ? ('面额 ¥' + activeValueYuan + ' · 不找零') : ('原价 ¥' + activeValueYuan)}}</text>
+            <text class="gv-ticket-code">{{activeCodeFormatted}}</text>
+          </view>
+        </view>
+        <view class="gv-ticket-perf"></view>
+        <view class="gv-ticket-stub">
+          <text class="gv-stub-kicker">{{lang === 'en' ? 'PAID' : '实付'}}</text>
+          <view class="gv-stub-amount">
+            <text class="gv-stub-num">{{activeBuyYuan}}</text>
+            <view class="gv-stub-unit">元</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:for="{{viewGroups}}" wx:key="groupId" wx:for-index="gIdx" class="gv-group">
+        <view class="gv-group-head">
+          <view class="gv-group-title-wrap">
+            <text class="gv-group-title">{{item.name}}</text>
+            <text class="gv-group-rule">{{item.ruleLabel}}</text>
+          </view>
+          <text class="gv-count {{item.done ? 'is-done' : ''}}">{{item.done ? '✓ ' : ''}}{{item.total}} / {{item.choiceNum}}</text>
+        </view>
+
+        <block wx:for="{{item.items}}" wx:key="goodsId" wx:for-item="dish" wx:for-index="iIdx">
+          <view class="gv-row {{item.choiceType === 'NON_REPEATABLE' ? 'gv-row-tap' : ''}}" data-group="{{gIdx}}" data-option="{{iIdx}}" bindtap="{{item.choiceType === 'NON_REPEATABLE' ? 'onPickUnique' : ''}}">
+            <view class="gv-row-copy">
+              <text class="gv-row-name">{{dish.name}}</text>
+              <text wx:if="{{dish.specName}}" class="gv-row-spec">{{dish.specName}}</text>
+            </view>
+            <text wx:if="{{item.choiceType === 'FIXED'}}" class="gv-tag">{{lang === 'en' ? 'Included' : '已含'}}</text>
+            <view wx:elif="{{item.choiceType === 'NON_REPEATABLE'}}" class="gv-pick-circle {{dish.qty ? 'is-selected' : ''}}" aria-label="{{dish.qty ? '已选' : '选择'}}">{{dish.qty ? '✓' : '+'}}</view>
+            <view wx:else class="gv-stepper">
+              <view class="gv-step-btn {{!dish.qty || busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" data-group="{{gIdx}}" data-option="{{iIdx}}" catchtap="onStepMinus" role="button">−</view>
+              <text class="gv-step-num">{{dish.qty}}</text>
+              <view class="gv-step-btn gv-step-plus {{dish.plusDisabled || busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" data-group="{{gIdx}}" data-option="{{iIdx}}" catchtap="onStepPlus" role="button">+</view>
+            </view>
+          </view>
+
+          <view wx:for="{{dish.temps}}" wx:key="unitIdx" wx:for-item="tRow" class="gv-temp">
+            <text class="gv-temp-label">{{tRow.label}}</text>
+            <view class="gv-temp-btns">
+              <view wx:for="{{temperatures}}" wx:key="*this" wx:for-item="tVal" class="gv-temp-btn {{tRow.value === tVal ? 'is-selected' : ''}}" hover-class="gv-tap-hover" data-group="{{gIdx}}" data-option="{{iIdx}}" data-unit="{{tRow.unitIdx}}" data-temp="{{tVal}}" bindtap="onTempTap" role="button">{{tVal}}</view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view style="height: 24rpx;"></view>
+    </block>
+  </scroll-view>
+
+  <view wx:if="{{mode === 'detail' && activeCoupon}}" class="gv-foot">
+    <view wx:if="{{errorMsg}}" class="gv-msg gv-foot-msg" aria-role="alert">{{errorMsg}}</view>
+    <view class="gv-need {{missingCount === 0 ? 'is-ok' : ''}}">{{missingCount > 0 ? ('还差 ' + missingCount + ' 项选择') : (editing ? '已选好，点击保存即可更新' : '已选好，可以下单')}}</view>
+    <view wx:if="{{editing && origin === 'checkout'}}" class="gv-acts">
+      <view class="gv-cta {{missingCount > 0 || busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" data-checkout="1" bindtap="onConfirmAttach" role="button">{{busy ? '保存中…' : '保存并返回结算'}}</view>
+    </view>
+    <view wx:else class="gv-acts">
+      <view class="gv-secondary {{missingCount > 0 || busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" data-checkout="0" bindtap="onConfirmAttach" role="button">{{editing ? '保存修改' : (takeawayMode ? '加入外带车' : '加入购物车')}}</view>
+      <view class="gv-cta {{missingCount > 0 || busy ? 'is-disabled' : ''}}" hover-class="gv-tap-hover" data-checkout="1" bindtap="onConfirmAttach" role="button">{{editing ? '保存并去下单' : '去下单'}}</view>
+    </view>
+  </view>
+</view>

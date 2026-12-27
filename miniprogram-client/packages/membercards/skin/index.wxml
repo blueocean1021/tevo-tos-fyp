@@ -1,0 +1,62 @@
+<view class="skin-root theme-{{theme}} {{artReady && !loading ? 'content-ready' : 'content-pending'}} {{reducedMotion ? 'reduced' : ''}}" style="--card-unit:{{unit}}px;">
+  <view wx:if="{{artMounted}}" class="face {{side}}">
+    <view wx:if="{{theme === 'gold' || theme === 'black' || theme === 'green' || theme === 'blue'}}" class="atlas {{theme === 'gold' ? 'paper-art' : theme === 'black' ? 'doodle-art' : theme === 'green' ? 'daisy-art' : 'blue-paper-art'}}" aria-hidden="true">
+      <image data-material="{{theme === 'gold' ? 'paper' : theme === 'black' ? 'doodle' : theme === 'green' ? 'daisy' : 'blue'}}.jpg" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" class="skin-image" src="/packages/membercards/assets/{{theme === 'gold' ? 'paper' : theme === 'black' ? 'doodle' : theme === 'green' ? 'daisy' : 'blue'}}.jpg" mode="scaleToFill"/>
+    </view>
+    <view wx:if="{{theme === 'wine'}}" class="rose-board" aria-hidden="true"><image data-material="{{side === 'front' ? 'rose-checker' : 'rose-back-checker'}}.jpg" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" class="skin-image" src="/packages/membercards/assets/{{side === 'front' ? 'rose-checker' : 'rose-back-checker'}}.jpg" mode="scaleToFill"/></view>
+    <view class="material" aria-hidden="true">
+      <view wx:if="{{theme === 'silver'}}" class="pearl-grain-tiles">
+        <image wx:for="{{[0,1,2,3,4,5,6,7,8,9,10,11]}}" wx:key="*this" class="skin-image pearl-grain-tile" data-material="pearl-grain.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" src="/packages/membercards/assets/pearl-grain.png" mode="scaleToFill"/>
+      </view>
+      <image wx:if="{{theme === 'sand'}}" class="skin-image" data-material="ice-facets.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" src="/packages/membercards/assets/ice-facets.png" mode="scaleToFill"/>
+    </view>
+    <view class="surface-glare" aria-hidden="true"></view>
+    <image data-material="mountain.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" wx:if="{{theme === 'sand'}}" class="skin-image mountain-engraving" src="/packages/membercards/assets/mountain.png" mode="aspectFit" aria-hidden="true"/>
+    <block wx:if="{{side === 'front'}}">
+      <view wx:if="{{theme === 'silver'}}" class="polished-art" aria-hidden="true">
+        <view class="butterfly butterfly-a"><view class="wing ul"/><view class="wing ur"/><view class="wing ll"/><view class="wing lr"/><view class="butterfly-body"/></view>
+        <view class="engraved-title"><text class="skin-text engraved-tevo">Tévo</text><text class="skin-text engraved-lounge">Lounge</text></view>
+        <view class="butterfly butterfly-b"><view class="wing ul"/><view class="wing ur"/><view class="wing ll"/><view class="wing lr"/><view class="butterfly-body"/></view>
+      </view>
+      <text class="skin-text card-label">Member Card</text>
+      <view wx:if="{{theme === 'wine' || theme === 'green'}}" class="{{theme === 'wine' ? 'rose-wordmark' : 'daisy-wordmark'}}" aria-hidden="true">
+        <view wx:if="{{theme === 'wine'}}" class="rose-mark rose-wordmark-mark"/><image wx:else class="skin-image" src="/images/logo-black.png" mode="aspectFit"/><view><text class="skin-text wordmark-title">Tévo</text><text class="skin-text wordmark-subtitle">{{theme === 'wine' ? 'LOUNGE' : 'MEMBER CARD'}}</text></view>
+      </view>
+      <view wx:if="{{theme === 'wine'}}" class="rose-mark rose-seal" aria-hidden="true"/><image wx:if="{{theme === 'black'}}" class="skin-image doodle-front-seal" src="/images/logo-black.png" mode="aspectFit" aria-hidden="true"/>
+      <view class="tech" aria-hidden="true">
+        <view class="contactless"><view class="signal outer"/><view class="signal middle"/><view class="signal inner"/><view class="signal-dot"/></view>
+        <view class="chip"><view class="rail rail-left"/><view class="rail rail-right"/><view class="chip-center"/></view>
+      </view>
+      <view class="bottom">
+        <view class="number-block">
+          <text wx:if="{{theme === 'gold'}}" class="skin-text paper-name">{{values.name}}</text>
+          <view class="holder"><pixel-name class="skin-name" text="{{values.name}}" compact align="left"/></view>
+          <button class="skin-button member-number {{!canCopy ? 'is-disabled' : ''}}" catchtap="onCopy" disabled="{{!canCopy}}" aria-label="{{lang === 'en' ? 'Copy member number' : '复制会员编号'}}"><text class="skin-text number-label">MEMBER NO.</text><text class="skin-text number-value">{{values.memberNumber}}</text></button>
+        </view>
+        <view class="signature"><image class="skin-image" src="/images/logo-black.png" mode="aspectFit"/><text class="skin-text">Tévo</text><text class="skin-text signature-lounge">LOUNGE</text></view>
+      </view>
+    </block>
+    <block wx:else>
+      <image data-material="nono.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" wx:if="{{theme === 'gold'}}" class="skin-image paper-nono-portrait" src="/packages/membercards/assets/nono.png" mode="aspectFit" aria-hidden="true"/>
+      <view wx:if="{{theme === 'blue'}}" wx:for="{{menuRows}}" wx:for-item="row" wx:key="kind" class="menu-cutouts {{row.kind}}" aria-hidden="true">
+        <view wx:for="{{row.items}}" wx:key="key" class="menu-cutout"><view class="menu-cutout-photo" style="{{item.style}}"><image data-material="{{row.kind}}.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" class="skin-image" src="/packages/membercards/assets/{{row.kind}}.png" mode="scaleToFill" style="{{item.imageStyle}}"/></view></view>
+      </view>
+      <view class="details">
+        <view class="back-heading"><view aria-hidden="true"></view><text class="skin-text back-brand">Tévo</text></view>
+        <view class="metrics">
+          <view class="metric"><text class="skin-text detail-label">{{lang === 'en' ? 'Tévo points' : 'Tévo 积分'}}</text><text class="skin-text detail-amount points">{{values.points}}</text></view>
+          <view wx:if="{{values.birthday}}" class="birthday">
+            <view wx:if="{{theme === 'green'}}" class="birthday-pixel"><pixel-name text="{{values.birthday}}" color="#f0e9d1"/></view>
+            <text wx:else class="skin-text birthday-date">{{values.birthday}}</text>
+          </view>
+        </view>
+        <view class="identity"><text class="skin-text detail-name">{{values.name}}</text><text class="skin-text detail-phone">{{values.phone}}</text></view>
+      </view>
+      <view wx:if="{{theme === 'wine'}}" class="rose-mark rose-seal" aria-hidden="true"/><image wx:if="{{theme === 'black' || theme === 'green'}}" class="skin-image {{theme === 'black' ? 'doodle-seal' : 'daisy-seal'}}" src="/images/logo-black.png" mode="aspectFit" aria-hidden="true"/>
+    </block>
+    <view class="specular" aria-hidden="true"/><view class="streak" aria-hidden="true"/><view class="shading" aria-hidden="true"/><view class="rim" aria-hidden="true"/>
+    <view class="surface-finish" aria-hidden="true"><image data-material="card-finish-grain.png" data-theme="{{theme}}" data-side="{{side}}" bindload="onMaterialLoad" binderror="onMaterialError" class="skin-image" src="/packages/membercards/assets/card-finish-grain.png" mode="scaleToFill"/></view>
+  </view>
+  <card-skeleton revealed="{{artReady && !loading}}" paused="{{paused}}" reduced-motion="{{reducedMotion}}"/>
+  <button wx:if="{{assetFailed}}" class="skin-retry" catchtap="retryMaterial">{{lang === 'en' ? 'Tap to retry' : '轻点重试'}}</button>
+</view>

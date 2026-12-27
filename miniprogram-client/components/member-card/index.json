@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "member-card-skin": "/packages/membercards/skin/index",
+    "card-skin-loading": "/components/card-skin-loading/index"
+  },
+  "componentPlaceholder": {
+    "member-card-skin": "card-skin-loading"
+  }
+}

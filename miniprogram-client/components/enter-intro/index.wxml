@@ -1,0 +1,9 @@
+<view wx:if="{{vis}}" class="intro {{anim ? 'in' : ''}} {{out ? 'out' : ''}}" catchtap="skip">
+  <view class="intro-inner">
+    <image class="intro-logo" src="/images/logo-red.png" mode="aspectFit"></image>
+    <view class="intro-word">Tévo Lounge</view>
+    <view class="intro-line"></view>
+    <view wx:if="{{label}}" class="intro-label">{{label}}</view>
+  </view>
+  <view class="intro-skip">{{t.intro_skip}}</view>
+</view>

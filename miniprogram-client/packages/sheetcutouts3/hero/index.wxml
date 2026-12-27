@@ -1,0 +1,1 @@
+<image wx:if="{{skuId}}" class="cutout-img {{zoom ? 'is-zoom' : ''}}" src="/packages/sheetcutouts3/assets/{{skuId}}.png" mode="aspectFit" bindload="onLoad" binderror="onError" bindtap="onTap" />

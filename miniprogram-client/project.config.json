@@ -1,0 +1,108 @@
+{
+  "description": "Tévo 扫码点餐、微信支付、独立会员卡与积分商城",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "images/products"
+      },
+      {
+        "type": "folder",
+        "value": "images/menu"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": "zhihuo"
+      },
+      {
+        "type": "folder",
+        "value": ".claude"
+      },
+      {
+        "type": "suffix",
+        "value": ".md"
+      },
+      {
+        "type": "file",
+        "value": ".DS_Store"
+      },
+      {
+        "type": "file",
+        "value": "build-receipt.json"
+      },
+      {
+        "type": "file",
+        "value": "images/poster.jpg"
+      },
+      {
+        "type": "file",
+        "value": "images/poster-extended.jpg"
+      },
+      {
+        "type": "file",
+        "value": "images/Tévo LOGO.png"
+      },
+      {
+        "type": "suffix",
+        "value": ".webp"
+      }
+    ],
+    "include": [
+      {
+        "type": "folder",
+        "value": "packages/membercards/assets"
+      },
+      {
+        "type": "folder",
+        "value": "packages/sheetcutouts/assets"
+      },
+      {
+        "type": "folder",
+        "value": "packages/sheetcutouts2/assets"
+      },
+      {
+        "type": "folder",
+        "value": "packages/sheetcutouts3/assets"
+      }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "bigPackageSizeSupport": true,
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.17.2",
+  "appid": "touristappid",
+  "projectname": "Tevo-TOS-FYP-Showcase",
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "order-receipt": "../../components/order-receipt/index"
+  }
+}
