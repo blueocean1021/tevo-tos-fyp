@@ -10,12 +10,12 @@
 
 ## 一、在线交互演示与快速入口
 
-- 🌐 **在线预览入口（GitHub Pages）**：https://blueocean1021.github.io/tevo-tos-fyp/
-- 📊 **TOS 老板端 4.0 PWA 驾驶舱直达**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/01-%E7%BB%8F%E8%90%A5%E6%95%B0%E6%8D%AE-%E6%89%8B%E6%9C%BA.html
-- 🤖 **Veno 4.0 智能经营工作台界面**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/02-Veno%E5%B7%A5%E4%BD%9C%E5%8F%B0-%E6%89%8B%E6%9C%BA.html
-- 💰 **CFO 财务总览与利润桥界面**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/01g-%E8%B4%A2%E5%8A%A1%E6%80%BB%E8%A7%88-%E6%89%8B%E6%9C%BA.html
+- **在线预览入口（GitHub Pages）**：https://blueocean1021.github.io/tevo-tos-fyp/
+- **TOS 老板端 PWA 驾驶舱直达**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/01-%E7%BB%8F%E8%90%A5%E6%95%B0%E6%8D%AE-%E6%89%8B%E6%9C%BA.html
+- **Veno 智能经营工作台界面**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/02-Veno%E5%B7%A5%E4%BD%9C%E5%8F%B0-%E6%89%8B%E6%9C%BA.html
+- **CFO 财务总览与利润桥界面**：https://blueocean1021.github.io/tevo-tos-fyp/owner-panel-pwa/01g-%E8%B4%A2%E5%8A%A1%E6%80%BB%E8%A7%88-%E6%89%8B%E6%9C%BA.html
 
-> **💡 预览提示**：老板端 4.0 为移动优先 PWA 设计，推荐使用手机访问或在桌面浏览器打开 DevTools 切换 `390×844` 视口。在线演示通过 `owner-panel-pwa/assets/sandbox-demo.js` 拦截 `/owner/v1/*` 接口返回结构完整、口径自洽的**脱敏沙箱示例数据**，绝不连接真实生产账本。
+> **预览说明**：老板端采用移动优先 PWA 设计，推荐使用手机访问或在桌面浏览器打开 DevTools 切换 `390×844` 视口。在线演示通过 `owner-panel-pwa/assets/sandbox-demo.js` 拦截 `/owner/v1/*` 接口返回结构完整的脱敏示例数据，不连接生产账本。
 
 ---
 
@@ -125,7 +125,7 @@ npm test
 测试将实跑验证以下 3 项核心后端与数据库能力：
 1. **CFO 三级确定性成本回退利润桥**（`backend-core/finance-model.mjs`）：整数分校验 `stock` → `sales_sop` → `revenue_rate` 优先级切换与利润核算；
 2. **多租户 SaaS 按店动态版本 AI Token 计量**（`backend-core/metering-store.mjs`）：基于 SQLite WAL 验证 `request_id` 幂等去重、价格版本时间窗自动闭合与按 `store_id` 精确成本聚合；
-3. **Veno 4.0 无 `eval()` 递归下降算术硬护栏**（`backend-core/veno-arithmetic-guard.mjs`）：验证脚本注入免疫、行内错账等式拦截与 Markdown 成本明细表合计偏差拦截（`MODEL_ARITHMETIC_MISMATCH`）。
+3. **Veno 无 `eval()` 递归下降确定性算术护栏**（`backend-core/veno-arithmetic-guard.mjs`）：验证脚本注入免疫、行内错账等式拦截与 Markdown 成本明细表合计偏差拦截（`MODEL_ARITHMETIC_MISMATCH`）。
 
 ---
 

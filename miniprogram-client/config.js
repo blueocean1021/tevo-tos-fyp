@@ -13,7 +13,7 @@ module.exports = {
   "SHARED_CART_CHECKOUT": false,
   "TAKEAWAY_MOCK": true,
   "FORMAL_STORE_ID": "tevo-lounge-demo",
-  "FORMAL_BACKEND_SHA": "fyp-showcase-v2.1",
+  "FORMAL_BACKEND_SHA": "tevo-tos-fyp",
   "CATALOG_STORE_ID": "",
   "REMOTE_FONT_BASE": "",
   "BASE_URL": "",

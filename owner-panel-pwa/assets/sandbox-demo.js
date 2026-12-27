@@ -328,7 +328,7 @@
     var bar = document.createElement('div');
     bar.id = 'tos-fyp-sandbox-pill';
     bar.style.cssText = 'position:fixed;right:12px;bottom:86px;z-index:9999;padding:6px 12px;border-radius:999px;background:rgba(96,0,0,0.92);color:#F6F1E9;font:500 11px/1.3 -apple-system,"PingFang SC",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px;backdrop-filter:blur(8px);';
-    bar.innerHTML = '<span>🎓 毕设静态沙箱演示（示例数据）</span><a href="../index.html" style="color:#E7CFA2;text-decoration:underline;">返回总览</a>';
+    bar.innerHTML = '<span>静态演示模式（示例数据）</span><a href="../index.html" style="color:#E7CFA2;text-decoration:underline;">返回总览</a>';
     document.body && document.body.appendChild(bar);
   }
   if (document.readyState === 'loading') {
