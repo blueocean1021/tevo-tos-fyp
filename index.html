@@ -21,7 +21,7 @@
       color: var(--ink);
       font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
     .hero {
       background: var(--burgundy);
       color: #F6F1E9;
@@ -80,6 +80,30 @@
     .card h3 { margin: 8px 0 6px; font-size: 16px; color: var(--ink); }
     .card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
     .cta { font-size: 13px; font-weight: 600; color: var(--burgundy); }
+    .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #EFEAE0;
+      display: block;
+    }
+    .fig-card figcaption {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .fig-card figcaption strong { color: var(--ink); }
     .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .box {
       background: var(--card);
@@ -111,46 +135,74 @@
     </section>
 
     <div class="notice">
-      <strong>演示模式说明：</strong>本在线站点运行于 GitHub Pages 静态托管环境，内置 <code>assets/sandbox-demo.js</code> 沙箱拦截器返回脱敏示例数据（严禁暴露生产密钥、真实门店营收或触发真实微信支付）。推荐在浏览器开发者工具切换 <code>390×844</code> 手机视口或直接用手机扫码访问，体验最佳移动端优先 PWA 交互效果。
+      <strong>演示模式说明：</strong>本在线站点运行于 GitHub Pages 静态托管环境，内置 <code>assets/sandbox-demo.js</code> 沙箱拦截器返回脱敏示例数据（不暴露生产密钥、不触发真实微信支付）。经营管理端采用“桌面 Vue 3.4/ECharts 6 管理台 + 移动端原生 HTML5/ESM 轻量 PWA”双形态架构；下方公开演示移动端 34 页轻量 PWA，推荐切换 <code>390×844</code> 手机视口或用手机直接访问。
     </div>
 
-    <h2>一、TOS 老板端 4.0 PWA 在线交互预览（34 页静态演示）</h2>
+    <h2>一、门店经营管理端移动端 PWA 在线交互预览（34 页静态沙箱演示）</h2>
     <div class="grid">
       <a class="card" href="./owner-panel-pwa/01-经营数据-手机.html">
         <div>
-          <span class="tag">Owner Cockpit · 日/月驾驶舱</span>
+          <span class="tag">Analytics Dashboard · 日/月看板</span>
           <h3>每日经营数据与渠道拆解</h3>
-          <p>核心四卡 KPI、近 14 日单调样条趋势图、Veno 日报判断与日/月维度穿透分析。</p>
+          <p>核心四卡 KPI、近 14 日单调样条趋势图、Veno 日报诊断与日/月维度穿透分析。</p>
         </div>
         <span class="cta">立即打开体验 →</span>
       </a>
       <a class="card" href="./owner-panel-pwa/01g-财务总览-手机.html">
         <div>
-          <span class="tag">CFO Profit Bridge · 利润桥</span>
-          <h3>CFO 月度财务利润桥与成本异常</h3>
+          <span class="tag">Profit Bridge · 经营利润桥</span>
+          <h3>月度财务利润桥与成本核验</h3>
           <p>整数分核算营业实收、原料、人工、房租、水电与营销，落实三级确定性成本回退。</p>
         </div>
         <span class="cta">查看利润桥界面 →</span>
       </a>
       <a class="card" href="./owner-panel-pwa/02-店铺管理-手机.html">
         <div>
-          <span class="tag">Store Operations · 现场执行</span>
-          <h3>多租户门店执行与风险管控</h3>
-          <p>整合采购涨价 &gt;5% 红警、双图卫生初审、300m 围栏考勤排班与菜品毫秒售罄开关。</p>
+          <span class="tag">Store Execution · 现场执行</span>
+          <h3>多租户门店执行与异常预警</h3>
+          <p>整合采购单价涨幅 &gt;5% 超阈值预警、双图卫生初审、300m 围栏考勤排班与菜品毫秒售罄开关。</p>
         </div>
-        <span class="cta">查看店务执行台 →</span>
+        <span class="cta">查看店务执行面板 →</span>
       </a>
       <a class="card" href="./owner-panel-pwa/02-Veno工作台-手机.html">
         <div>
-          <span class="tag">Veno 4.0 · 可信经营智能体</span>
+          <span class="tag">Veno Guardrails · 受控分析模块</span>
           <h3>Veno 智能经营工作台 UI</h3>
-          <p>受控对接 50 只读数据集、33 核心指标与四层确定性算术护栏，防止财务错账幻觉。</p>
+          <p>受控对接 50 只读数据集、33 核心指标与四层确定性算术护栏，拦截大模型算术偏差。</p>
         </div>
         <span class="cta">体验工作台界面 →</span>
       </a>
     </div>
 
-    <h2>二、微信小程序前端与后端 / 数据库核心深度展示</h2>
+    <h2>二、华穗路试点门店实机运行与吧台票据实证（已脱敏）</h2>
+    <div class="fig-grid">
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-6.jpg" alt="图 5-6 微信小程序双语菜单与多主题会员卡面" loading="lazy" />
+        <figcaption><strong>图 5-6</strong> 微信小程序中英双语商品目录与多主题会员卡面跨设备同步实机界面</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-7.jpg" alt="图 5-7 堂食外带首页与吧台热敏票据实拍" loading="lazy" />
+        <figcaption><strong>图 5-7</strong> 微信小程序堂食与外带分流首页及吧台实体热敏票据打印实拍（隐私号段已脱敏）</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-8.jpg" alt="图 5-8 积分商城锁定态与微信原路退款回执" loading="lazy" />
+        <figcaption><strong>图 5-8</strong> 私域积分商城积分锁定状态与四字取餐码及订单微信原路退款成功回执</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-9.jpg" alt="图 5-9 经营管理端日视图与多渠道运营看板" loading="lazy" />
+        <figcaption><strong>图 5-9</strong> 门店经营管理端每日经营数据总览与“未接入不补零”多渠道运营转化看板</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-10.jpg" alt="图 5-10 多租户门店现场执行面板" loading="lazy" />
+        <figcaption><strong>图 5-10</strong> 多租户门店现场执行面板（排班考勤、卫生巡检与备料报损单价缺失核验）</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <img src="./docs/figures/fig5-11.jpg" alt="图 5-11 Veno 智能经营分析工作台" loading="lazy" />
+        <figcaption><strong>图 5-11</strong> 智能经营分析模块（Veno）五源只读数据协同研判与会话管理工作台</figcaption>
+      </figure>
+    </div>
+
+    <h2>三、微信小程序前端与后端 / 数据库核心深度展示</h2>
     <div class="arch-grid">
       <div class="box">
         <h3>C 端微信小程序前端（<code>miniprogram-client/</code>）</h3>
@@ -161,10 +213,10 @@
         </ul>
       </div>
       <div class="box">
-        <h3>后端算法与四库解耦架构（<code>backend-core/</code>）</h3>
+        <h3>后端核算模块与四库解耦架构（<code>backend-core/</code>）</h3>
         <ul>
           <li><code>schema/core-schema-ddl.sql</code>：MySQL 8.0 交易主库（89 表）+ SQLite WAL 多租户（19 表）/ 经营投影（6 表）/ AI 计量（2 表）核心 DDL；</li>
-          <li><code>finance-model.mjs</code>：CFO 三级确定性成本回退与整数分利润桥引擎；</li>
+          <li><code>finance-model.mjs</code>：三级确定性成本回退与整数分经营利润桥模块；</li>
           <li><code>metering-store.mjs</code>：SQLite WAL 按店动态版本 AI Token 成本计量；</li>
           <li><code>veno-arithmetic-guard.mjs</code>：无 <code>eval()</code> 递归下降算术护栏；支持本地一行 <code>npm test</code> 实跑回归。</li>
         </ul>
@@ -173,8 +225,8 @@
         <h3>配套软件工程文档（<code>docs/</code>）</h3>
         <ul>
           <li>《需求规格说明书》（含双层商业模式与三角色用例）</li>
-          <li>《系统设计说明书》（五层架构、三库解耦与 RESTful 契约）</li>
-          <li>《系统测试报告与试点修复记录》（19 项核心用例与 6 项缺陷闭环）</li>
+          <li>《系统设计说明书》（五层架构、四库解耦与 RESTful 契约）</li>
+          <li>《系统测试报告与试点修复记录》（19 项核心用例与 6 项缺陷修复）</li>
           <li>《用户操作手册》与《阶段开发演进日志》</li>
         </ul>
       </div>

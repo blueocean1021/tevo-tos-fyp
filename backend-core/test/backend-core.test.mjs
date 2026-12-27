@@ -118,7 +118,7 @@ test('SaaS AI 算力计量引擎：幂等去重、动态版本价格区间闭合
   }
 });
 
-test('Veno 4.0 确定性算术护栏：无 eval() 递归求值正确拦截错账等式与成本明细合计偏差', () => {
+test('Veno 确定性算术护栏：无 eval() 递归求值正确拦截错账等式与成本明细合计偏差', () => {
   assert.ok(Math.abs(evalSimpleArithmeticExpr('¥98 × (1 - 6%) - ¥35.07') - 57.05) < 1e-6);
   // 非法脚本注入字符串直接返回 null，绝不执行
   assert.equal(evalSimpleArithmeticExpr('process.exit(1)'), null);
